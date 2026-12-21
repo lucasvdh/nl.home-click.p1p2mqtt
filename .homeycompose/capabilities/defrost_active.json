@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Defrost",
+    "nl": "Ontdooien"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Defrost started",
+    "nl": "Ontdooien gestart"
+  },
+  "insightsTitleFalse": {
+    "en": "Defrost ended",
+    "nl": "Ontdooien beëindigd"
+  },
+  "icon": "/assets/capabilities/defrost_active.svg"
+}

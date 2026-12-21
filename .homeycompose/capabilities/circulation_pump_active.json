@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Circulation pump",
+    "nl": "Circulatiepomp"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Circulation pump started",
+    "nl": "Circulatiepomp gestart"
+  },
+  "insightsTitleFalse": {
+    "en": "Circulation pump stopped",
+    "nl": "Circulatiepomp gestopt"
+  },
+  "icon": "/assets/capabilities/circulation_pump_active.svg"
+}

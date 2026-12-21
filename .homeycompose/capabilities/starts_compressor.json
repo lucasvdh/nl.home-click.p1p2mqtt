@@ -1,0 +1,13 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Compressor starts",
+    "nl": "Compressorstarts"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "decimals": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/starts_compressor.svg"
+}

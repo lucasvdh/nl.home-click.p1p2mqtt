@@ -1,0 +1,85 @@
+{
+  "pair": {
+    "intro": "Homey runs its own MQTT broker. Point your P1P2MQTT bridge at it, then wait until the installation shows up below.",
+    "step_portal": "Open the bridge's setup portal (WiFiManager). On a new bridge it appears as a Wi-Fi network; your phone may leave your home Wi-Fi for a moment. This screen keeps its details.",
+    "step_fields": "Enter the MQTT server, port, user and password below exactly as shown.",
+    "step_save": "Save. The bridge restarts and connects to Homey. The first values can take a minute, some only appear after about ten minutes.",
+    "host_label": "MQTT server",
+    "host_unknown": "Homey's IP address (see Settings, General in the Homey app)",
+    "port_label": "MQTT port",
+    "username_label": "MQTT user",
+    "password_label": "MQTT password",
+    "copy_hint": "Tap a field to select its value.",
+    "status_title": "Connection",
+    "status_broker": "Broker running",
+    "status_clients": "Connected bridges",
+    "status_last_message": "Last message",
+    "installations_title": "Installations found",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (not recognized as an Altherma yet)",
+    "no_candidates": "No P1P2MQTT bridge has published data yet. Check the MQTT settings on the bridge and wait a minute.",
+    "conflict": "Two bridges use the same names __name__. Give each bridge a unique name before adding it.",
+    "broker_not_running": "Homey's MQTT broker could not start, so the bridge can't connect. Restart the app and try again.",
+    "yes": "Yes",
+    "no": "No",
+    "never": "Nothing received yet",
+    "seconds_ago": "__seconds__ s ago",
+    "minutes_ago": "__minutes__ min ago",
+    "next": "Next",
+    "security": "MQTT is not encrypted. Keep the bridge and Homey on your own home network and never forward this port on your router.",
+    "thermostat_name": "Room thermostat"
+  },
+  "device": {
+    "unavailable": {
+      "transport": "The MQTT broker in Homey is not running.",
+      "bridge_offline": "The bridge is disconnected from Homey's MQTT broker.",
+      "waiting": "Waiting for the bridge to send data."
+    },
+    "warning": {
+      "conflict": "Two bridges publish with the same names. Commands are blocked until each bridge has a unique name."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Port __port__ is already in use on Homey, maybe by another MQTT broker. Free the port, or connect the bridge to your existing MQTT broker once this app supports it.",
+      "port_denied": "Homey does not allow the app to use port __port__.",
+      "listen_failed": "Homey's MQTT broker could not start on port __port__.",
+      "not_started": "Homey's MQTT broker is not running yet. Try again in a moment."
+    },
+    "value_unknown": "The value is not known yet.",
+    "unknown": "Something went wrong."
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Control is turned off in the device settings.",
+      "not_aux_controller": "The bridge is not acting as auxiliary controller (L1), so it cannot change settings.",
+      "route_conflict": "Two bridges use the same names. Give each bridge a unique name first.",
+      "bridge_offline": "The bridge is not connected.",
+      "mode_unknown": "The Daikin has not reported its control mode yet.",
+      "mode_mismatch": "This setting does not apply in the Daikin's current control mode.",
+      "out_of_range": "Choose a value between __min__ and __max__.",
+      "above_max": "That would raise the supply temperature above your maximum of __max__ °C. Raise the maximum in the device settings if this is safe for your heating.",
+      "invalid_step": "Choose a value in steps of __step__.",
+      "no_budget": "The bridge has no writes left for now. Try again later.",
+      "busy": "Another change is still waiting for confirmation.",
+      "superseded": "A newer change replaced this one.",
+      "timeout": "The Daikin did not confirm the change in time. The last confirmed value stays.",
+      "session_changed": "The bridge reconnected before the Daikin confirmed the change.",
+      "transport_failed": "The change could not be sent to the bridge.",
+      "disposed": "The device was stopped before the change was confirmed.",
+      "no_room_control": "The Daikin is controlled by supply temperature, not by room temperature, so it does not take a room setpoint.",
+      "not_supported": "The Daikin does not support this."
+    }
+  },
+  "control_status": {
+    "disabled": "Off",
+    "ready": "Ready",
+    "not_aux_controller": "Bridge not L1",
+    "waiting": "Waiting for data",
+    "offline": "Bridge offline",
+    "conflict": "Route conflict",
+    "no_budget": "No write budget",
+    "pending": "Waiting for confirmation",
+    "no_room_control": "No room control"
+  }
+}

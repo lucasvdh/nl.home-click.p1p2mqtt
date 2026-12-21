@@ -1,0 +1,319 @@
+{
+  "triggers": [
+    {
+      "id": "compressor_started",
+      "title": {
+        "en": "Compressor started",
+        "nl": "Compressor gestart"
+      },
+      "hint": {
+        "en": "Runs when the heat pump compressor starts. Values replayed after a reconnect never start this Flow.",
+        "nl": "Start wanneer de compressor van de warmtepomp aangaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+      }
+    },
+    {
+      "id": "compressor_stopped",
+      "title": {
+        "en": "Compressor stopped",
+        "nl": "Compressor gestopt"
+      },
+      "hint": {
+        "en": "Runs when the heat pump compressor stops.",
+        "nl": "Start wanneer de compressor van de warmtepomp uitgaat."
+      }
+    },
+    {
+      "id": "gasboiler_started",
+      "title": {
+        "en": "Gas boiler started",
+        "nl": "Gasketel gestart"
+      },
+      "hint": {
+        "en": "Runs when the gas boiler starts heating, for space heating or hot water.",
+        "nl": "Start wanneer de gasketel gaat stoken, voor verwarming of tapwater."
+      }
+    },
+    {
+      "id": "gasboiler_stopped",
+      "title": {
+        "en": "Gas boiler stopped",
+        "nl": "Gasketel gestopt"
+      },
+      "hint": {
+        "en": "Runs when the gas boiler stops heating.",
+        "nl": "Start wanneer de gasketel stopt met stoken."
+      }
+    },
+    {
+      "id": "error_code_changed",
+      "title": {
+        "en": "Error code changed",
+        "nl": "Foutcode gewijzigd"
+      },
+      "hint": {
+        "en": "Runs when the error report of the Daikin changes, also when an error is cleared. The meaning of the codes is largely unknown; compare them with the code on your thermostat. Values replayed after a reconnect never start this Flow.",
+        "nl": "Start wanneer de foutmelding van de Daikin verandert, ook als een fout verdwijnt. De betekenis van de codes is grotendeels onbekend; vergelijk ze met de code op je thermostaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+      },
+      "tokens": [
+        {
+          "name": "error_code",
+          "type": "string",
+          "title": {
+            "en": "Error code",
+            "nl": "Foutcode"
+          },
+          "example": {
+            "en": "0x02 0x4D 0x2C",
+            "nl": "0x02 0x4D 0x2C"
+          }
+        },
+        {
+          "name": "previous_error_code",
+          "type": "string",
+          "title": {
+            "en": "Previous error code",
+            "nl": "Vorige foutcode"
+          },
+          "example": {
+            "en": "0x00 0x00 0x00",
+            "nl": "0x00 0x00 0x00"
+          }
+        },
+        {
+          "name": "has_error",
+          "type": "boolean",
+          "title": {
+            "en": "Error active",
+            "nl": "Fout actief"
+          },
+          "example": true
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "compressor_is_active",
+      "title": {
+        "en": "Compressor !{{is|isn't}} running",
+        "nl": "Compressor !{{draait|draait niet}}"
+      },
+      "hint": {
+        "en": "Fails with an error while the state is not known yet, so the inverted card can't pass on missing data.",
+        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+      }
+    },
+    {
+      "id": "gasboiler_is_active",
+      "title": {
+        "en": "Gas boiler !{{is|isn't}} heating",
+        "nl": "Gasketel !{{stookt|stookt niet}}"
+      },
+      "hint": {
+        "en": "Fails with an error while the state is not known yet, so the inverted card can't pass on missing data.",
+        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+      }
+    },
+    {
+      "id": "control_available",
+      "title": {
+        "en": "Control !{{is|isn't}} available",
+        "nl": "Bediening !{{is|is niet}} beschikbaar"
+      },
+      "hint": {
+        "en": "Available when control is allowed in the device settings, the bridge acts as auxiliary controller (L1), is connected and has write budget left.",
+        "nl": "Beschikbaar als bediening in de apparaatinstellingen aan staat en de bridge als extra regelaar (L1) werkt, verbonden is en nog schrijfbudget heeft."
+      }
+    },
+    {
+      "id": "has_error",
+      "title": {
+        "en": "Daikin !{{reports|doesn't report}} an error",
+        "nl": "Daikin !{{meldt|meldt geen}} fout"
+      },
+      "hint": {
+        "en": "Fails with an error while the error report is not known yet, so the inverted card can't pass on missing data.",
+        "nl": "Geeft een fout zolang de foutmelding nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_lwt_setpoint",
+      "title": {
+        "en": "Set supply temperature setpoint",
+        "nl": "Stel gewenste aanvoertemperatuur in"
+      },
+      "titleFormatted": {
+        "en": "Set supply temperature setpoint to [[temperature]] °C",
+        "nl": "Stel gewenste aanvoertemperatuur in op [[temperature]] °C"
+      },
+      "hint": {
+        "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "temperature",
+          "min": 25,
+          "max": 55,
+          "step": 1,
+          "placeholder": {
+            "en": "35",
+            "nl": "35"
+          },
+          "title": {
+            "en": "Temperature",
+            "nl": "Temperatuur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_lwt_offset",
+      "title": {
+        "en": "Set heating curve shift",
+        "nl": "Stel stooklijncorrectie in"
+      },
+      "titleFormatted": {
+        "en": "Set heating curve shift to [[offset]] K",
+        "nl": "Stel stooklijncorrectie in op [[offset]] K"
+      },
+      "hint": {
+        "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "offset",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "placeholder": {
+            "en": "0",
+            "nl": "0"
+          },
+          "title": {
+            "en": "Shift",
+            "nl": "Correctie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dhw_setpoint",
+      "title": {
+        "en": "Set the hot water temperature",
+        "nl": "Zet de tapwatertemperatuur"
+      },
+      "titleFormatted": {
+        "en": "Set the hot water temperature to [[temperature]] °C",
+        "nl": "Zet de tapwatertemperatuur op [[temperature]] °C"
+      },
+      "hint": {
+        "en": "Only on a Daikin with hot water. Fails when the Daikin does not confirm the change.",
+        "nl": "Alleen bij een Daikin met tapwater. Mislukt als de Daikin de wijziging niet bevestigt."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "temperature",
+          "min": 30,
+          "max": 75,
+          "step": 1,
+          "placeholder": {
+            "en": "Temperature",
+            "nl": "Temperatuur"
+          },
+          "title": {
+            "en": "Temperature",
+            "nl": "Temperatuur"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_dhw_boost",
+      "title": {
+        "en": "Turn hot water boost on or off",
+        "nl": "Zet tapwater boost aan of uit"
+      },
+      "titleFormatted": {
+        "en": "Turn hot water boost [[state]]",
+        "nl": "Zet tapwater boost [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "on",
+                "nl": "aan"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "off",
+                "nl": "uit"
+              }
+            }
+          ],
+          "title": {
+            "en": "State",
+            "nl": "Stand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_quiet_mode",
+      "title": {
+        "en": "Set the quiet mode",
+        "nl": "Zet de stille modus"
+      },
+      "titleFormatted": {
+        "en": "Set the quiet mode to [[mode]]",
+        "nl": "Zet de stille modus op [[mode]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "0",
+              "label": {
+                "en": "automatic",
+                "nl": "automatisch"
+              }
+            },
+            {
+              "id": "1",
+              "label": {
+                "en": "always off",
+                "nl": "altijd uit"
+              }
+            },
+            {
+              "id": "2",
+              "label": {
+                "en": "on",
+                "nl": "aan"
+              }
+            }
+          ],
+          "title": {
+            "en": "Quiet mode",
+            "nl": "Stille modus"
+          }
+        }
+      ]
+    }
+  ]
+}

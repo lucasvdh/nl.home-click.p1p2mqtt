@@ -1,0 +1,35 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Heating preset",
+    "nl": "Verwarmingsstand"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "values": [
+    {
+      "id": "schedule",
+      "title": {
+        "en": "Schedule",
+        "nl": "Schema"
+      }
+    },
+    {
+      "id": "eco",
+      "title": {
+        "en": "Eco",
+        "nl": "Eco"
+      }
+    },
+    {
+      "id": "comfort",
+      "title": {
+        "en": "Comfort",
+        "nl": "Comfort"
+      }
+    }
+  ],
+  "insights": false,
+  "icon": "/assets/capabilities/heating_preset.svg"
+}

@@ -1,0 +1,85 @@
+{
+  "pair": {
+    "intro": "Homey draait een eigen MQTT-broker. Stel je P1P2MQTT-bridge daarop in en wacht tot de installatie hieronder verschijnt.",
+    "step_portal": "Open het instellingenportaal van de bridge (WiFiManager). Een nieuwe bridge verschijnt als wifinetwerk; je telefoon kan dan even van je thuiswifi af gaan. Dit scherm onthoudt de gegevens.",
+    "step_fields": "Vul de MQTT-server, poort, gebruiker en het wachtwoord hieronder precies zo in.",
+    "step_save": "Sla op. De bridge herstart en maakt verbinding met Homey. De eerste waarden kunnen een minuut duren, sommige verschijnen pas na zo'n tien minuten.",
+    "host_label": "MQTT-server",
+    "host_unknown": "Het IP-adres van Homey (zie Instellingen, Algemeen in de Homey-app)",
+    "port_label": "MQTT-poort",
+    "username_label": "MQTT-gebruiker",
+    "password_label": "MQTT-wachtwoord",
+    "copy_hint": "Tik op een veld om de waarde te selecteren.",
+    "status_title": "Verbinding",
+    "status_broker": "Broker actief",
+    "status_clients": "Verbonden bridges",
+    "status_last_message": "Laatste bericht",
+    "installations_title": "Gevonden installaties",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (nog niet herkend als Altherma)",
+    "no_candidates": "Er heeft nog geen P1P2MQTT-bridge gegevens gestuurd. Controleer de MQTT-instellingen op de bridge en wacht een minuut.",
+    "conflict": "Twee bridges gebruiken dezelfde namen __name__. Geef elke bridge een unieke naam voordat je hem toevoegt.",
+    "broker_not_running": "De MQTT-broker van Homey kon niet starten, dus de bridge kan geen verbinding maken. Herstart de app en probeer het opnieuw.",
+    "yes": "Ja",
+    "no": "Nee",
+    "never": "Nog niets ontvangen",
+    "seconds_ago": "__seconds__ s geleden",
+    "minutes_ago": "__minutes__ min geleden",
+    "next": "Volgende",
+    "security": "MQTT is niet versleuteld. Houd de bridge en Homey op je eigen thuisnetwerk en stuur deze poort nooit door in je router.",
+    "thermostat_name": "Kamerthermostaat"
+  },
+  "device": {
+    "unavailable": {
+      "transport": "De MQTT-broker in Homey draait niet.",
+      "bridge_offline": "De bridge heeft geen verbinding met de MQTT-broker van Homey.",
+      "waiting": "Wachten tot de bridge gegevens stuurt."
+    },
+    "warning": {
+      "conflict": "Twee bridges publiceren met dezelfde namen. Bediening is geblokkeerd tot elke bridge een unieke naam heeft."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Poort __port__ is op Homey al in gebruik, misschien door een andere MQTT-broker. Maak de poort vrij, of verbind de bridge met je bestaande MQTT-broker zodra deze app dat ondersteunt.",
+      "port_denied": "Homey staat niet toe dat de app poort __port__ gebruikt.",
+      "listen_failed": "De MQTT-broker van Homey kon niet starten op poort __port__.",
+      "not_started": "De MQTT-broker van Homey draait nog niet. Probeer het zo opnieuw."
+    },
+    "value_unknown": "De waarde is nog niet bekend.",
+    "unknown": "Er ging iets mis."
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Bediening staat uit in de apparaatinstellingen.",
+      "not_aux_controller": "De bridge werkt niet als extra regelaar (L1) en kan daarom geen instellingen wijzigen.",
+      "route_conflict": "Twee bridges gebruiken dezelfde namen. Geef eerst elke bridge een unieke naam.",
+      "bridge_offline": "De bridge is niet verbonden.",
+      "mode_unknown": "De Daikin heeft zijn regelmodus nog niet doorgegeven.",
+      "mode_mismatch": "Deze instelling hoort niet bij de huidige regelmodus van de Daikin.",
+      "out_of_range": "Kies een waarde tussen __min__ en __max__.",
+      "above_max": "Daarmee komt de aanvoertemperatuur boven je maximum van __max__ °C. Verhoog het maximum in de apparaatinstellingen als dat veilig is voor je verwarming.",
+      "invalid_step": "Kies een waarde in stappen van __step__.",
+      "no_budget": "De bridge heeft voorlopig geen schrijfacties meer over. Probeer het later opnieuw.",
+      "busy": "Er wacht nog een andere wijziging op bevestiging.",
+      "superseded": "Een nieuwere wijziging heeft deze vervangen.",
+      "timeout": "De Daikin heeft de wijziging niet op tijd bevestigd. De laatst bevestigde waarde blijft staan.",
+      "session_changed": "De bridge maakte opnieuw verbinding voordat de Daikin de wijziging bevestigde.",
+      "transport_failed": "De wijziging kon niet naar de bridge worden gestuurd.",
+      "disposed": "Het apparaat is gestopt voordat de wijziging bevestigd was.",
+      "no_room_control": "De Daikin regelt op aanvoertemperatuur, niet op kamertemperatuur, en neemt dus geen gewenste kamertemperatuur aan.",
+      "not_supported": "De Daikin ondersteunt dit niet."
+    }
+  },
+  "control_status": {
+    "disabled": "Uit",
+    "ready": "Klaar",
+    "not_aux_controller": "Bridge niet L1",
+    "waiting": "Wacht op gegevens",
+    "offline": "Bridge offline",
+    "conflict": "Routeconflict",
+    "no_budget": "Geen schrijfbudget",
+    "pending": "Wacht op bevestiging",
+    "no_room_control": "Geen kamerregeling"
+  }
+}

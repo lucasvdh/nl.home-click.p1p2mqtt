@@ -1,0 +1,6 @@
+{
+  "0.1.0": {
+    "en": "First test version: Daikin Altherma readings from a P1P2MQTT bridge through an MQTT broker in Homey, with compressor and gas boiler Flow cards, control of the supply temperature or heating curve shift, a room thermostat device, hot water and quiet mode control, and error codes.",
+    "nl": "Eerste testversie: meetwaarden van een Daikin Altherma via een P1P2MQTT-bridge en een MQTT-broker in Homey, met Flow-kaarten voor compressor en gasketel, bediening van de aanvoertemperatuur of stooklijncorrectie, een kamerthermostaat, bediening van tapwater en stille modus, en foutcodes."
+  }
+}

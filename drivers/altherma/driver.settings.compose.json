@@ -1,0 +1,135 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Bridge",
+      "nl": "Bridge"
+    },
+    "children": [
+      {
+        "id": "route_device",
+        "type": "label",
+        "label": {
+          "en": "Device name",
+          "nl": "Apparaatnaam"
+        },
+        "value": "",
+        "hint": {
+          "en": "The device name the bridge uses in its MQTT topics.",
+          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt."
+        }
+      },
+      {
+        "id": "route_bridge",
+        "type": "label",
+        "label": {
+          "en": "Bridge name",
+          "nl": "Bridgenaam"
+        },
+        "value": "",
+        "hint": {
+          "en": "The bridge name the bridge uses in its MQTT topics.",
+          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt."
+        }
+      },
+      {
+        "id": "control_enabled",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Allow control",
+          "nl": "Bediening toestaan"
+        },
+        "hint": {
+          "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin's control mode fits the setting and the bridge has write budget left. Turning this off stops changes from Homey but changes nothing on the bridge.",
+          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de regelmodus van de Daikin bij de instelling past en de bridge nog schrijfbudget heeft. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge."
+        }
+      },
+      {
+        "id": "lwt_max",
+        "type": "number",
+        "value": 45,
+        "attr": {
+          "min": 25,
+          "max": 80,
+          "step": 1
+        },
+        "units": {
+          "en": "°C",
+          "nl": "°C"
+        },
+        "label": {
+          "en": "Maximum supply temperature",
+          "nl": "Maximale aanvoertemperatuur"
+        },
+        "hint": {
+          "en": "Homey never sets or shifts the supply temperature above this value, and never above the maximum the installer set on the Daikin. Floor heating usually needs 45 °C or less; check with your installer before raising it.",
+          "nl": "Homey stelt de aanvoertemperatuur nooit hoger in dan deze waarde, en ook nooit boven het maximum dat de installateur op de Daikin heeft ingesteld. Vloerverwarming heeft meestal genoeg aan 45 °C of minder; overleg met je installateur voordat je dit verhoogt."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Daikin settings",
+      "nl": "Daikin-instellingen"
+    },
+    "children": [
+      {
+        "id": "quiet_mode",
+        "type": "dropdown",
+        "value": "0",
+        "label": {
+          "en": "Quiet mode",
+          "nl": "Stille modus"
+        },
+        "hint": {
+          "en": "Changes the quiet mode on the Daikin, which costs one write from the bridge's budget. Some newer Altherma 3 units ignore it. Shows the Daikin's own value once reported.",
+          "nl": "Wijzigt de stille modus op de Daikin; dat kost één schrijfactie van het budget van de bridge. Sommige nieuwere Altherma 3-units negeren dit. Toont de waarde van de Daikin zodra die bekend is."
+        },
+        "values": [
+          {
+            "id": "0",
+            "label": {
+              "en": "Automatic",
+              "nl": "Automatisch"
+            }
+          },
+          {
+            "id": "1",
+            "label": {
+              "en": "Always off",
+              "nl": "Altijd uit"
+            }
+          },
+          {
+            "id": "2",
+            "label": {
+              "en": "On",
+              "nl": "Aan"
+            }
+          }
+        ]
+      },
+      {
+        "id": "gas_price",
+        "type": "number",
+        "value": 1,
+        "attr": {
+          "min": 0.01,
+          "max": 655.35,
+          "step": 0.01
+        },
+        "label": {
+          "en": "Gas price",
+          "nl": "Gasprijs"
+        },
+        "hint": {
+          "en": "The gas price the hybrid uses to choose between heat pump and boiler, in the unit set on the Daikin. Changing it costs one write from the bridge's budget.",
+          "nl": "De gasprijs waarmee de hybride kiest tussen warmtepomp en ketel, in de eenheid die op de Daikin is ingesteld. Wijzigen kost één schrijfactie van het budget van de bridge."
+        }
+      }
+    ]
+  }
+]

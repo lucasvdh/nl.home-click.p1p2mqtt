@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heat output heat pump",
+    "nl": "Warmteafgifte warmtepomp"
+  },
+  "units": {
+    "en": "W",
+    "nl": "W"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/heat_output_heatpump.svg"
+}

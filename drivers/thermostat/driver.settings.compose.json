@@ -1,0 +1,50 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Bridge",
+      "nl": "Bridge"
+    },
+    "children": [
+      {
+        "id": "route_device",
+        "type": "label",
+        "label": {
+          "en": "Device name",
+          "nl": "Apparaatnaam"
+        },
+        "value": "",
+        "hint": {
+          "en": "The device name the bridge uses in its MQTT topics.",
+          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt."
+        }
+      },
+      {
+        "id": "route_bridge",
+        "type": "label",
+        "label": {
+          "en": "Bridge name",
+          "nl": "Bridgenaam"
+        },
+        "value": "",
+        "hint": {
+          "en": "The bridge name the bridge uses in its MQTT topics.",
+          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt."
+        }
+      },
+      {
+        "id": "control_enabled",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Allow control",
+          "nl": "Bediening toestaan"
+        },
+        "hint": {
+          "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin is controlled by room temperature and the bridge has write budget left. Turning heating on or off costs three writes. Turning this off stops changes from Homey but changes nothing on the bridge.",
+          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de Daikin op kamertemperatuur regelt en de bridge nog schrijfbudget heeft. Verwarming aan- of uitzetten kost drie schrijfacties. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge."
+        }
+      }
+    ]
+  }
+]

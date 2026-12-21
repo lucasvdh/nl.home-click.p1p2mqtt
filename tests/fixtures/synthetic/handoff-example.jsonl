@@ -1,0 +1,5 @@
+{"fixture":"handoff-example","synthetic":true,"firmware":"unknown","source":"handoff §5, Arnold's P1P2MQTT.md example","note":"Three example messages; the last line repeats the counter with the same value."}
+{"at":0,"topic":"P1P2/P/P1P2MQTT/bridge0/C/1/Starts_Compressor","payload":"20713"}
+{"at":100,"topic":"P1P2/P/P1P2MQTT/bridge0/A/9/ESP_Uptime","payload":"302"}
+{"at":200,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_HP2Gas_Water","payload":"22.750"}
+{"at":60000,"topic":"P1P2/P/P1P2MQTT/bridge0/C/1/Starts_Compressor","payload":"20713"}

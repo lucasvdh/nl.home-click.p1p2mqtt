@@ -1,0 +1,41 @@
+{
+  "name": "nl.home-click.p1p2mqtt",
+  "license": "GPL-3.0-only",
+  "version": "0.1.0",
+  "private": true,
+  "main": "app.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint .",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test --test-timeout=10000 --enable-source-maps \".test-build/tests/*.test.js\" \".test-build/tests/unit/**/*.test.js\"",
+    "pretest:integration": "tsc -p tsconfig.test.json",
+    "test:integration": "node --test --test-timeout=30000 --test-concurrency=1 --enable-source-maps \".test-build/tests/integration/**/*.test.js\"",
+    "test:coverage": "npm test -- --experimental-test-coverage",
+    "check-locales": "node scripts/check-locales.mjs",
+    "simulator": "tsc -p tsconfig.test.json && node --enable-source-maps .test-build/simulator/cli.js",
+    "homey-manifest": "node -e \"require('fs').existsSync('app.json') || require('fs').copyFileSync('.homeycompose/app.json', 'app.json')\"",
+    "homey-build": "npm run homey-manifest && homey app build",
+    "homey-validate": "npm run homey-manifest && homey app validate --level verified",
+    "validate:homey": "npm run homey-manifest && homey app validate --level publish",
+    "homey-review": "npm run homey-manifest && homey app review",
+    "homey-run": "npm run homey-manifest && homey app run"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.7",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "homey": "^4.6.4",
+    "mqtt": "5.18.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "aedes": "0.51.3"
+  }
+}

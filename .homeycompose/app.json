@@ -1,0 +1,56 @@
+{
+  "id": "nl.home-click.p1p2mqtt",
+  "version": "0.1.0",
+  "compatibility": ">=12.9.0",
+  "sdk": 3,
+  "brandColor": "#1F5C8A",
+  "name": {
+    "en": "P1P2MQTT",
+    "nl": "P1P2MQTT"
+  },
+  "description": {
+    "en": "Control and follow your Daikin heat pump and gas boiler, locally",
+    "nl": "Bedien en volg je Daikin-warmtepomp en gasketel, lokaal"
+  },
+  "category": "climate",
+  "platforms": [
+    "local"
+  ],
+  "tags": {
+    "en": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybrid",
+      "Heat pump",
+      "Gas boiler",
+      "MQTT"
+    ],
+    "nl": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybride",
+      "Warmtepomp",
+      "Gasketel",
+      "MQTT"
+    ]
+  },
+  "images": {
+    "xlarge": "./assets/images/xlarge.png",
+    "large": "./assets/images/large.png",
+    "small": "./assets/images/small.png"
+  },
+  "author": {
+    "name": "Lucas van der Have",
+    "email": "lucasvdhave@gmail.com"
+  },
+  "bugs": {
+    "url": "https://github.com/lucasvdh/nl.home-click.p1p2mqtt/issues"
+  },
+  "source": "https://github.com/lucasvdh/nl.home-click.p1p2mqtt",
+  "support": "https://github.com/lucasvdh/nl.home-click.p1p2mqtt/issues",
+  "permissions": []
+}

@@ -1,0 +1,42 @@
+{"fixture":"hybrid-startup","synthetic":true,"firmware":"bridge v0.9.58rc34 (assumed, key names from source 56fa520)","source":"hand-written from P1P2MQTT source key names","note":"Startup burst of an E-series hybrid, then the compressor starts. Not a capture."}
+{"at":0,"action":"connect"}
+{"at":50,"topic":"P1P2/L/P1P2MQTT/bridge0","payload":"online","retain":true}
+{"at":60,"topic":"P1P2/Z/P1P2MQTT/bridge0","payload":"192.0.2.10","retain":true}
+{"at":100,"topic":"P1P2/S/P1P2MQTT/bridge0","payload":"* P1P2MQTT bridge connected (synthetic)"}
+{"at":200,"topic":"P1P2/P/P1P2MQTT/bridge0/A/9/ESP_Uptime","payload":"12","retain":true}
+{"at":300,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_Outside","payload":"7.5","retain":true}
+{"at":310,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_R1T_HP2Gas_Water","payload":"31.25","retain":true}
+{"at":320,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_R2T_Leaving_Water","payload":"31.50","retain":true}
+{"at":330,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_R4T_Return_Water","payload":"27.00","retain":true}
+{"at":340,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_Room","payload":"20.5","retain":true}
+{"at":400,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Compressor","payload":"0","retain":true}
+{"at":410,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Gasboiler_Active","payload":"0","retain":true}
+{"at":420,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/DHW_Demand","payload":"0","retain":true}
+{"at":430,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Defrost_Active","payload":"0","retain":true}
+{"at":440,"topic":"P1P2/P/P1P2MQTT/bridge0/S/0/Climate_Heating_Request","payload":"1","retain":true}
+{"at":500,"topic":"P1P2/P/P1P2MQTT/bridge0/C/1/Starts_Compressor","payload":"20713","retain":true}
+{"at":510,"topic":"P1P2/P/P1P2MQTT/bridge0/C/1/Starts_Gasboiler","payload":"1804","retain":true}
+{"at":520,"topic":"P1P2/P/P1P2MQTT/bridge0/A/8/Control_Function","payload":"1","retain":true}
+{"at":530,"topic":"P1P2/P/P1P2MQTT/bridge0/S/0/Program_WD_Abs","payload":"1","retain":true}
+{"at":540,"topic":"P1P2/P/P1P2MQTT/bridge0/S/0/Deviation_Heating","payload":"0","retain":true}
+{"at":550,"topic":"P1P2/P/P1P2MQTT/bridge0/S/0/Abs_Heating","payload":"35.0","retain":true}
+{"at":560,"topic":"P1P2/P/P1P2MQTT/bridge0/S/8/Write_Budget","payload":"10","retain":true}
+{"at":600,"topic":"homeassistant/sensor/bridge0/P1P2MQTT_bridge0_T1_Temperature_Outside_1/config","payload":"{\"name\":\"Temperature_Outside\",\"uniq_id\":\"P1P2MQTT_bridge0_T1_Temperature_Outside_1\",\"stat_t\":\"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_Outside\",\"unit_of_meas\":\"°C\",\"dev_cla\":\"temperature\"}","retain":true}
+{"at":800,"topic":"P1P2/R/P1P2MQTT/bridge0","payload":"R T 0.000: 400010010100"}
+{"at":30000,"topic":"P1P2/P/P1P2MQTT/bridge0/A/9/ESP_Uptime","payload":"42","retain":true}
+{"at":60000,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Compressor","payload":"1","retain":true}
+{"at":60100,"topic":"P1P2/P/P1P2MQTT/bridge0/C/1/Starts_Compressor","payload":"20714","retain":true}
+{"at":90000,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_R2T_Leaving_Water","payload":"33.00","retain":true}
+{"at":90010,"topic":"P1P2/P/P1P2MQTT/bridge0/T/1/Temperature_R1T_HP2Gas_Water","payload":"32.75","retain":true}
+{"at":90100,"topic":"P1P2/P/P1P2MQTT/bridge0/M/1/Water_Pressure","payload":"1.6","retain":true}
+{"at":90110,"topic":"P1P2/P/P1P2MQTT/bridge0/M/1/Flow","payload":"14.2","retain":true}
+{"at":90120,"topic":"P1P2/P/P1P2MQTT/bridge0/M/1/ErrorCode1","payload":"0x00","retain":true}
+{"at":90130,"topic":"P1P2/P/P1P2MQTT/bridge0/M/1/ErrorCode2","payload":"0x00","retain":true}
+{"at":90140,"topic":"P1P2/P/P1P2MQTT/bridge0/M/1/ErrorSubCode","payload":"0x00","retain":true}
+{"at":90150,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Circulation_Pump","payload":"1","retain":true}
+{"at":90160,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/BUH","payload":"0","retain":true}
+{"at":90170,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Valve_DHW_Tank","payload":"0","retain":true}
+{"at":90180,"topic":"P1P2/P/P1P2MQTT/bridge0/S/1/Climate_Heating","payload":"1","retain":true}
+{"at":90190,"topic":"P1P2/P/P1P2MQTT/bridge0/C/9/Production_Heatpump","payload":"3450","retain":true}
+{"at":90200,"topic":"P1P2/P/P1P2MQTT/bridge0/C/9/Production_Gasboiler","payload":"0","retain":true}
+{"at":90210,"topic":"P1P2/P/P1P2MQTT/bridge0/C/9/COP_Lifetime","payload":"3.912","retain":true}

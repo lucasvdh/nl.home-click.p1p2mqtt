@@ -1,0 +1,52 @@
+{
+  "actions": [
+    {
+      "id": "set_heating_preset",
+      "title": {
+        "en": "Set the heating preset",
+        "nl": "Zet de verwarmingsstand"
+      },
+      "titleFormatted": {
+        "en": "Set the heating preset to [[preset]]",
+        "nl": "Zet de verwarmingsstand op [[preset]]"
+      },
+      "hint": {
+        "en": "Schedule follows the Daikin's own schedule; Comfort and Eco hold their temperature, so a setpoint from Homey is not overwritten by the schedule.",
+        "nl": "Schema volgt het eigen schema van de Daikin; Comfort en Eco houden hun temperatuur vast, zodat een instelling vanuit Homey niet door het schema wordt overschreven."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "preset",
+          "values": [
+            {
+              "id": "schedule",
+              "label": {
+                "en": "schedule",
+                "nl": "schema"
+              }
+            },
+            {
+              "id": "eco",
+              "label": {
+                "en": "eco",
+                "nl": "eco"
+              }
+            },
+            {
+              "id": "comfort",
+              "label": {
+                "en": "comfort",
+                "nl": "comfort"
+              }
+            }
+          ],
+          "title": {
+            "en": "Preset",
+            "nl": "Stand"
+          }
+        }
+      ]
+    }
+  ]
+}

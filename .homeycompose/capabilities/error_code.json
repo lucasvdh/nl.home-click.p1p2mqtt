@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Error code",
+    "nl": "Foutcode"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/capabilities/error_code.svg"
+}

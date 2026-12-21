@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Valve to hot water tank",
+    "nl": "Klep naar boiler"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Valve switched to hot water tank",
+    "nl": "Klep naar boiler omgezet"
+  },
+  "insightsTitleFalse": {
+    "en": "Valve switched to heating",
+    "nl": "Klep naar verwarming omgezet"
+  },
+  "icon": "/assets/capabilities/dhw_valve_active.svg"
+}

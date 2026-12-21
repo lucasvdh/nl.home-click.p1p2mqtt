@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Gas boiler",
+    "nl": "Gasketel"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Gas boiler started",
+    "nl": "Gasketel gestart"
+  },
+  "insightsTitleFalse": {
+    "en": "Gas boiler stopped",
+    "nl": "Gasketel gestopt"
+  },
+  "icon": "/assets/capabilities/gasboiler_active.svg"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "COP since installation",
+    "nl": "COP sinds installatie"
+  },
+  "decimals": 2,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/capabilities/cop_lifetime.svg"
+}

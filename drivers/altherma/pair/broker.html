@@ -1,0 +1,180 @@
+<form class="homey-form" id="form" onsubmit="return false">
+  <p class="homey-subtitle" data-i18n="pair.intro"></p>
+
+  <p class="p1p2-status is-error" id="error" hidden></p>
+
+  <div id="details">
+    <ol class="p1p2-steps">
+      <li data-i18n="pair.step_portal"></li>
+      <li data-i18n="pair.step_fields"></li>
+      <li data-i18n="pair.step_save"></li>
+    </ol>
+
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="host" data-i18n="pair.host_label"></label>
+      <input class="homey-form-input" id="host" type="text" readonly />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="port" data-i18n="pair.port_label"></label>
+      <input class="homey-form-input" id="port" type="text" readonly />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="username" data-i18n="pair.username_label"></label>
+      <input class="homey-form-input" id="username" type="text" readonly />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="password" data-i18n="pair.password_label"></label>
+      <input class="homey-form-input" id="password" type="text" readonly />
+    </div>
+    <p class="p1p2-hint" data-i18n="pair.copy_hint"></p>
+  </div>
+
+  <h2 class="p1p2-heading" data-i18n="pair.status_title"></h2>
+  <dl class="p1p2-status-list">
+    <dt data-i18n="pair.status_broker"></dt>
+    <dd id="status-broker">-</dd>
+    <dt data-i18n="pair.status_clients"></dt>
+    <dd id="status-clients">-</dd>
+    <dt data-i18n="pair.status_last_message"></dt>
+    <dd id="status-last">-</dd>
+  </dl>
+  <h3 class="p1p2-subheading" data-i18n="pair.installations_title"></h3>
+  <ul class="p1p2-candidates" id="candidates"></ul>
+  <p class="p1p2-status" id="status-line" hidden></p>
+
+  <button class="homey-button-primary-full" id="next" data-i18n="pair.next"></button>
+  <p class="p1p2-hint" data-i18n="pair.security"></p>
+</form>
+
+<style>
+  .p1p2-steps { margin: 0 0 16px 18px; padding: 0; font-size: 14px; line-height: 20px; }
+  .p1p2-steps li { margin-bottom: 6px; }
+  .p1p2-heading { margin: 20px 0 8px; font-size: 16px; font-weight: 600; }
+  .p1p2-subheading { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+  .p1p2-status-list { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+  .p1p2-status-list dt { color: var(--homey-text-color-light, #888); }
+  .p1p2-status-list dd { margin: 0; }
+  .p1p2-candidates { margin: 0 0 12px 18px; padding: 0; font-size: 14px; line-height: 20px; }
+  .p1p2-candidates .is-warning { color: var(--homey-color-warning, #e65100); }
+  .p1p2-status { margin: 12px 0; font-size: 14px; line-height: 20px; }
+  .p1p2-status.is-error { color: var(--homey-color-danger, #d32f2f); }
+  .p1p2-hint { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--homey-text-color-light, #888); }
+  .homey-form-input[readonly] { user-select: all; -webkit-user-select: all; }
+</style>
+
+<script>
+  (function () {
+    var POLL_MS = 2000;
+    var pollTimer = null;
+    var polling = false;
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function setText(id, text) {
+      byId(id).textContent = text == null ? "" : String(text);
+    }
+
+    function showError(text) {
+      var el = byId("error");
+      el.hidden = !text;
+      el.textContent = text || "";
+    }
+
+    function showStatusLine(text, isError) {
+      var el = byId("status-line");
+      el.hidden = !text;
+      el.textContent = text || "";
+      el.classList.toggle("is-error", !!isError);
+    }
+
+    function message(err) {
+      return (err && (err.message || String(err))) || Homey.__("error.unknown");
+    }
+
+    function relativeTime(timestamp) {
+      if (typeof timestamp !== "number") return Homey.__("pair.never");
+      var seconds = Math.max(0, Math.round((Date.now() - timestamp) / 1000));
+      if (seconds < 60) return Homey.__("pair.seconds_ago", { seconds: seconds });
+      return Homey.__("pair.minutes_ago", { minutes: Math.round(seconds / 60) });
+    }
+
+    function renderInfo(info) {
+      byId("host").value = info.host || Homey.__("pair.host_unknown");
+      byId("port").value = String(info.port);
+      byId("username").value = info.username || "";
+      byId("password").value = info.password || "";
+      if (info.error) showError(info.error);
+      else if (!info.listening) showError(Homey.__("pair.broker_not_running"));
+      else showError("");
+    }
+
+    function renderCandidates(candidates) {
+      var list = byId("candidates");
+      while (list.firstChild) list.removeChild(list.firstChild);
+      if (!candidates || candidates.length === 0) {
+        var empty = document.createElement("li");
+        empty.textContent = Homey.__("pair.no_candidates");
+        list.appendChild(empty);
+        return;
+      }
+      candidates.forEach(function (candidate) {
+        var item = document.createElement("li");
+        if (candidate.conflict) {
+          item.textContent = Homey.__("pair.conflict", { name: candidate.name });
+          item.className = "is-warning";
+        } else if (!candidate.recognized) {
+          item.textContent = Homey.__("pair.candidate_unrecognized", { name: candidate.name });
+        } else {
+          item.textContent = Homey.__("pair.candidate_recognized", { name: candidate.name });
+        }
+        list.appendChild(item);
+      });
+    }
+
+    function renderStatus(status) {
+      setText("status-broker", Homey.__(status.listening ? "pair.yes" : "pair.no"));
+      setText("status-clients", String(status.clients));
+      setText("status-last", relativeTime(status.lastMessageAt));
+      renderCandidates(status.candidates);
+    }
+
+    function poll() {
+      if (polling) return;
+      polling = true;
+      Homey.emit("broker_status", null, function (err, status) {
+        polling = false;
+        if (err) {
+          showStatusLine(message(err), true);
+          return;
+        }
+        showStatusLine("");
+        if (status) renderStatus(status);
+      });
+    }
+
+    function stopPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = null;
+    }
+
+    Homey.emit("broker_info", null, function (err, info) {
+      if (err) {
+        showError(message(err));
+      } else if (info) {
+        renderInfo(info);
+      }
+      poll();
+      pollTimer = setInterval(poll, POLL_MS);
+    });
+
+    byId("next").addEventListener("click", function () {
+      stopPolling();
+      Homey.showView("list_devices");
+    });
+
+    window.addEventListener("unload", stopPolling);
+    window.addEventListener("pagehide", stopPolling);
+  })();
+</script>

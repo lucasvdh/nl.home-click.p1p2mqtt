@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Hot water demand",
+    "nl": "Tapwatervraag"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Hot water demand started",
+    "nl": "Tapwatervraag gestart"
+  },
+  "insightsTitleFalse": {
+    "en": "Hot water demand ended",
+    "nl": "Tapwatervraag beëindigd"
+  },
+  "icon": "/assets/capabilities/dhw_demand.svg"
+}

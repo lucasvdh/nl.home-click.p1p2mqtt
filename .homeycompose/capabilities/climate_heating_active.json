@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Heating mode",
+    "nl": "Verwarmingsmodus"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Heating mode on",
+    "nl": "Verwarmingsmodus aan"
+  },
+  "insightsTitleFalse": {
+    "en": "Heating mode off",
+    "nl": "Verwarmingsmodus uit"
+  },
+  "icon": "/assets/capabilities/climate_heating_active.svg"
+}

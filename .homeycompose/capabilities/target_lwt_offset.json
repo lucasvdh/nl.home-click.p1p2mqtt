@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Heating curve shift",
+    "nl": "Stooklijncorrectie"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "units": {
+    "en": "K",
+    "nl": "K"
+  },
+  "min": -10,
+  "max": 10,
+  "step": 1,
+  "decimals": 0,
+  "insights": true,
+  "icon": "/assets/capabilities/target_lwt_offset.svg"
+}

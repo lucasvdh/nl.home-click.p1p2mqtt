@@ -1,0 +1,3 @@
+{"fixture":"meter-input","synthetic":true,"firmware":"n/a","source":"P1P2MQTT source 56fa520: topics the bridge subscribes to for external meter input","note":"Published by a meter integration, never by the bridge. Must never become a candidate."}
+{"at":0,"topic":"P1P2/P/meter/U/9/Electricity_Power","payload":"850"}
+{"at":1000,"topic":"P1P2/P/meter/U/9/Electricity_Total","payload":"12345.6"}

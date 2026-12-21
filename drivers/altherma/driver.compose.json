@@ -1,0 +1,125 @@
+{
+  "name": {
+    "en": "Daikin Altherma (P1P2MQTT)",
+    "nl": "Daikin Altherma (P1P2MQTT)"
+  },
+  "class": "heatpump",
+  "capabilities": [
+    "measure_temperature.outside",
+    "measure_temperature.after_hp",
+    "measure_temperature.lwt",
+    "measure_temperature.return",
+    "compressor_active",
+    "gasboiler_active",
+    "starts_compressor"
+  ],
+  "capabilitiesOptions": {
+    "measure_temperature": {
+      "title": {
+        "en": "Room temperature",
+        "nl": "Kamertemperatuur"
+      }
+    },
+    "measure_temperature.outside": {
+      "title": {
+        "en": "Outside temperature",
+        "nl": "Buitentemperatuur"
+      }
+    },
+    "measure_temperature.after_hp": {
+      "title": {
+        "en": "Water after heat pump",
+        "nl": "Water na warmtepomp"
+      }
+    },
+    "measure_temperature.lwt": {
+      "title": {
+        "en": "Supply water",
+        "nl": "Aanvoerwater"
+      }
+    },
+    "target_temperature.lwt": {
+      "title": {
+        "en": "Supply temperature setpoint",
+        "nl": "Gewenste aanvoertemperatuur"
+      },
+      "min": 25,
+      "max": 45,
+      "step": 1,
+      "decimals": 0
+    },
+    "measure_temperature.return": {
+      "title": {
+        "en": "Return water",
+        "nl": "Retourwater"
+      }
+    },
+    "measure_pressure.water": {
+      "title": {
+        "en": "Water pressure",
+        "nl": "Waterdruk"
+      },
+      "decimals": 0
+    },
+    "measure_water.flow": {
+      "title": {
+        "en": "Water flow",
+        "nl": "Waterdoorstroming"
+      },
+      "decimals": 1
+    },
+    "measure_temperature.dhw": {
+      "title": {
+        "en": "Hot water tank",
+        "nl": "Tapwatervat"
+      }
+    },
+    "target_temperature.dhw": {
+      "title": {
+        "en": "Hot water setpoint",
+        "nl": "Gewenste tapwatertemperatuur"
+      },
+      "min": 30,
+      "max": 75,
+      "step": 1,
+      "decimals": 0
+    },
+    "onoff.dhw": {
+      "title": {
+        "en": "Hot water",
+        "nl": "Tapwater"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "broker",
+      "navigation": {
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "prev": "broker",
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Hot water boost",
+    "nl": "Tapwater boost"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Hot water boost on",
+    "nl": "Tapwater boost aan"
+  },
+  "insightsTitleFalse": {
+    "en": "Hot water boost off",
+    "nl": "Tapwater boost uit"
+  },
+  "icon": "/assets/capabilities/dhw_boost.svg"
+}
