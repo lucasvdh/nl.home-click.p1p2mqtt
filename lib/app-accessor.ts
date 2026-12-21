@@ -1,6 +1,6 @@
 import type Homey from "homey/lib/Homey";
 
-import type { BrokerStatus, BrokerInfo } from "./app-services";
+import type { BrokerInfo, BrokerStatus, ExternalBrokerInput } from "./app-services";
 import type { Bindings } from "./bridge/bindings";
 import type { BridgeRegistry } from "./bridge/registry";
 import type { Transport } from "./mqtt/transport";
@@ -12,6 +12,9 @@ export interface AppServices {
   transportError(): string | undefined;
   brokerInfo(): Promise<BrokerInfo>;
   brokerStatus(): BrokerStatus;
+  /** Tests the broker first; on any failure the current broker stays in use. */
+  useExternalBroker(input: ExternalBrokerInput): Promise<BrokerInfo>;
+  useEmbeddedBroker(): Promise<BrokerInfo>;
   readonly commandTransport: Pick<Transport, "sendCommand">;
   readonly commands: CommandHub;
 }

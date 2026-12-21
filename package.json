@@ -31,11 +31,11 @@
     "@types/node": "^22.20.7",
     "eslint": "^10.16.0",
     "homey": "^4.6.4",
-    "mqtt": "5.18.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
-    "aedes": "0.51.3"
+    "aedes": "0.51.3",
+    "mqtt": "5.18.0"
   }
 }

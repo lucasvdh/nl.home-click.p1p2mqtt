@@ -1,6 +1,7 @@
 import type { BridgeRegistry } from "../bridge/registry";
 import type { InstallationSnapshot, RouteEvent } from "../bridge/types";
 import type { Route, Transport } from "../mqtt/transport";
+import type { DomainField } from "../protocol/types";
 import { COMMANDS, encodeCommand } from "../protocol/e-series-commands";
 import type { Clock, Log, TimerHost } from "../timer-host";
 import type { CommandErrorCode, CommandKind, CommandOutcome, CommandSpec, ControlPolicy } from "./command-types";
@@ -77,6 +78,8 @@ export function checkPreconditions(
   if (invalid) return invalid;
   if (!snapshot || snapshot.link !== "online") return "bridge_offline";
   if (snapshot.conflict) return "route_conflict";
+  // A replayed value may be hours old: control function and budget must come from the bridge itself.
+  if (!isLive(snapshot, "controlFunction") || !isLive(snapshot, "writeBudget")) return "state_unknown";
   if (numberField(snapshot, "controlFunction") !== 1) return "not_aux_controller";
   const unavailable = availabilityOf(spec, snapshot);
   if (unavailable) return unavailable;
@@ -95,9 +98,13 @@ export function checkPreconditions(
   return undefined;
 }
 
+function isLive(snapshot: InstallationSnapshot, field: DomainField): boolean {
+  return snapshot.fields[field]?.quality === "live";
+}
+
 function hasBudget(snapshot: InstallationSnapshot, cost: number): boolean {
   const budget = numberField(snapshot, "writeBudget");
-  return budget === undefined || budget >= cost;
+  return budget !== undefined && budget >= cost;
 }
 
 /** Whether the Daikin's current configuration accepts this command at all, regardless of value. */
@@ -122,9 +129,8 @@ export function controlStatus(snapshot: InstallationSnapshot | undefined, enable
   if (!snapshot || Object.keys(snapshot.fields).length === 0) return "waiting";
   if (snapshot.link !== "online") return "offline";
   if (snapshot.conflict) return "conflict";
-  const control = numberField(snapshot, "controlFunction");
-  if (control === undefined) return "waiting";
-  if (control !== 1) return "not_aux_controller";
+  if (!isLive(snapshot, "controlFunction") || !isLive(snapshot, "writeBudget")) return "waiting";
+  if (numberField(snapshot, "controlFunction") !== 1) return "not_aux_controller";
   if (numberField(snapshot, "writeBudget") === 0) return "no_budget";
   return "ready";
 }
@@ -157,9 +163,20 @@ export class CommandService {
   private inFlight: { request: Request; finish: (err?: CommandError) => void } | undefined;
   private disposed = false;
   private readonly log: Log;
+  private readonly pendingListeners = new Set<() => void>();
 
   constructor(private readonly options: CommandServiceOptions) {
     this.log = options.log ?? (() => undefined);
+  }
+
+  /** Both devices of an installation share this service; each must learn when the other's write starts or ends. */
+  onPendingChange(listener: () => void): () => void {
+    this.pendingListeners.add(listener);
+    return () => this.pendingListeners.delete(listener);
+  }
+
+  private notifyPending(): void {
+    for (const listener of [...this.pendingListeners]) listener();
   }
 
   get pending(): boolean {
@@ -192,6 +209,7 @@ export class CommandService {
         void this.send(request);
       }, this.options.coalesceMs ?? DEFAULT_COALESCE_MS);
       this.queued = { request, timer };
+      this.notifyPending();
     });
   }
 
@@ -219,6 +237,7 @@ export class CommandService {
       this.queued.request.reject(this.error("disposed", COMMANDS[this.queued.request.kind], this.queued.request.policy));
       this.queued = undefined;
     }
+    this.notifyPending();
     if (this.inFlight) this.inFlight.finish(this.error("disposed", COMMANDS[this.inFlight.request.kind], this.inFlight.request.policy));
   }
 
@@ -230,10 +249,12 @@ export class CommandService {
     const blocked = checkPreconditions(spec, request.value, snapshot, policy.enabled, policy.maxSupply);
     if (blocked === "unchanged") {
       request.resolve({ status: "unchanged", kind: request.kind, value: request.value, at: this.options.clock() });
+      this.notifyPending();
       return;
     }
     if (blocked || !snapshot) {
       request.reject(this.error(blocked ?? "bridge_offline", spec, policy));
+      this.notifyPending();
       return;
     }
 
@@ -242,6 +263,7 @@ export class CommandService {
     const finish = (err?: CommandError, outcome?: CommandOutcome) => {
       if (this.inFlight?.request !== request) return;
       this.inFlight = undefined;
+      this.notifyPending();
       this.options.timers.clearTimeout(cleanup.timer);
       cleanup.unsubscribe?.();
       if (err) {
@@ -269,7 +291,17 @@ export class CommandService {
       }
     });
     cleanup.timer = this.options.timers.setTimeout(
-      () => finish(this.error("timeout", spec, policy)),
+      () => {
+        // After a reconnect the bridge may not repeat a value that did not change; the last report already matched.
+        const reported = registry.snapshot(route);
+        const live = reported?.fields[spec.feedbackField]?.quality === "live";
+        const known = reported && live ? numberField(reported, spec.feedbackField) : undefined;
+        if (known !== undefined && same(known, request.value)) {
+          finish(undefined, { status: "unchanged", kind: request.kind, value: request.value, at: this.options.clock() });
+        } else {
+          finish(this.error("timeout", spec, policy));
+        }
+      },
       this.options.confirmTimeoutMs ?? DEFAULT_CONFIRM_TIMEOUT_MS,
     );
 

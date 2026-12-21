@@ -26,5 +26,5 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Internal planning notes that quote private correspondence
+# Internal planning and context
 /context/

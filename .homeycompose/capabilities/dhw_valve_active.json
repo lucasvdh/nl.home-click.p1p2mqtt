@@ -2,7 +2,7 @@
   "type": "boolean",
   "title": {
     "en": "Valve to hot water tank",
-    "nl": "Klep naar boiler"
+    "nl": "Klep naar tapwatervat"
   },
   "getable": true,
   "setable": false,
@@ -10,7 +10,7 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Valve switched to hot water tank",
-    "nl": "Klep naar boiler omgezet"
+    "nl": "Klep naar tapwatervat omgezet"
   },
   "insightsTitleFalse": {
     "en": "Valve switched to heating",

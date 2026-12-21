@@ -228,8 +228,14 @@ export class BridgeRegistry {
     this.setRouteLink(state, "offline", "bridge_reported_offline");
   }
 
+  /** A retained "online" from an external broker only says the bridge was online when last seen: it lifts "offline" to "unknown", never starts a session. */
   private applyAvailability(state: RouteState, online: boolean | undefined, message: Incoming): void {
-    if (online === true && state.link !== "online") this.startSession(state, message.connectionId);
+    if (online !== true || state.link === "online") return;
+    if (message.origin === "broker-replay") {
+      if (state.link === "offline") this.setRouteLink(state, "unknown", "replayed_online");
+      return;
+    }
+    this.startSession(state, message.connectionId);
   }
 
   private startSession(state: RouteState, connectionId: string | undefined): void {
@@ -283,7 +289,8 @@ export class BridgeRegistry {
     const previous = state.fields[field];
     if (previous && previous.receivedAt > current.receivedAt) return;
     state.fields[field] = current;
-    if (previous && previous.value === current.value && previous.quality === current.quality) return;
+    // A repeat in a new session is still reported: it can confirm a write sent after a reconnect.
+    if (previous && previous.value === current.value && previous.quality === current.quality && previous.session === current.session) return;
     const transition =
       current.quality === "live" &&
       previous !== undefined &&

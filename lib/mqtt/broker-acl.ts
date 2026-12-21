@@ -1,4 +1,4 @@
-// One shared credential for every bridge in v1: routes are not isolated per bridge, so these rules
+// One shared credential for every bridge: routes are not isolated per bridge, so these rules
 // only keep bridges from commanding each other and from reading other routes' commands.
 // See docs/development/implementation-plan.md.
 

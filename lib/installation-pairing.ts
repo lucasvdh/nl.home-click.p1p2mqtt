@@ -15,6 +15,8 @@ export function registerPairing(driver: Homey.Driver, session: Homey.Driver.Pair
 
   session.setHandler("broker_info", async () => app.brokerInfo());
   session.setHandler("broker_status", async () => app.brokerStatus());
+  session.setHandler("use_external_broker", async (input: unknown) => app.useExternalBroker((input ?? {})));
+  session.setHandler("use_embedded_broker", async () => app.useEmbeddedBroker());
   session.setHandler("list_devices", async () => {
     const candidates = app.registry.candidates().filter((c) => c.recognized);
     const usable = candidates.filter((c) => !c.conflict);

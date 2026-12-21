@@ -3,6 +3,54 @@
 
   <p class="p1p2-status is-error" id="error" hidden></p>
 
+  <fieldset class="homey-form-fieldset">
+    <legend class="homey-form-legend" data-i18n="pair.mode_title"></legend>
+    <label class="homey-form-radio">
+      <input class="homey-form-radio-input" type="radio" name="mode" value="embedded" id="mode-embedded" />
+      <span class="homey-form-radio-checkmark"></span>
+      <span class="homey-form-radio-text" data-i18n="pair.mode_embedded"></span>
+    </label>
+    <label class="homey-form-radio">
+      <input class="homey-form-radio-input" type="radio" name="mode" value="external" id="mode-external" />
+      <span class="homey-form-radio-checkmark"></span>
+      <span class="homey-form-radio-text" data-i18n="pair.mode_external"></span>
+    </label>
+  </fieldset>
+  <p class="p1p2-status is-warning" id="switch-warning" data-i18n="pair.switch_warning" hidden></p>
+
+  <div id="external" hidden>
+    <p class="p1p2-hint" data-i18n="pair.mode_external_hint"></p>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ext-host" data-i18n="pair.host_label"></label>
+      <input class="homey-form-input" id="ext-host" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ext-port" data-i18n="pair.port_label"></label>
+      <input class="homey-form-input" id="ext-port" type="number" min="1" max="65535" value="1883" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ext-username" data-i18n="pair.username_label"></label>
+      <input class="homey-form-input" id="ext-username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="ext-password" data-i18n="pair.password_label"></label>
+      <input class="homey-form-input" id="ext-password" type="password" autocomplete="off" />
+      <p class="p1p2-hint" id="ext-password-keep" data-i18n="pair.external_password_keep" hidden></p>
+    </div>
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="ext-tls" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" data-i18n="pair.external_tls"></span>
+    </label>
+    <p class="p1p2-status" id="ext-result" hidden></p>
+    <button class="homey-button-secondary-full" id="ext-test" data-i18n="pair.external_test"></button>
+    <p class="p1p2-hint" data-i18n="pair.unique_route_hint"></p>
+  </div>
+
+  <div id="embedded-switch" hidden>
+    <button class="homey-button-secondary-full" id="use-embedded" data-i18n="pair.embedded_switch"></button>
+  </div>
+
   <div id="details">
     <ol class="p1p2-steps">
       <li data-i18n="pair.step_portal"></li>
@@ -31,10 +79,10 @@
 
   <h2 class="p1p2-heading" data-i18n="pair.status_title"></h2>
   <dl class="p1p2-status-list">
-    <dt data-i18n="pair.status_broker"></dt>
+    <dt id="status-broker-label" data-i18n="pair.status_broker"></dt>
     <dd id="status-broker">-</dd>
-    <dt data-i18n="pair.status_clients"></dt>
-    <dd id="status-clients">-</dd>
+    <dt class="embedded-only" data-i18n="pair.status_clients"></dt>
+    <dd class="embedded-only" id="status-clients">-</dd>
     <dt data-i18n="pair.status_last_message"></dt>
     <dd id="status-last">-</dd>
   </dl>
@@ -58,6 +106,9 @@
   .p1p2-candidates .is-warning { color: var(--homey-color-warning, #e65100); }
   .p1p2-status { margin: 12px 0; font-size: 14px; line-height: 20px; }
   .p1p2-status.is-error { color: var(--homey-color-danger, #d32f2f); }
+  .p1p2-status.is-warning { color: var(--homey-color-warning, #e65100); }
+  .homey-form-fieldset { margin-bottom: 12px; }
+  #ext-test, #use-embedded { margin-top: 12px; }
   .p1p2-hint { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--homey-text-color-light, #888); }
   .homey-form-input[readonly] { user-select: all; -webkit-user-select: all; }
 </style>
@@ -100,15 +151,93 @@
       return Homey.__("pair.minutes_ago", { minutes: Math.round(seconds / 60) });
     }
 
-    function renderInfo(info) {
-      byId("host").value = info.host || Homey.__("pair.host_unknown");
-      byId("port").value = String(info.port);
-      byId("username").value = info.username || "";
-      byId("password").value = info.password || "";
-      if (info.error) showError(info.error);
-      else if (!info.listening) showError(Homey.__("pair.broker_not_running"));
-      else showError("");
+    var activeMode = null;
+    var busy = false;
+
+    function showSection(mode) {
+      byId("details").hidden = mode !== "embedded" || activeMode !== "embedded";
+      byId("external").hidden = mode !== "external";
+      byId("embedded-switch").hidden = !(mode === "embedded" && activeMode === "external");
+      byId("switch-warning").hidden = mode === activeMode;
+      Array.prototype.forEach.call(document.querySelectorAll(".embedded-only"), function (el) {
+        el.hidden = activeMode !== "embedded";
+      });
+      setText("status-broker-label", Homey.__(activeMode === "external" ? "pair.status_connected" : "pair.status_broker"));
     }
+
+    function showResult(text, isError) {
+      var el = byId("ext-result");
+      el.hidden = !text;
+      el.textContent = text || "";
+      el.classList.toggle("is-error", !!isError);
+    }
+
+    function renderInfo(info) {
+      activeMode = info.mode;
+      byId(info.mode === "external" ? "mode-external" : "mode-embedded").checked = true;
+      if (info.mode === "external") {
+        byId("ext-host").value = info.host;
+        byId("ext-port").value = String(info.port);
+        byId("ext-username").value = info.username || "";
+        byId("ext-tls").checked = !!info.tls;
+        byId("ext-password-keep").hidden = false;
+        if (info.connected) showResult(Homey.__("pair.external_connected", { host: info.host, port: info.port }), false);
+      } else {
+        byId("host").value = info.host || Homey.__("pair.host_unknown");
+        byId("port").value = String(info.port);
+        byId("username").value = info.username || "";
+        byId("password").value = info.password || "";
+      }
+      if (info.error) showError(info.error);
+      else if (info.mode === "embedded" && !info.listening) showError(Homey.__("pair.broker_not_running"));
+      else showError("");
+      showSection(info.mode);
+    }
+
+    function switched(err, info) {
+      busy = false;
+      byId("ext-test").disabled = false;
+      byId("use-embedded").disabled = false;
+      if (err) {
+        showResult(message(err), true);
+        return;
+      }
+      showResult("");
+      if (info) renderInfo(info);
+      poll();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("input[name=mode]"), function (radio) {
+      radio.addEventListener("change", function () {
+        showResult("");
+        showSection(radio.value);
+      });
+    });
+
+    byId("ext-test").addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      byId("ext-test").disabled = true;
+      showResult(Homey.__("pair.external_testing"), false);
+      Homey.emit(
+        "use_external_broker",
+        {
+          host: byId("ext-host").value,
+          port: byId("ext-port").value,
+          username: byId("ext-username").value,
+          password: byId("ext-password").value,
+          tls: byId("ext-tls").checked,
+        },
+        switched,
+      );
+    });
+
+    byId("use-embedded").addEventListener("click", function () {
+      if (busy) return;
+      busy = true;
+      byId("use-embedded").disabled = true;
+      Homey.emit("use_embedded_broker", null, switched);
+    });
 
     function renderCandidates(candidates) {
       var list = byId("candidates");
@@ -135,7 +264,7 @@
 
     function renderStatus(status) {
       setText("status-broker", Homey.__(status.listening ? "pair.yes" : "pair.no"));
-      setText("status-clients", String(status.clients));
+      setText("status-clients", status.clients == null ? "-" : String(status.clients));
       setText("status-last", relativeTime(status.lastMessageAt));
       renderCandidates(status.candidates);
     }

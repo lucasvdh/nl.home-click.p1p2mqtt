@@ -2,7 +2,7 @@ import Homey from "homey";
 
 import { getApp } from "./app-accessor";
 import type { DeviceRole } from "./bridge/bindings";
-import type { Availability, CapabilityBinding, SettingBinding } from "./bridge/device-model";
+import type { Availability, CapabilityBinding } from "./bridge/device-model";
 import {
   availabilityFor,
   bindingsFor,
@@ -13,7 +13,7 @@ import {
   SETTING_MODELS,
   shouldAddCapability,
 } from "./bridge/device-model";
-import type { FieldChange, FieldValue, InstallationSnapshot, RouteEvent } from "./bridge/types";
+import type { FieldChange, FieldSamples, FieldValue, InstallationSnapshot, RouteEvent } from "./bridge/types";
 import type { Route } from "./mqtt/transport";
 import { COMMANDS } from "./protocol/e-series-commands";
 import type { DomainField } from "./protocol/types";
@@ -44,6 +44,9 @@ export abstract class InstallationDevice extends Homey.Device {
   private shownControlStatus: string | undefined;
   private readonly shownRanges = new Map<string, string>();
   private commandWarning = false;
+  private offPending: (() => void) | undefined;
+  /** Homey stores new settings only after onSettings resolves; until then this holds what the user just saved. */
+  private savedSettings: Record<string, unknown> | undefined;
 
   async onInit(): Promise<void> {
     const app = getApp(this.homey);
@@ -58,8 +61,11 @@ export abstract class InstallationDevice extends Homey.Device {
       app.bindings.claim(this.installationId, route, this.role, Date.now());
     } catch (err) {
       this.error("[device] route already bound to another installation", err);
+      await this.setUnavailable(this.homey.__("device.unavailable.route_taken"));
+      return;
     }
     this.lease = app.commands.acquire(route);
+    this.offPending = this.lease.service.onPendingChange(() => this.enqueue(() => this.refreshControlStatus()));
 
     if (!this.hasCapability("control_status")) await this.addCapability("control_status");
     for (const binding of CAPABILITY_MODELS[this.role]) {
@@ -83,12 +89,16 @@ export abstract class InstallationDevice extends Homey.Device {
     return this.route ? getApp(this.homey).registry.snapshot(this.route) : undefined;
   }
 
-  protected policy(): ControlPolicy {
-    return { enabled: this.getSetting("control_enabled") === true, maxSupply: DEFAULT_MAX_SUPPLY_C };
+  protected setting(key: string): unknown {
+    return this.savedSettings && key in this.savedSettings ? this.savedSettings[key] : this.getSetting(key);
   }
 
-  /** Hook for role-specific reactions to a field change, such as Flow triggers. */
-  protected async onFieldChange(_change: FieldChange): Promise<void> {}
+  protected policy(): ControlPolicy {
+    return { enabled: this.setting("control_enabled") === true, maxSupply: DEFAULT_MAX_SUPPLY_C };
+  }
+
+  /** Hook for role-specific reactions to a field change, such as Flow triggers; `fields` is the state right after this change. */
+  protected async onFieldChange(_change: FieldChange, _fields: FieldSamples): Promise<void> {}
 
   controlStatus(): ControlStatus | "no_room_control" {
     return this.lease?.service.status(this.policy()) ?? "waiting";
@@ -96,10 +106,24 @@ export abstract class InstallationDevice extends Homey.Device {
 
   /** For Flow actions: resolves only once the Daikin reported the new setting. */
   async requestCommand(kind: CommandKind, value: number): Promise<CommandOutcome> {
-    const outcome = await this.runCommand(kind, value);
+    let outcome: CommandOutcome | "superseded";
+    try {
+      outcome = await this.runCommand(kind, value);
+    } catch (err) {
+      this.enqueue(() => this.resync(kind));
+      throw err;
+    }
     if (outcome === "superseded") throw new Error(this.homey.__("command.error.superseded"));
+    this.enqueue(() => this.resync(kind));
     await this.clearCommandWarning();
     return outcome;
+  }
+
+  /** Puts the capabilities and settings of this command back on the Daikin's last report, e.g. after "unchanged" or a failure. */
+  private async resync(kind: CommandKind): Promise<void> {
+    const field = COMMANDS[kind].feedbackField;
+    const sample = this.snapshot()?.fields[field];
+    if (sample) await this.applyField(field, sample.value);
   }
 
   requireBoolean(field: DomainField): boolean {
@@ -117,21 +141,10 @@ export abstract class InstallationDevice extends Homey.Device {
     if (!kind) return;
     const value = binding.fromCapability ? binding.fromCapability(raw) : typeof raw === "number" ? raw : undefined;
     this.assertSendable(kind, value);
-    this.dispatch(kind, value as number, async () => {
-      const confirmed = this.snapshot()?.fields[binding.field]?.value;
-      if (confirmed !== undefined) await this.setCapabilityValue(binding.capability, capabilityValue(binding, confirmed, this.snapshot()?.fields));
-    });
+    this.dispatch(kind, value as number);
   }
 
-  private async onCommandSetting(binding: SettingBinding, raw: unknown): Promise<void> {
-    const value = binding.fromSetting(raw);
-    this.assertSendable(binding.command, value);
-    this.dispatch(binding.command, value as number, async () => {
-      const confirmed = this.snapshot()?.fields[binding.field]?.value;
-      const setting = confirmed === undefined ? undefined : binding.toSetting(confirmed);
-      if (setting !== undefined) await this.setSettings({ [binding.setting]: setting });
-    });
-  }
+
 
   private assertSendable(kind: CommandKind, value: number | undefined): void {
     const blocked = value === undefined ? "not_supported" : (this.lease?.service.precheck(kind, value, this.policy()) ?? "bridge_offline");
@@ -141,13 +154,15 @@ export abstract class InstallationDevice extends Homey.Device {
     throw new Error(this.commandMessage(new CommandError(blocked, blocked, { min: range.min, max, step: range.step })));
   }
 
-  private dispatch(kind: CommandKind, value: number, revert: () => Promise<void>): void {
+  private dispatch(kind: CommandKind, value: number): void {
     void this.runCommand(kind, value)
       .then(async (outcome) => {
-        if (outcome !== "superseded") await this.clearCommandWarning();
+        if (outcome === "superseded") return;
+        this.enqueue(() => this.resync(kind));
+        await this.clearCommandWarning();
       })
       .catch(async (err: Error) => {
-        await revert();
+        this.enqueue(() => this.resync(kind));
         this.commandWarning = true;
         await this.setWarning(err.message);
       })
@@ -190,21 +205,36 @@ export abstract class InstallationDevice extends Homey.Device {
   }
 
   async onSettings({ newSettings, changedKeys }: { newSettings: Record<string, unknown>; changedKeys: string[] }): Promise<void> {
-    for (const binding of SETTING_MODELS[this.role]) {
-      if (changedKeys.includes(binding.setting)) await this.onCommandSetting(binding, newSettings[binding.setting]);
+    const previous = this.savedSettings;
+    this.savedSettings = { ...newSettings };
+    const writes: Array<{ kind: CommandKind; value: number }> = [];
+    try {
+      for (const binding of SETTING_MODELS[this.role]) {
+        if (!changedKeys.includes(binding.setting)) continue;
+        const value = binding.fromSetting(newSettings[binding.setting]);
+        this.assertSendable(binding.command, value);
+        writes.push({ kind: binding.command, value: value as number });
+      }
+    } catch (err) {
+      this.savedSettings = previous;
+      throw err;
     }
+    for (const write of writes) this.dispatch(write.kind, write.value);
     this.enqueue(() => this.refreshControlStatus());
     this.enqueue(() => this.refreshRanges());
   }
 
   private onRouteEvent(event: RouteEvent): void {
     if (this.stopped) return;
-    if (event.type === "field") this.enqueue(() => this.applyChange(event.change));
+    if (event.type === "field") {
+      const fields = { ...this.snapshot()?.fields };
+      this.enqueue(() => this.applyChange(event.change, fields));
+    }
     this.enqueue(() => this.refreshAvailability());
     this.enqueue(() => this.refreshControlStatus());
   }
 
-  private async applyChange(change: FieldChange): Promise<void> {
+  private async applyChange(change: FieldChange, fields: FieldSamples): Promise<void> {
     await this.applyField(change.field, change.current.value);
     if (CONFIGURATION_FIELDS.includes(change.field)) {
       for (const [field, sample] of Object.entries(this.snapshot()?.fields ?? {})) {
@@ -216,7 +246,7 @@ export abstract class InstallationDevice extends Homey.Device {
     if (Object.values(COMMANDS).some((spec) => spec.minField === change.field || spec.maxField === change.field)) {
       await this.refreshRanges();
     }
-    await this.onFieldChange(change);
+    await this.onFieldChange(change, fields);
   }
 
   private async applyField(field: DomainField, value: FieldValue): Promise<void> {
@@ -235,7 +265,9 @@ export abstract class InstallationDevice extends Homey.Device {
     for (const binding of SETTING_MODELS[this.role]) {
       if (binding.field !== field) continue;
       const next = binding.toSetting(value);
-      if (next !== undefined && this.getSetting(binding.setting) !== next) await this.setSettings({ [binding.setting]: next });
+      if (next === undefined || this.setting(binding.setting) === next) continue;
+      await this.setSettings({ [binding.setting]: next });
+      if (this.savedSettings) this.savedSettings[binding.setting] = next;
     }
   }
 
@@ -249,11 +281,12 @@ export abstract class InstallationDevice extends Homey.Device {
       const { min, max, step } = this.lease.service.range(spec, this.policy());
       const key = `${min}/${max}/${step}`;
       if (this.shownRanges.get(binding.capability) === key) continue;
-      this.shownRanges.set(binding.capability, key);
       const current: unknown = this.getCapabilityOptions(binding.capability);
       const options = (current && typeof current === "object" ? current : {}) as { min?: unknown; max?: unknown; step?: unknown };
-      if (options.min === min && options.max === max && options.step === step) continue;
-      await this.setCapabilityOptions(binding.capability, { ...options, min, max, step });
+      if (options.min !== min || options.max !== max || options.step !== step) {
+        await this.setCapabilityOptions(binding.capability, { ...options, min, max, step });
+      }
+      this.shownRanges.set(binding.capability, key);
     }
   }
 
@@ -286,11 +319,13 @@ export abstract class InstallationDevice extends Homey.Device {
     }
     await this.setAvailable();
     if (next.warning === "conflict") await this.setWarning(this.homey.__("device.warning.conflict"));
-    else await this.unsetWarning();
+    else if (!this.commandWarning) await this.unsetWarning();
   }
 
   private teardown(): void {
     this.stopped = true;
+    this.offPending?.();
+    this.offPending = undefined;
     this.lease?.release();
     this.lease = undefined;
     this.unsubscribe?.();

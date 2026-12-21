@@ -8,9 +8,9 @@ Keep both in sync when a rule changes.
 
 ## About this app
 
-- **App:** Daikin P1P2MQTT (`nl.home-click.p1p2mqtt`; **provisional**: the final organisation, repository and URLs in `.homeycompose/app.json` must be agreed with Arnold Niessen before registration or publication, see handoff §14), Homey SDK v3, TypeScript, Node.js runtime.
+- **App:** Daikin P1P2MQTT (`nl.home-click.p1p2mqtt`; **provisional** until registration: an app id cannot be changed later), Homey SDK v3, TypeScript, Node.js runtime.
 - **What it does:** Reads and controls a Daikin Altherma (E-series, first target a hybrid with gas boiler) through Arnold Niessen's P1P2MQTT bridge over MQTT, locally: temperatures, compressor and boiler activity, counters, error codes, setpoints, hot water, Flow cards. Per installation/bridge a heat pump device and an optional room thermostat device, sharing one command path.
-- **Platforms:** `local`. Connectivity: `lan`. The app embeds an MQTT broker (Aedes on a TCP port); an external broker mode is planned (work package C).
+- **Platforms:** `local`. Connectivity: `lan`. The app embeds an MQTT broker (Aedes on a TCP port) or connects to an existing broker (MQTT.js); the mode is app-wide.
 - **Minimum Homey version:** `>=12.9.0` (from 12.9.0 on, apps run on Node 22 on every platform).
 - **Supported languages:** `en, nl`. Every user-facing string exists in all of them.
 - **Community topic:** none yet (add `homeyCommunityTopicId` once the topic exists).

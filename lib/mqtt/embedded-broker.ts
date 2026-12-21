@@ -1,4 +1,5 @@
 import { createServer, type Server, type Socket } from "node:net";
+import { Duplex, PassThrough } from "node:stream";
 
 import Aedes, { type AedesPublishPacket, type AuthenticateError, type Client } from "aedes";
 
@@ -6,6 +7,7 @@ import { BrokerError, NotConnectedError } from "../errors";
 import type { Clock, Log } from "../timer-host";
 import { canPublish, canSubscribe } from "./broker-acl";
 import { type BrokerCredentials, credentialsMatch, redact } from "./credentials";
+import { PacketSizeGuard } from "./packet-guard";
 import type { Incoming, LinkEvent, Route, Transport } from "./transport";
 import { routeKey } from "./transport";
 
@@ -99,8 +101,10 @@ export class EmbeddedBroker implements Transport {
       this.sockets.add(socket);
       socket.on("close", () => this.sockets.delete(socket));
       socket.on("error", () => undefined);
-      broker.handle(socket);
+      broker.handle(guarded(socket));
     });
+    // Counts raw sockets too: Aedes only checks maxClients after a CONNECT has been parsed.
+    server.maxConnections = this.options.maxClients * 2;
 
     try {
       await new Promise<void>((resolve, reject) => {
@@ -145,7 +149,8 @@ export class EmbeddedBroker implements Transport {
     const topic = `P1P2/W/${route.deviceName}/${route.bridgeName}`;
     await new Promise<void>((resolve, reject) => {
       broker.publish(
-        { cmd: "publish", topic, payload: Buffer.from(payload), qos: 1, retain: false, dup: false },
+        // QoS 0: with QoS 1 a persistent session would deliver an unacknowledged write again after a reconnect.
+        { cmd: "publish", topic, payload: Buffer.from(payload), qos: 0, retain: false, dup: false },
         (err?: Error) => (err ? reject(err) : resolve()),
       );
     });
@@ -288,4 +293,26 @@ function toBrokerError(err: unknown, port: number): BrokerError {
   if (code === "EADDRINUSE") return new BrokerError("port_in_use", `port ${port} is in use`, { cause: err });
   if (code === "EACCES") return new BrokerError("port_denied", `port ${port} is not allowed`, { cause: err });
   return new BrokerError("listen_failed", `could not listen on port ${port}`, { cause: err });
+}
+
+/** A CONNECT is a few hundred bytes; P1P2MQTT's largest messages (discovery configs) stay well below 64 KB. */
+const PACKET_LIMITS = { firstPacketMax: 4 * 1024, packetMax: 64 * 1024 };
+
+function guarded(socket: Socket): Duplex {
+  const guard = new PacketSizeGuard(PACKET_LIMITS);
+  const inbound = new PassThrough();
+  socket.on("data", (chunk: Buffer) => {
+    if (!guard.push(chunk)) {
+      socket.destroy();
+      return;
+    }
+    if (!inbound.write(chunk)) socket.pause();
+  });
+  inbound.on("drain", () => socket.resume());
+  socket.on("end", () => inbound.end());
+  const connection = Duplex.from({ readable: inbound, writable: socket });
+  socket.on("close", () => connection.destroy());
+  connection.on("close", () => socket.destroy());
+  connection.on("error", () => undefined);
+  return connection;
 }

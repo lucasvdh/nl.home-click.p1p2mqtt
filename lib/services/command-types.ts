@@ -40,6 +40,7 @@ export type CommandErrorCode =
   | "route_conflict"
   | "bridge_offline"
   | "mode_unknown"
+  | "state_unknown"
   | "mode_mismatch"
   | "no_room_control"
   | "not_supported"

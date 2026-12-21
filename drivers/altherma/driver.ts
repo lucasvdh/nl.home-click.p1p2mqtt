@@ -1,6 +1,7 @@
 import Homey from "homey";
 
 import type { TriggerId } from "../../lib/bridge/device-model";
+import { QUIET_MODES } from "../../lib/bridge/device-model";
 import { registerPairing } from "../../lib/installation-pairing";
 import type { CommandKind } from "../../lib/services/command-types";
 
@@ -31,7 +32,7 @@ class AlthermaDriver extends Homey.Driver {
     action<{ offset: number }>("set_lwt_offset", "lwtDeviation", (a) => a.offset);
     action<{ temperature: number }>("set_dhw_setpoint", "dhwSetpoint", (a) => a.temperature);
     action<{ state: string }>("set_dhw_boost", "dhwBoost", (a) => (a.state === "on" ? 1 : 0));
-    action<{ mode: string }>("set_quiet_mode", "quietMode", (a) => Number(a.mode));
+    action<{ mode: string }>("set_quiet_mode", "quietMode", (a) => QUIET_MODES.indexOf(a.mode as (typeof QUIET_MODES)[number]));
   }
 
   async trigger(id: TriggerId, device: AlthermaDevice): Promise<void> {

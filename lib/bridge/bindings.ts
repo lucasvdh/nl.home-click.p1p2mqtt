@@ -29,11 +29,11 @@ function isRole(value: unknown): value is DeviceRole {
   return value === "heatpump" || value === "thermostat";
 }
 
-/** Version 1 bindings predate the thermostat and have no holders: their only device was the heat pump. */
 function toBinding(value: unknown): Binding | undefined {
   const b = value as Partial<Binding> | null;
   if (!b || typeof b.installationId !== "string" || !isRoute(b.route) || typeof b.boundAt !== "number") return undefined;
-  const holders = Array.isArray(b.holders) ? b.holders.filter(isRole) : ["heatpump" as const];
+  if (!Array.isArray(b.holders)) return undefined;
+  const holders = b.holders.filter(isRole);
   return { installationId: b.installationId, route: { ...b.route }, boundAt: b.boundAt, holders };
 }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { loadOrCreateBrokerConfig } from "../../lib/broker-config";
+import { loadOrCreateBrokerConfig, parseExternalInput } from "../../lib/broker-config";
 
 const CREDS = { username: "homey-abc123", password: "p".repeat(24) };
 
@@ -25,5 +25,33 @@ describe("loadOrCreateBrokerConfig", () => {
   it("replaces a corrupt config", () => {
     const config = loadOrCreateBrokerConfig({ mode: "embedded", port: 99999, credentials: CREDS }, () => undefined, () => CREDS);
     assert.equal(config.port, 1883);
+  });
+});
+
+describe("external broker settings", () => {
+  const EXTERNAL = { host: "mqtt.local", port: 1883, username: "homey", password: "secret", tls: false, clientId: "homey-p1p2mqtt-1a2b3c4d" };
+
+  it("keeps the external settings and the embedded credentials side by side", () => {
+    const stored = { mode: "external", port: 1883, credentials: CREDS, external: EXTERNAL };
+    assert.deepEqual(loadOrCreateBrokerConfig(stored, () => undefined), stored);
+  });
+
+  it("falls back to the embedded broker when the external settings are damaged", () => {
+    const stored = { mode: "external", port: 1883, credentials: CREDS, external: { ...EXTERNAL, port: "x" } };
+    const config = loadOrCreateBrokerConfig(stored, () => undefined);
+    assert.equal(config.mode, "embedded");
+    assert.deepEqual(config.credentials, CREDS);
+  });
+
+  it("accepts a host name or IP with a port given as text, and empty credentials", () => {
+    const parsed = parseExternalInput({ host: " 192.168.1.10 ", port: "8883", username: "", tls: true }, "id");
+    assert.deepEqual(parsed, { ok: true, value: { host: "192.168.1.10", port: 8883, username: undefined, password: undefined, tls: true, clientId: "id" } });
+  });
+
+  it("refuses a URL, a path or a bad port", () => {
+    assert.deepEqual(parseExternalInput({ host: "mqtt://broker", port: 1883 }, "id"), { ok: false, error: "host" });
+    assert.deepEqual(parseExternalInput({ host: "broker/x", port: 1883 }, "id"), { ok: false, error: "host" });
+    assert.deepEqual(parseExternalInput({ host: "broker", port: 0 }, "id"), { ok: false, error: "port" });
+    assert.deepEqual(parseExternalInput({ host: "broker", port: 1883, password: "x".repeat(300) }, "id"), { ok: false, error: "password" });
   });
 });

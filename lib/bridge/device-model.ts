@@ -25,6 +25,8 @@ const booleanAsNumber = (value: unknown): number | undefined => (typeof value ==
 const asNumber = (value: unknown): number | undefined => (typeof value === "number" ? value : undefined);
 
 export const PRESETS = ["schedule", "eco", "comfort"] as const;
+/** Indexed by the Daikin's quiet mode value: 0 automatic, 1 always off, 2 on. */
+export const QUIET_MODES = ["auto", "off", "on"] as const;
 
 export const ERROR_FIELDS = ["errorCode1", "errorCode2", "errorSubCode"] as const satisfies readonly DomainField[];
 
@@ -59,7 +61,7 @@ export const CAPABILITY_MODELS: Record<DeviceRole, readonly CapabilityBinding[]>
     { capability: "target_temperature.lwt", field: "lwtAbsoluteHeating", command: "lwtAbsolute", fromCapability: asNumber },
     { capability: "target_lwt_offset", field: "lwtDeviation", command: "lwtDeviation", fromCapability: asNumber },
     { capability: "measure_temperature.dhw", field: "dhwTankTemperature" },
-    { capability: "measure_pressure.water", field: "waterPressure", toCapability: (v) => (typeof v === "number" ? Math.round(v * 1000) : undefined) },
+    { capability: "water_pressure", field: "waterPressure" },
     { capability: "measure_water.flow", field: "waterFlow" },
     { capability: "error_code", field: "errorCode1", combines: ERROR_FIELDS, derive: errorCodeOf },
     {
@@ -121,8 +123,11 @@ export const SETTING_MODELS: Record<DeviceRole, readonly SettingBinding[]> = {
       setting: "quiet_mode",
       field: "quietMode",
       command: "quietMode",
-      toSetting: (value) => (typeof value === "number" ? String(value) : undefined),
-      fromSetting: (value) => (value === "0" || value === "1" || value === "2" ? Number(value) : undefined),
+      toSetting: (value) => (typeof value === "number" ? QUIET_MODES[value] : undefined),
+      fromSetting: (value) => {
+        const index = QUIET_MODES.indexOf(value as (typeof QUIET_MODES)[number]);
+        return index >= 0 ? index : undefined;
+      },
     },
     {
       setting: "gas_price",

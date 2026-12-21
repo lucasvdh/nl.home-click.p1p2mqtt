@@ -1,7 +1,7 @@
 {
   "name": {
-    "en": "Daikin room thermostat (P1P2MQTT)",
-    "nl": "Daikin-kamerthermostaat (P1P2MQTT)"
+    "en": "Daikin room thermostat",
+    "nl": "Daikin-kamerthermostaat"
   },
   "class": "thermostat",
   "capabilities": [

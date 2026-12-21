@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
+import { connect as rawConnect } from "node:net";
 import { join } from "node:path";
 import { after, afterEach, describe, it } from "node:test";
 
@@ -253,5 +254,29 @@ describe("EmbeddedBroker", () => {
       messages.map((m) => m.topic),
       published,
     );
+  });
+
+  it("cuts a connection that announces an oversized packet before logging in (safety review #1)", async () => {
+    const { port, broker } = await startBroker();
+    const socket = rawConnect(port, "127.0.0.1");
+    await new Promise<void>((resolve) => socket.once("connect", () => resolve()));
+    let closed = false;
+    socket.on("close", () => (closed = true));
+    socket.on("error", () => undefined);
+    // CONNECT with a remaining length of 200 MB (varint 0x80 0x80 0xE8 0x5F), then a trickle of bytes.
+    socket.write(Buffer.from([0x10, 0x80, 0x80, 0xe8, 0x5f, 0x00, 0x04]));
+    await waitFor(() => closed, 2000, "socket closed");
+    assert.equal(broker.listening, true);
+  });
+
+  it("sends commands with QoS 0, so a persistent session can never replay a write (safety review #4)", async () => {
+    const { port, broker } = await startBroker();
+    const client = await bridgeClient(port);
+    const received: number[] = [];
+    client.on("message", (_topic, _payload, packet) => received.push(packet.qos));
+    await client.subscribeAsync(["P1P2/W", "P1P2/W/P1P2MQTT/bridge0"], { qos: 1 });
+    await broker.sendCommand(ROUTE, new TextEncoder().encode("E3600080014"));
+    await waitFor(() => received.length === 1, 2000, "command");
+    assert.deepEqual(received, [0]);
   });
 });

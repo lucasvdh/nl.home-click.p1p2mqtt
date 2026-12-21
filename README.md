@@ -1,6 +1,6 @@
 # Daikin P1P2MQTT for Homey
 
-A native, local Homey Pro app for Arnold Niessen's [P1P2MQTT bridge](https://github.com/Arnold-n/P1P2MQTT). The bridge reads the Daikin P1/P2 bus, publishes over MQTT and accepts commands; this app runs the MQTT broker inside Homey (or, later, connects to an existing one) and turns the bridge into a Homey device you can read and control, with Flow cards.
+A native, local Homey Pro app for Arnold Niessen's [P1P2MQTT bridge](https://github.com/Arnold-n/P1P2MQTT). The bridge reads the Daikin P1/P2 bus, publishes over MQTT and accepts commands; this app runs the MQTT broker inside Homey or connects to an existing one and turns the bridge into a Homey device you can read and control, with Flow cards.
 
 ## Goals
 
@@ -12,13 +12,13 @@ Control has rules the app enforces rather than hides:
 - The bridge must run as auxiliary controller (`L1`). Arnold's confirmation for this installation assumes a Daikin LAN adapter or Home Hub is already connected; check that first.
 - The bridge has a write budget that protects the Daikin's memory. The app never raises or resets it, merges quick slider changes into one write, and never retries on its own.
 - There is no acknowledgement on the bus. The app waits for the Daikin to report the new setting (not the slowly changing measured temperature) and otherwise reports a timeout.
-- No installer parameters, control mode changes, forced defrost or gas/electric switching in v1.
+- No installer parameters, control mode changes, forced defrost or gas/electric switching.
 
-> **Status: development version 0.1.0, not published.** The app id `nl.home-click.p1p2mqtt`, the GitHub URLs and the app name are **provisional**. Ownership, organisation and naming are open decisions (see `context/P1P2MQTT-Homey-handoff.md` §14) and must be settled before anything is registered or published. An app id cannot be changed later.
+> **Status: development version 0.1.0, not published.** The app id `nl.home-click.p1p2mqtt` must be final before the app is registered: an app id cannot be changed later.
 
 First target: one Daikin Altherma hybrid (EHYHBH05AAV32: 5 kW heat pump with gas boiler) on a Homey Pro (Early 2023).
 
-## What works (packages A and B)
+## What works
 
 | | Status | Proven with |
 | --- | --- | --- |
@@ -28,8 +28,8 @@ First target: one Daikin Altherma hybrid (EHYHBH05AAV32: 5 kW heat pump with gas
 | Pairing: a heat pump device and a room thermostat device per bridge, sharing one installation and one command path | done | unit tests of bindings and command hub, validator; **not yet run on a Homey** |
 | Readings: temperatures, counters, water pressure and flow, error codes, backup heater, pump, DHW valve, estimated heat output, COP | done | unit tests, synthetic fixtures |
 | Flow: compressor/boiler started/stopped, is active | done | unit tests of the decision logic; **not yet run on a Homey** |
-| Control: supply setpoint, curve shift, room setpoint, heating on/off, preset, hot water (setpoint, on/off, boost), quiet mode, gas price; one checked command path with coalescing, confirmation, timeout and write cost (package F) | done | unit tests, integration tests against the simulated bridge and Daikin; **no physical write yet** |
-| External broker (package C) | not yet | |
+| Control: supply setpoint, curve shift, room setpoint, heating on/off, preset, hot water (setpoint, on/off, boost), quiet mode, gas price; one checked command path with coalescing, confirmation, timeout and write cost | done | unit tests, integration tests against the simulated bridge and Daikin; **no physical write yet** |
+| External broker | done | MQTT.js, chosen in the pair view after a connection test; tested against a local plain broker, not yet against Mosquitto or Home Assistant |
 | Physical bridge and Daikin | not yet | no captures exist; see "First hardware test" |
 
 ## Requirements and versions
@@ -40,7 +40,7 @@ First target: one Daikin Altherma hybrid (EHYHBH05AAV32: 5 kW heat pump with gas
 | Homey CLI | 4.6.4 (`homey` devDependency) | its own `engines` asks for Node >= 24 |
 | TypeScript | 5.9.3 | CommonJS output in `.homeybuild/` |
 | aedes | 0.51.3 (exact) | last CommonJS release; 1.x/2.x are ESM-only and 2.x needs Node >= 22.19 |
-| mqtt (MQTT.js) | 5.18.0 (exact, dev only) | simulator and tests; becomes a runtime dependency with package C |
+| mqtt (MQTT.js) | 5.18.0 (exact) | external broker mode, simulator and tests |
 
 ## Commands
 
@@ -108,6 +108,6 @@ Plain MQTT is unencrypted. Keep the bridge and Homey on a trusted local network 
 
 ## Credits and license
 
-Built for the [P1P2MQTT](https://github.com/Arnold-n/P1P2MQTT) bridge by Arnold Niessen, who did the reverse engineering of the Daikin P1/P2 bus that makes this app possible. The MQTT topics, parameter names and command formats come from that project, which has its own license (CC BY-NC-ND 4.0 with exceptions, see its README). This app implements the MQTT interface independently: it contains no firmware code, documentation or images from P1P2MQTT and is not maintained by its author. It is a community project, not affiliated with Daikin.
+Built for the [P1P2MQTT](https://github.com/Arnold-n/P1P2MQTT) bridge by Arnold Niessen, who did the reverse engineering of the Daikin P1/P2 bus that makes this app possible. The MQTT topics, parameter names and command formats come from that project, which has its own license (CC BY-NC-ND 4.0 with exceptions, see its README). It contains no firmware code from P1P2MQTT and is not affiliated with Daikin.
 
 This app is licensed under the [GNU General Public License v3.0](LICENSE).

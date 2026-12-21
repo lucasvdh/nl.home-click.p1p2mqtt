@@ -1,7 +1,7 @@
 {
   "name": {
-    "en": "Daikin Altherma (P1P2MQTT)",
-    "nl": "Daikin Altherma (P1P2MQTT)"
+    "en": "Daikin Altherma",
+    "nl": "Daikin Altherma"
   },
   "class": "heatpump",
   "capabilities": [
@@ -53,13 +53,6 @@
         "en": "Return water",
         "nl": "Retourwater"
       }
-    },
-    "measure_pressure.water": {
-      "title": {
-        "en": "Water pressure",
-        "nl": "Waterdruk"
-      },
-      "decimals": 0
     },
     "measure_water.flow": {
       "title": {

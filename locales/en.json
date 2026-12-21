@@ -27,13 +27,27 @@
     "minutes_ago": "__minutes__ min ago",
     "next": "Next",
     "security": "MQTT is not encrypted. Keep the bridge and Homey on your own home network and never forward this port on your router.",
-    "thermostat_name": "Room thermostat"
+    "thermostat_name": "Room thermostat",
+    "mode_title": "MQTT broker",
+    "mode_embedded": "Homey's own broker",
+    "mode_external": "Existing MQTT broker",
+    "mode_external_hint": "Choose this when your bridge already sends to a broker, for example the one of Home Assistant. Homey reads along there, the bridge stays as it is. This applies to every installation in this app.",
+    "external_tls": "Use TLS (encrypted, valid certificate required)",
+    "external_password_keep": "Leave empty to keep the saved password.",
+    "external_test": "Test and use",
+    "external_testing": "Testing the connection…",
+    "external_connected": "Connected to __host__:__port__.",
+    "embedded_switch": "Use Homey's own broker",
+    "switch_warning": "Bridges connected to the other broker stop reaching Homey until you change their MQTT settings.",
+    "status_connected": "Connected to broker",
+    "unique_route_hint": "On an existing broker Homey cannot see which bridge sent a message. Make sure each bridge has a unique device and bridge name before you allow control."
   },
   "device": {
     "unavailable": {
       "transport": "The MQTT broker in Homey is not running.",
-      "bridge_offline": "The bridge is disconnected from Homey's MQTT broker.",
-      "waiting": "Waiting for the bridge to send data."
+      "bridge_offline": "The bridge is disconnected from the MQTT broker.",
+      "waiting": "Waiting for the bridge to send data.",
+      "route_taken": "This bridge is already linked to another device of this app. Remove that device or give the bridge a unique name."
     },
     "warning": {
       "conflict": "Two bridges publish with the same names. Commands are blocked until each bridge has a unique name."
@@ -41,13 +55,25 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Port __port__ is already in use on Homey, maybe by another MQTT broker. Free the port, or connect the bridge to your existing MQTT broker once this app supports it.",
+      "port_in_use": "Port __port__ is already in use on Homey, maybe by another MQTT broker. Free the port, or use your existing MQTT broker instead (choose it when adding a device).",
       "port_denied": "Homey does not allow the app to use port __port__.",
       "listen_failed": "Homey's MQTT broker could not start on port __port__.",
-      "not_started": "Homey's MQTT broker is not running yet. Try again in a moment."
+      "not_started": "Homey's MQTT broker is not running yet. Try again in a moment.",
+      "auth_failed": "The MQTT broker refused the user name or password.",
+      "not_authorized": "The MQTT broker does not allow this user to read the P1P2 topics. Give the user read access to P1P2/P, P1P2/L and P1P2/S and write access to P1P2/W.",
+      "unreachable": "Homey cannot reach the MQTT broker. Check the address and port, and that the broker runs.",
+      "tls_failed": "The secure connection to the MQTT broker failed. Check that the broker uses TLS on this port with a valid certificate.",
+      "connect_timeout": "The MQTT broker did not answer in time.",
+      "invalid_settings": "The MQTT settings are not valid."
     },
     "value_unknown": "The value is not known yet.",
-    "unknown": "Something went wrong."
+    "unknown": "Something went wrong.",
+    "broker_input": {
+      "host": "Enter the broker's host name or IP address, without mqtt:// or a path.",
+      "port": "Enter a port between 1 and 65535.",
+      "username": "The user name is too long.",
+      "password": "The password is too long."
+    }
   },
   "command": {
     "error": {
@@ -56,6 +82,7 @@
       "route_conflict": "Two bridges use the same names. Give each bridge a unique name first.",
       "bridge_offline": "The bridge is not connected.",
       "mode_unknown": "The Daikin has not reported its control mode yet.",
+      "state_unknown": "The bridge has not reported the Daikin's control state and write budget since it connected. Try again once it sends data.",
       "mode_mismatch": "This setting does not apply in the Daikin's current control mode.",
       "out_of_range": "Choose a value between __min__ and __max__.",
       "above_max": "That would raise the supply temperature above your maximum of __max__ °C. Raise the maximum in the device settings if this is safe for your heating.",

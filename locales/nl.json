@@ -27,13 +27,27 @@
     "minutes_ago": "__minutes__ min geleden",
     "next": "Volgende",
     "security": "MQTT is niet versleuteld. Houd de bridge en Homey op je eigen thuisnetwerk en stuur deze poort nooit door in je router.",
-    "thermostat_name": "Kamerthermostaat"
+    "thermostat_name": "Kamerthermostaat",
+    "mode_title": "MQTT-broker",
+    "mode_embedded": "Eigen broker van Homey",
+    "mode_external": "Bestaande MQTT-broker",
+    "mode_external_hint": "Kies dit als je bridge al naar een broker stuurt, bijvoorbeeld die van Home Assistant. Homey leest daar mee, de bridge blijft zoals hij is. Dit geldt voor alle installaties in deze app.",
+    "external_tls": "TLS gebruiken (versleuteld, geldig certificaat vereist)",
+    "external_password_keep": "Laat leeg om het opgeslagen wachtwoord te houden.",
+    "external_test": "Testen en gebruiken",
+    "external_testing": "Verbinding testen…",
+    "external_connected": "Verbonden met __host__:__port__.",
+    "embedded_switch": "Eigen broker van Homey gebruiken",
+    "switch_warning": "Bridges die met de andere broker verbonden zijn, bereiken Homey niet meer tot je hun MQTT-instellingen aanpast.",
+    "status_connected": "Verbonden met broker",
+    "unique_route_hint": "Op een bestaande broker kan Homey niet zien welke bridge een bericht stuurde. Zorg dat elke bridge een unieke apparaat- en bridgenaam heeft voordat je bediening toestaat."
   },
   "device": {
     "unavailable": {
       "transport": "De MQTT-broker in Homey draait niet.",
-      "bridge_offline": "De bridge heeft geen verbinding met de MQTT-broker van Homey.",
-      "waiting": "Wachten tot de bridge gegevens stuurt."
+      "bridge_offline": "De bridge heeft geen verbinding met de MQTT-broker.",
+      "waiting": "Wachten tot de bridge gegevens stuurt.",
+      "route_taken": "Deze bridge is al gekoppeld aan een ander apparaat van deze app. Verwijder dat apparaat of geef de bridge een unieke naam."
     },
     "warning": {
       "conflict": "Twee bridges publiceren met dezelfde namen. Bediening is geblokkeerd tot elke bridge een unieke naam heeft."
@@ -41,13 +55,25 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Poort __port__ is op Homey al in gebruik, misschien door een andere MQTT-broker. Maak de poort vrij, of verbind de bridge met je bestaande MQTT-broker zodra deze app dat ondersteunt.",
+      "port_in_use": "Poort __port__ is op Homey al in gebruik, misschien door een andere MQTT-broker. Maak de poort vrij, of gebruik je bestaande MQTT-broker (kies die bij het toevoegen van een apparaat).",
       "port_denied": "Homey staat niet toe dat de app poort __port__ gebruikt.",
       "listen_failed": "De MQTT-broker van Homey kon niet starten op poort __port__.",
-      "not_started": "De MQTT-broker van Homey draait nog niet. Probeer het zo opnieuw."
+      "not_started": "De MQTT-broker van Homey draait nog niet. Probeer het zo opnieuw.",
+      "auth_failed": "De MQTT-broker weigert de gebruikersnaam of het wachtwoord.",
+      "not_authorized": "De MQTT-broker staat deze gebruiker niet toe de P1P2-topics te lezen. Geef de gebruiker leesrechten op P1P2/P, P1P2/L en P1P2/S en schrijfrechten op P1P2/W.",
+      "unreachable": "Homey kan de MQTT-broker niet bereiken. Controleer het adres en de poort, en of de broker draait.",
+      "tls_failed": "De beveiligde verbinding met de MQTT-broker mislukte. Controleer of de broker op deze poort TLS gebruikt met een geldig certificaat.",
+      "connect_timeout": "De MQTT-broker antwoordde niet op tijd.",
+      "invalid_settings": "De MQTT-instellingen zijn niet geldig."
     },
     "value_unknown": "De waarde is nog niet bekend.",
-    "unknown": "Er ging iets mis."
+    "unknown": "Er ging iets mis.",
+    "broker_input": {
+      "host": "Vul de hostnaam of het IP-adres van de broker in, zonder mqtt:// of pad.",
+      "port": "Vul een poort in tussen 1 en 65535.",
+      "username": "De gebruikersnaam is te lang.",
+      "password": "Het wachtwoord is te lang."
+    }
   },
   "command": {
     "error": {
@@ -56,6 +82,7 @@
       "route_conflict": "Twee bridges gebruiken dezelfde namen. Geef eerst elke bridge een unieke naam.",
       "bridge_offline": "De bridge is niet verbonden.",
       "mode_unknown": "De Daikin heeft zijn regelmodus nog niet doorgegeven.",
+      "state_unknown": "De bridge heeft de regelstatus en het schrijfbudget van de Daikin nog niet gemeld sinds hij verbonden is. Probeer het opnieuw zodra hij gegevens stuurt.",
       "mode_mismatch": "Deze instelling hoort niet bij de huidige regelmodus van de Daikin.",
       "out_of_range": "Kies een waarde tussen __min__ en __max__.",
       "above_max": "Daarmee komt de aanvoertemperatuur boven je maximum van __max__ °C. Verhoog het maximum in de apparaatinstellingen als dat veilig is voor je verwarming.",

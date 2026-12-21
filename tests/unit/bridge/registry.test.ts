@@ -205,6 +205,19 @@ describe("BridgeRegistry", () => {
     assert.ok(h.events.some((e) => e.type === "transport" && e.link === "offline"));
   });
 
+  it("does not treat a replayed 'online' from an external broker as proof the bridge is online", () => {
+    const h = harness();
+    h.send("P1P2/L/P1P2MQTT/bridge0", "offline", { origin: "live-client", connectionId: undefined });
+    assert.equal(h.registry.snapshot(ROUTE)?.link, "offline");
+    h.send("P1P2/L/P1P2MQTT/bridge0", "online", { origin: "broker-replay", retained: true });
+    const snapshot = h.registry.snapshot(ROUTE);
+    assert.equal(snapshot?.link, "unknown");
+    assert.equal(snapshot?.session, 0);
+    h.send("P1P2/L/P1P2MQTT/bridge0", "online", { origin: "live-client", connectionId: undefined });
+    assert.equal(h.registry.snapshot(ROUTE)?.link, "online");
+    assert.equal(h.registry.snapshot(ROUTE)?.session, 1);
+  });
+
   it("bounds routes and unknown keys", () => {
     const registry = new BridgeRegistry({ clock: () => 0, maxRoutes: 2, maxUnknownKeys: 3 });
     for (let i = 0; i < 5; i++) {

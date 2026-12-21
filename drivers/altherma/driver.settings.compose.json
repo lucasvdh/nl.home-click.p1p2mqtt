@@ -41,8 +41,8 @@
           "nl": "Bediening toestaan"
         },
         "hint": {
-          "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin's control mode fits the setting and the bridge has write budget left. Turning this off stops changes from Homey but changes nothing on the bridge.",
-          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de regelmodus van de Daikin bij de instelling past en de bridge nog schrijfbudget heeft. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge."
+          "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin's control mode fits the setting and the bridge has write budget left. Turning this off stops changes from Homey but changes nothing on the bridge. On an existing MQTT broker, switching this on also confirms that no other bridge uses the same device and bridge name: Homey cannot check that there.",
+          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de regelmodus van de Daikin bij de instelling past en de bridge nog schrijfbudget heeft. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge. Op een bestaande MQTT-broker bevestig je hiermee ook dat geen andere bridge dezelfde apparaat- en bridgenaam gebruikt: Homey kan dat daar niet controleren."
         }
       },
       {
@@ -79,7 +79,7 @@
       {
         "id": "quiet_mode",
         "type": "dropdown",
-        "value": "0",
+        "value": "auto",
         "label": {
           "en": "Quiet mode",
           "nl": "Stille modus"
@@ -90,21 +90,21 @@
         },
         "values": [
           {
-            "id": "0",
+            "id": "auto",
             "label": {
               "en": "Automatic",
               "nl": "Automatisch"
             }
           },
           {
-            "id": "1",
+            "id": "off",
             "label": {
               "en": "Always off",
               "nl": "Altijd uit"
             }
           },
           {
-            "id": "2",
+            "id": "on",
             "label": {
               "en": "On",
               "nl": "Aan"
@@ -126,8 +126,8 @@
           "nl": "Gasprijs"
         },
         "hint": {
-          "en": "The gas price the hybrid uses to choose between heat pump and boiler, in the unit set on the Daikin. Changing it costs one write from the bridge's budget.",
-          "nl": "De gasprijs waarmee de hybride kiest tussen warmtepomp en ketel, in de eenheid die op de Daikin is ingesteld. Wijzigen kost één schrijfactie van het budget van de bridge."
+          "en": "The gas price the hybrid uses to choose between heat pump and boiler, in the unit set on the Daikin. Changing it costs one write from the bridge's budget. Shows the Daikin's own value once reported.",
+          "nl": "De gasprijs waarmee de hybride kiest tussen warmtepomp en ketel, in de eenheid die op de Daikin is ingesteld. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is."
         }
       }
     ]

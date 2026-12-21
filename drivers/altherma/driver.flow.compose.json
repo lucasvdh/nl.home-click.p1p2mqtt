@@ -18,8 +18,8 @@
         "nl": "Compressor gestopt"
       },
       "hint": {
-        "en": "Runs when the heat pump compressor stops.",
-        "nl": "Start wanneer de compressor van de warmtepomp uitgaat."
+        "en": "Runs when the heat pump compressor stops. Values replayed after a reconnect never start this Flow.",
+        "nl": "Start wanneer de compressor van de warmtepomp uitgaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
       }
     },
     {
@@ -29,8 +29,8 @@
         "nl": "Gasketel gestart"
       },
       "hint": {
-        "en": "Runs when the gas boiler starts heating, for space heating or hot water.",
-        "nl": "Start wanneer de gasketel gaat stoken, voor verwarming of tapwater."
+        "en": "Runs when the gas boiler starts heating, for space heating or hot water. Values replayed after a reconnect never start this Flow.",
+        "nl": "Start wanneer de gasketel gaat stoken, voor verwarming of tapwater. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
       }
     },
     {
@@ -40,8 +40,8 @@
         "nl": "Gasketel gestopt"
       },
       "hint": {
-        "en": "Runs when the gas boiler stops heating.",
-        "nl": "Start wanneer de gasketel stopt met stoken."
+        "en": "Runs when the gas boiler stops heating. Values replayed after a reconnect never start this Flow.",
+        "nl": "Start wanneer de gasketel stopt met stoken. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
       }
     },
     {
@@ -129,7 +129,7 @@
       "id": "has_error",
       "title": {
         "en": "Daikin !{{reports|doesn't report}} an error",
-        "nl": "Daikin !{{meldt|meldt geen}} fout"
+        "nl": "De Daikin !{{meldt een|meldt geen}} fout"
       },
       "hint": {
         "en": "Fails with an error while the error report is not known yet, so the inverted card can't pass on missing data.",
@@ -141,12 +141,12 @@
     {
       "id": "set_lwt_setpoint",
       "title": {
-        "en": "Set supply temperature setpoint",
-        "nl": "Stel gewenste aanvoertemperatuur in"
+        "en": "Set the supply temperature",
+        "nl": "Zet de aanvoertemperatuur"
       },
       "titleFormatted": {
-        "en": "Set supply temperature setpoint to [[temperature]] °C",
-        "nl": "Stel gewenste aanvoertemperatuur in op [[temperature]] °C"
+        "en": "Set the supply temperature to [[temperature]] °C",
+        "nl": "Zet de aanvoertemperatuur op [[temperature]] °C"
       },
       "hint": {
         "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
@@ -157,7 +157,7 @@
           "type": "number",
           "name": "temperature",
           "min": 25,
-          "max": 55,
+          "max": 80,
           "step": 1,
           "placeholder": {
             "en": "35",
@@ -173,12 +173,12 @@
     {
       "id": "set_lwt_offset",
       "title": {
-        "en": "Set heating curve shift",
-        "nl": "Stel stooklijncorrectie in"
+        "en": "Set the heating curve shift",
+        "nl": "Zet de stooklijncorrectie"
       },
       "titleFormatted": {
-        "en": "Set heating curve shift to [[offset]] K",
-        "nl": "Stel stooklijncorrectie in op [[offset]] K"
+        "en": "Set the heating curve shift to [[offset]] K",
+        "nl": "Zet de stooklijncorrectie op [[offset]] K"
       },
       "hint": {
         "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
@@ -213,8 +213,8 @@
         "nl": "Zet de tapwatertemperatuur op [[temperature]] °C"
       },
       "hint": {
-        "en": "Only on a Daikin with hot water. Fails when the Daikin does not confirm the change.",
-        "nl": "Alleen bij een Daikin met tapwater. Mislukt als de Daikin de wijziging niet bevestigt."
+        "en": "Only on a Daikin with hot water. Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
+        "nl": "Alleen bij een Daikin met tapwater. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
       },
       "args": [
         {
@@ -224,8 +224,8 @@
           "max": 75,
           "step": 1,
           "placeholder": {
-            "en": "Temperature",
-            "nl": "Temperatuur"
+            "en": "50",
+            "nl": "50"
           },
           "title": {
             "en": "Temperature",
@@ -238,11 +238,11 @@
       "id": "set_dhw_boost",
       "title": {
         "en": "Turn hot water boost on or off",
-        "nl": "Zet tapwater boost aan of uit"
+        "nl": "Zet tapwaterboost aan of uit"
       },
       "titleFormatted": {
         "en": "Turn hot water boost [[state]]",
-        "nl": "Zet tapwater boost [[state]]"
+        "nl": "Zet tapwaterboost [[state]]"
       },
       "args": [
         {
@@ -269,7 +269,11 @@
             "nl": "Stand"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Only on a Daikin with hot water. Costs two writes from the bridge's budget. Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
+        "nl": "Alleen bij een Daikin met tapwater. Kost twee schrijfacties van het budget van de bridge. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+      }
     },
     {
       "id": "set_quiet_mode",
@@ -287,21 +291,21 @@
           "name": "mode",
           "values": [
             {
-              "id": "0",
+              "id": "auto",
               "label": {
                 "en": "automatic",
                 "nl": "automatisch"
               }
             },
             {
-              "id": "1",
+              "id": "off",
               "label": {
                 "en": "always off",
                 "nl": "altijd uit"
               }
             },
             {
-              "id": "2",
+              "id": "on",
               "label": {
                 "en": "on",
                 "nl": "aan"
@@ -313,7 +317,11 @@
             "nl": "Stille modus"
           }
         }
-      ]
+      ],
+      "hint": {
+        "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+      }
     }
   ]
 }

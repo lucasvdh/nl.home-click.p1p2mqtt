@@ -1,5 +1,5 @@
 import { errorCodeChange, errorCodeOf, hasError, triggerFor } from "../../lib/bridge/device-model";
-import type { FieldChange } from "../../lib/bridge/types";
+import type { FieldChange, FieldSamples } from "../../lib/bridge/types";
 import { InstallationDevice } from "../../lib/installation-device";
 import { DEFAULT_MAX_SUPPLY_C } from "../../lib/services/command-service";
 import type { ControlPolicy } from "../../lib/services/command-types";
@@ -10,7 +10,7 @@ class AlthermaDevice extends InstallationDevice {
   protected readonly role = "heatpump" as const;
 
   protected policy(): ControlPolicy {
-    const max = Number(this.getSetting("lwt_max"));
+    const max = Number(this.setting("lwt_max"));
     return { ...super.policy(), maxSupply: Number.isFinite(max) && max >= 25 ? max : DEFAULT_MAX_SUPPLY_C };
   }
 
@@ -21,14 +21,14 @@ class AlthermaDevice extends InstallationDevice {
     return value;
   }
 
-  protected async onFieldChange(change: FieldChange): Promise<void> {
+  protected async onFieldChange(change: FieldChange, fields: FieldSamples): Promise<void> {
     const driver = this.driver as unknown as AlthermaDriver;
     const trigger = triggerFor(change);
     if (trigger) {
       this.log("[flow]", trigger);
       await driver.trigger(trigger, this);
     }
-    const error = errorCodeChange(change, this.snapshot()?.fields ?? {});
+    const error = errorCodeChange(change, fields);
     if (error) {
       this.log("[flow] error_code_changed");
       await driver.triggerErrorCode(this, {

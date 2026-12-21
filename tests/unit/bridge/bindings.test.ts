@@ -55,13 +55,8 @@ describe("Bindings", () => {
   });
 
   it("drops malformed stored entries", () => {
-    const bindings = new Bindings(memoryStore([{ installationId: 3 }, { installationId: "ok", route: A, boundAt: 1 }, "x"]).store);
+    const bindings = new Bindings(memoryStore([{ installationId: 3 }, { installationId: "ok", route: A, boundAt: 1, holders: ["heatpump"] }, { installationId: "no-holders", route: A, boundAt: 1 }, "x"]).store);
     assert.equal(bindings.all().length, 1);
-  });
-
-  it("migrates a version 1 binding without holders to one held by the heat pump", () => {
-    const bindings = new Bindings(memoryStore([{ installationId: "old", route: A, boundAt: 1 }]).store);
-    assert.deepEqual(bindings.byInstallation("old")?.holders, ["heatpump"]);
   });
 
   it("keeps the binding while the thermostat still uses the installation", () => {

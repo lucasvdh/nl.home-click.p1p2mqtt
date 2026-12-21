@@ -46,7 +46,7 @@ class FakeTimers implements TimerHost {
   }
 }
 
-function setup(opts: { mode?: number; control?: number; budget?: number; deviation?: number; enabled?: boolean } = {}) {
+function setup(opts: { mode?: number; control?: number | null; budget?: number | null; deviation?: number; enabled?: boolean } = {}) {
   const timers = new FakeTimers();
   const registry = new BridgeRegistry({ clock: () => timers.now });
   const sent: string[] = [];
@@ -60,11 +60,11 @@ function setup(opts: { mode?: number; control?: number; budget?: number; deviati
       origin: "live-client",
       connectionId,
     });
-  publish("A/8/Control_Function", String(opts.control ?? 1));
+  if (opts.control !== null) publish("A/8/Control_Function", String(opts.control ?? 1));
   publish("S/0/Program_WD_Abs", String(opts.mode ?? 1));
   publish("S/0/Deviation_Heating", String(opts.deviation ?? 0));
   publish("S/0/Abs_Heating", "35.0");
-  if (opts.budget !== undefined) publish("S/8/Write_Budget", String(opts.budget));
+  if (opts.budget !== null) publish("S/8/Write_Budget", String(opts.budget ?? 10));
 
   const service = new CommandService({
     route: ROUTE,
@@ -392,5 +392,90 @@ describe("commands beyond the supply setpoint", () => {
     assert.equal(h.service.precheck("lwtDeviation", 2, { enabled: true }), undefined);
     assert.equal(h.service.status({ enabled: true }), "ready");
     assert.equal(h.service.status(), "disabled");
+  });
+});
+
+describe("review findings", () => {
+  function reconnected() {
+    const h = setup({ deviation: 2 });
+    h.registry.ingest({
+      topic: "P1P2/L/P1P2MQTT/bridge0",
+      payload: new TextEncoder().encode("offline"),
+      receivedAt: h.timers.now,
+      retained: true,
+      origin: "live-client",
+      connectionId: "c1",
+    });
+    h.publish("A/8/Control_Function", "1", "c2");
+    return h;
+  }
+
+  it("confirms a write when the bridge repeats the same value after a reconnect (review: confirmation lost across sessions)", async () => {
+    const h = reconnected();
+    const result = h.service.request("lwtDeviation", 2);
+    await h.timers.advance(1_000);
+    assert.equal(h.sent.length, 1);
+    h.publish("S/0/Deviation_Heating", "2", "c2");
+    assert.equal((await result).status, "confirmed");
+  });
+
+  it("ends as unchanged, not as a timeout, when the Daikin already had the value (review: no republish after reconnect)", async () => {
+    const h = reconnected();
+    const result = h.service.request("lwtDeviation", 2);
+    await h.timers.advance(1_000);
+    assert.equal(h.sent.length, 1);
+    await h.timers.advance(30_000);
+    assert.equal((await result).status, "unchanged");
+  });
+
+  it("tells every device sharing the service when a write starts and ends (review: stale status on the other device)", async () => {
+    const h = setup();
+    const seen: boolean[] = [];
+    const off = h.service.onPendingChange(() => seen.push(h.service.pending));
+    const result = h.service.request("lwtDeviation", 2);
+    await h.timers.advance(1_000);
+    h.publish("S/0/Deviation_Heating", "2");
+    await result;
+    off();
+    assert.equal(seen[0], true);
+    assert.equal(seen[seen.length - 1], false);
+  });
+});
+
+describe("safety review findings", () => {
+  const replay = (h: ReturnType<typeof setup>, key: string, value: string) =>
+    h.registry.ingest({
+      topic: `${P}/${key}`,
+      payload: new TextEncoder().encode(value),
+      receivedAt: h.timers.now,
+      retained: true,
+      origin: "broker-replay",
+    });
+
+  async function outcome(h: ReturnType<typeof setup>): Promise<string> {
+    const result = rejection(h.service.request("lwtDeviation", 2));
+    await h.timers.advance(1_000);
+    await h.timers.advance(31_000);
+    return result;
+  }
+
+  it("does not write while the write budget is unknown (safety review #3)", async () => {
+    const h = setup({ budget: null });
+    assert.equal(await outcome(h), "state_unknown");
+    assert.equal(h.sent.length, 0);
+  });
+
+  it("does not trust a replayed write budget (safety review #3)", async () => {
+    const h = setup({ budget: null });
+    replay(h, "S/8/Write_Budget", "5");
+    assert.equal(await outcome(h), "state_unknown");
+    assert.equal(h.sent.length, 0);
+  });
+
+  it("does not trust a replayed control function (safety review #3)", async () => {
+    const h = setup({ control: null });
+    replay(h, "A/8/Control_Function", "1");
+    assert.equal(await outcome(h), "state_unknown");
+    assert.equal(h.sent.length, 0);
   });
 });
