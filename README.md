@@ -12,7 +12,7 @@ A local Homey Pro app for Arnold's [P1P2MQTT bridge](https://github.com/Arnold-n
 
 ## Requirements
 
-- A P1P2MQTT bridge running as auxiliary controller (`L1`) for control. Reading works without it.
+- A P1P2MQTT bridge running as auxiliary controller (`L1`) for control. You can switch this on in the device settings. Reading works without it.
 - An MQTT connection: the bridge connects to the broker built into the app, or the app reads along on your existing broker (for example Home Assistant's). You choose this when adding a device.
 - Homey Pro with firmware 12.9.0 or later.
 

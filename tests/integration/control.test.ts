@@ -137,6 +137,13 @@ describe("control: CommandService → broker → simulated bridge", () => {
     assert.equal(responder.state().commands.length, 0);
   });
 
+  it("switches the bridge to auxiliary controller with L1, after which writes go through", async () => {
+    const { service, responder } = await setup({ auxController: false });
+    assert.equal((await service.request("auxControl", 1)).status, "confirmed");
+    assert.equal(responder.state().commands[0].text, "L1");
+    assert.equal((await service.request("lwtDeviation", 2)).status, "confirmed");
+  });
+
   it("refuses when the write budget is used up", async () => {
     const { service, responder } = await setup({ budget: 0 });
     assert.equal(await rejection(service.request("lwtDeviation", 2)), "no_budget");

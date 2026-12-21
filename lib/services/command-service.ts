@@ -79,15 +79,13 @@ export function checkPreconditions(
   if (!snapshot || snapshot.link !== "online") return "bridge_offline";
   if (snapshot.conflict) return "route_conflict";
   // A replayed value may be hours old: control function and budget must come from the bridge itself.
-  if (!isLive(snapshot, "controlFunction") || !isLive(snapshot, "writeBudget")) return "state_unknown";
+  if (!isLive(snapshot, "controlFunction")) return "state_unknown";
+  if (spec.bridgeMode) return isUnchanged(spec, value, snapshot) ? "unchanged" : undefined;
+  if (!isLive(snapshot, "writeBudget")) return "state_unknown";
   if (numberField(snapshot, "controlFunction") !== 1) return "not_aux_controller";
   const unavailable = availabilityOf(spec, snapshot);
   if (unavailable) return unavailable;
-  const current = snapshot.fields[spec.feedbackField];
-  const currentValue = numberField(snapshot, spec.feedbackField);
-  if (current && currentValue !== undefined && current.session === snapshot.session && same(currentValue, value)) {
-    return "unchanged";
-  }
+  if (isUnchanged(spec, value, snapshot)) return "unchanged";
   if (spec.kind === "lwtDeviation") {
     const predicted = predictedSupplyTarget(snapshot, value);
     const current = predictedSupplyTarget(snapshot, numberField(snapshot, "lwtDeviation") ?? value);
@@ -96,6 +94,12 @@ export function checkPreconditions(
   }
   if (!hasBudget(snapshot, spec.cost)) return "no_budget";
   return undefined;
+}
+
+function isUnchanged(spec: CommandSpec, value: number, snapshot: InstallationSnapshot): boolean {
+  const current = snapshot.fields[spec.feedbackField];
+  const currentValue = numberField(snapshot, spec.feedbackField);
+  return !!current && currentValue !== undefined && current.session === snapshot.session && same(currentValue, value);
 }
 
 function isLive(snapshot: InstallationSnapshot, field: DomainField): boolean {

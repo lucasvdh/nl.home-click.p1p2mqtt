@@ -11,7 +11,8 @@ export type CommandKind =
   | "gasPrice"
   | "dhwSetpoint"
   | "dhwOn"
-  | "dhwBoost";
+  | "dhwBoost"
+  | "auxControl";
 
 export interface CommandSpec {
   kind: CommandKind;
@@ -25,6 +26,8 @@ export interface CommandSpec {
   step: number;
   /** Writes it takes from the bridge's budget. */
   cost: number;
+  /** A mode of the bridge itself (L1/L0): it needs neither L1 nor write budget. */
+  bridgeMode?: true;
   minField?: DomainField;
   maxField?: DomainField;
 }

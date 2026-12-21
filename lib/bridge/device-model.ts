@@ -113,12 +113,19 @@ export interface SettingBinding {
   setting: string;
   field: DomainField;
   command: CommandKind;
-  toSetting: (value: FieldValue) => string | number | undefined;
+  toSetting: (value: FieldValue) => string | number | boolean | undefined;
   fromSetting: (value: unknown) => number | undefined;
 }
 
 export const SETTING_MODELS: Record<DeviceRole, readonly SettingBinding[]> = {
   heatpump: [
+    {
+      setting: "aux_control",
+      field: "controlFunction",
+      command: "auxControl",
+      toSetting: (value) => (typeof value === "number" ? value === 1 : undefined),
+      fromSetting: (value) => (typeof value === "boolean" ? Number(value) : undefined),
+    },
     {
       setting: "quiet_mode",
       field: "quietMode",

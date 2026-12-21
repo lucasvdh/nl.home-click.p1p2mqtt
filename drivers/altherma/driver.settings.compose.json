@@ -46,6 +46,19 @@
         }
       },
       {
+        "id": "aux_control",
+        "type": "checkbox",
+        "value": false,
+        "label": {
+          "en": "Bridge as auxiliary controller (L1)",
+          "nl": "Bridge als extra regelaar (L1)"
+        },
+        "hint": {
+          "en": "Lets the bridge act as an extra controller next to the Daikin's own controller, which Homey needs to change settings. Switching this on sends L1 to the bridge, switching it off sends L0. It only works when Allow control is on. The bridge remembers it after a restart, and this shows the bridge's own state once reported.",
+          "nl": "Laat de bridge als extra regelaar naast de eigen bediening van de Daikin werken. Dat is nodig om vanuit Homey instellingen te wijzigen. Zet je dit aan, dan stuurt Homey L1 naar de bridge, zet je het uit, dan L0. Dit werkt alleen als Bediening toestaan aan staat. De bridge onthoudt het ook na een herstart, en hier zie je de stand van de bridge zodra die bekend is."
+        }
+      },
+      {
         "id": "lwt_max",
         "type": "number",
         "value": 45,

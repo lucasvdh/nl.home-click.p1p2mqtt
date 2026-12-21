@@ -78,7 +78,7 @@
   "command": {
     "error": {
       "control_disabled": "Bediening staat uit in de apparaatinstellingen.",
-      "not_aux_controller": "De bridge werkt niet als extra regelaar (L1) en kan daarom geen instellingen wijzigen.",
+      "not_aux_controller": "De bridge werkt niet als extra regelaar (L1) en kan daarom geen instellingen wijzigen. Zet dit aan in de instellingen van het Daikin Altherma-apparaat.",
       "route_conflict": "Twee bridges gebruiken dezelfde namen. Geef eerst elke bridge een unieke naam.",
       "bridge_offline": "De bridge is niet verbonden.",
       "mode_unknown": "De Daikin heeft zijn regelmodus nog niet doorgegeven.",

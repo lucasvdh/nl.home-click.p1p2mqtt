@@ -479,3 +479,77 @@ describe("safety review findings", () => {
     assert.equal(h.sent.length, 0);
   });
 });
+
+describe("auxiliary control (L1/L0)", () => {
+  async function send(h: ReturnType<typeof setup>, value: number) {
+    const result = h.service.request("auxControl", value);
+    result.catch(() => undefined);
+    await h.timers.advance(1_000);
+    return result;
+  }
+
+  it("encodes L1 and L0", () => {
+    assert.equal(encodeCommand("auxControl", 1), "L1");
+    assert.equal(encodeCommand("auxControl", 0), "L0");
+  });
+
+  it("sends L1 to a bridge that is not auxiliary controller and confirms on its report", async () => {
+    const h = setup({ control: 0 });
+    const result = send(h, 1);
+    await h.timers.advance(0);
+    assert.deepEqual(h.sent, ["L1"]);
+    h.publish("A/8/Control_Function", "1");
+    assert.equal((await result).status, "confirmed");
+  });
+
+  it("sends L0 to switch auxiliary control off", async () => {
+    const h = setup({ control: 1 });
+    const result = send(h, 0);
+    await h.timers.advance(0);
+    assert.deepEqual(h.sent, ["L0"]);
+    h.publish("A/8/Control_Function", "0");
+    assert.equal((await result).status, "confirmed");
+  });
+
+  it("needs no write budget", async () => {
+    const h = setup({ control: 0, budget: 0 });
+    assert.equal(h.service.precheck("auxControl", 1), undefined);
+    void send(h, 1).catch(() => undefined);
+    await h.timers.advance(0);
+    assert.deepEqual(h.sent, ["L1"]);
+  });
+
+  it("sends nothing when the bridge already reports the requested mode", async () => {
+    const h = setup({ control: 1 });
+    assert.equal((await send(h, 1)).status, "unchanged");
+    assert.equal(h.sent.length, 0);
+  });
+
+  it("is refused while control is turned off in the device settings", async () => {
+    const h = setup({ control: 0, enabled: false });
+    assert.equal(await rejection(h.service.request("auxControl", 1)), "control_disabled");
+    assert.equal(h.sent.length, 0);
+  });
+
+  it("is refused while the bridge's mode is only known from a replay", async () => {
+    const h = setup({ control: null });
+    h.registry.ingest({
+      topic: `${P}/A/8/Control_Function`,
+      payload: new TextEncoder().encode("0"),
+      receivedAt: h.timers.now,
+      retained: true,
+      origin: "broker-replay",
+    });
+    assert.equal(await rejection(send(h, 1)), "state_unknown");
+    assert.equal(h.sent.length, 0);
+  });
+
+  it("times out when the bridge does not report the new mode", async () => {
+    const h = setup({ control: 0 });
+    const result = rejection(h.service.request("auxControl", 1));
+    await h.timers.advance(1_000);
+    await h.timers.advance(31_000);
+    assert.equal(await result, "timeout");
+    assert.deepEqual(h.sent, ["L1"]);
+  });
+});

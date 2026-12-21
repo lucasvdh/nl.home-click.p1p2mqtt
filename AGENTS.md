@@ -28,7 +28,7 @@ App-specific traps (keep this list current):
 - Never subscribe to `P1P2/R/#` (raw packets) and never store it unbounded. Ignore meter input (`P1P2/P/meter/...`), never register it as a bridge.
 - A device never closes or restarts the shared broker; only the App owns the transport.
 - The bridge restarts after about 150 s without MQTT: the broker must come back fast, on the same port with the same credentials.
-- Don't switch on counter requests (C1/C2) or auxiliary control during discovery, pairing or reconnect.
+- Don't switch on counter requests (C1/C2) or auxiliary control during discovery, pairing or reconnect. `L1`/`L0` go out only when the user changes the `aux_control` device setting.
 - Never log or put broker credentials in Flow tokens, device data or diagnostics; redact IP addresses and client ids.
 
 ---

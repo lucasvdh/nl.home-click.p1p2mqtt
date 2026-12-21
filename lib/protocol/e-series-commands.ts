@@ -13,6 +13,7 @@ export const COMMANDS: Record<CommandKind, CommandSpec> = {
   dhwSetpoint: { kind: "dhwSetpoint", feedbackField: "dhwSetpoint", requires: "dhw", min: 30, max: 75, step: 1, cost: 1, maxField: "dhwSetpointMax" },
   dhwOn: { kind: "dhwOn", feedbackField: "dhwOn", requires: "dhw", min: 0, max: 1, step: 1, cost: 2 },
   dhwBoost: { kind: "dhwBoost", feedbackField: "dhwBoost", requires: "dhw", min: 0, max: 1, step: 1, cost: 2 },
+  auxControl: { kind: "auxControl", feedbackField: "controlFunction", min: 0, max: 1, step: 1, cost: 0, bridgeMode: true },
 };
 
 function hex(value: number, digits: number): string {
@@ -54,5 +55,7 @@ export function encodeCommand(kind: CommandKind, value: number): string {
       return `E3A004C${byte(value)}`;
     case "gasPrice":
       return `E3D001F${word(value, 100)}`;
+    case "auxControl":
+      return value === 1 ? "L1" : "L0";
   }
 }

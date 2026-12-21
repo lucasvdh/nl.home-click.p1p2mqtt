@@ -78,7 +78,7 @@
   "command": {
     "error": {
       "control_disabled": "Control is turned off in the device settings.",
-      "not_aux_controller": "The bridge is not acting as auxiliary controller (L1), so it cannot change settings.",
+      "not_aux_controller": "The bridge is not acting as auxiliary controller (L1), so it cannot change settings. Switch it on in the settings of the Daikin Altherma device.",
       "route_conflict": "Two bridges use the same names. Give each bridge a unique name first.",
       "bridge_offline": "The bridge is not connected.",
       "mode_unknown": "The Daikin has not reported its control mode yet.",

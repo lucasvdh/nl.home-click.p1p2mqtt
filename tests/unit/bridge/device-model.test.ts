@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { availabilityFor, bindingsFor, knownBoolean, sameAvailability, shouldAddCapability, triggerFor } from "../../../lib/bridge/device-model";
+import { availabilityFor, bindingsFor, knownBoolean, sameAvailability, SETTING_MODELS, shouldAddCapability, triggerFor } from "../../../lib/bridge/device-model";
 import type { DomainField } from "../../../lib/protocol/types";
 
 const heatpump = (field: DomainField) => bindingsFor("heatpump", field)[0];
@@ -131,5 +131,26 @@ describe("thermostat and DHW capabilities", () => {
     assert.equal(preset.fromCapability?.("party"), undefined);
     assert.equal(shouldAddCapability(preset, snapshot({ fields: { roomControl: sample(0) } })), false);
     assert.equal(shouldAddCapability(preset, snapshot({ fields: { roomControl: sample(1) } })), true);
+  });
+});
+
+describe("aux_control setting", () => {
+  const binding = SETTING_MODELS.heatpump.find((b) => b.setting === "aux_control")!;
+
+  it("shows the bridge's reported control function", () => {
+    assert.equal(binding.toSetting(1), true);
+    assert.equal(binding.toSetting(0), false);
+    assert.equal(binding.toSetting("1"), undefined);
+  });
+
+  it("turns the checkbox into L1 or L0", () => {
+    assert.equal(binding.fromSetting(true), 1);
+    assert.equal(binding.fromSetting(false), 0);
+    assert.equal(binding.fromSetting("true"), undefined);
+  });
+
+  it("belongs to the heat pump only", () => {
+    assert.equal(binding.command, "auxControl");
+    assert.ok(!SETTING_MODELS.thermostat.some((b) => b.setting === "aux_control"));
   });
 });
