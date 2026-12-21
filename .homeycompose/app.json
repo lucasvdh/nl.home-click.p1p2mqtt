@@ -5,12 +5,12 @@
   "sdk": 3,
   "brandColor": "#1F5C8A",
   "name": {
-    "en": "P1P2MQTT",
-    "nl": "P1P2MQTT"
+    "en": "Daikin P1P2MQTT",
+    "nl": "Daikin P1P2MQTT"
   },
   "description": {
-    "en": "Control and follow your Daikin heat pump and gas boiler, locally",
-    "nl": "Bedien en volg je Daikin-warmtepomp en gasketel, lokaal"
+    "en": "Get more out of your Daikin, without the cloud",
+    "nl": "Haal meer uit je Daikin, zonder cloud"
   },
   "category": "climate",
   "platforms": [

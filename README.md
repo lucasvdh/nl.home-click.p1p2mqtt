@@ -1,4 +1,4 @@
-# P1P2MQTT for Homey
+# Daikin P1P2MQTT for Homey
 
 A native, local Homey Pro app for Arnold Niessen's [P1P2MQTT bridge](https://github.com/Arnold-n/P1P2MQTT). The bridge reads the Daikin P1/P2 bus, publishes over MQTT and accepts commands; this app runs the MQTT broker inside Homey (or, later, connects to an existing one) and turns the bridge into a Homey device you can read and control, with Flow cards.
 
