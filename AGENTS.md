@@ -8,13 +8,13 @@ Keep both in sync when a rule changes.
 
 ## About this app
 
-- **App:** Daikin P1P2MQTT (`nl.home-click.p1p2mqtt`; **provisional** until registration: an app id cannot be changed later), Homey SDK v3, TypeScript, Node.js runtime.
-- **What it does:** Reads and controls a Daikin Altherma (E-series, first target a hybrid with gas boiler) through Arnold Niessen's P1P2MQTT bridge over MQTT, locally: temperatures, compressor and boiler activity, counters, error codes, setpoints, hot water, Flow cards. Per installation/bridge a heat pump device and an optional room thermostat device, sharing one command path.
+- **App:** Daikin P1P2MQTT (`nl.home-click.p1p2mqtt`, registered, so it can no longer change), Homey SDK v3, TypeScript, Node.js runtime.
+- **What it does:** Reads and controls a Daikin Altherma (E-series, first target a hybrid with gas boiler) through Arnold's P1P2MQTT bridge over MQTT, locally: temperatures, compressor and boiler activity, counters, error codes, setpoints, hot water, Flow cards. Per installation/bridge a heat pump device and an optional room thermostat device, sharing one command path.
 - **Platforms:** `local`. Connectivity: `lan`. The app embeds an MQTT broker (Aedes on a TCP port) or connects to an existing broker (MQTT.js); the mode is app-wide.
 - **Minimum Homey version:** `>=12.9.0` (from 12.9.0 on, apps run on Node 22 on every platform).
 - **Supported languages:** `en, nl`. Every user-facing string exists in all of them.
-- **Community topic:** none yet (add `homeyCommunityTopicId` once the topic exists).
-- **Store pages:** not registered yet.
+- **Community topic:** https://community.homey.app/t/163908 (`homeyCommunityTopicId` 163908).
+- **Store pages:** Test: https://homey.app/a/nl.home-click.p1p2mqtt/test/ (not Live yet).
 - **Specification:** `context/P1P2MQTT-Homey-handoff.md` is the functional and technical spec. `docs/development/implementation-plan.md` maps it to modules and records deviations.
 - **External API / protocol:** P1P2MQTT MQTT topics (`P1P2/P|S|Z|W/{device}/{bridge}/...`) and Home Assistant discovery configs. Reference: https://github.com/Arnold-n/P1P2MQTT/blob/main/doc/P1P2MQTT.md
 
