@@ -35,7 +35,7 @@
     "typescript-eslint": "^8.74.0"
   },
   "dependencies": {
-    "aedes": "0.51.3",
+    "aedes": "2.1.0",
     "mqtt": "5.18.0"
   }
 }
