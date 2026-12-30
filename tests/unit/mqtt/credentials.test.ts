@@ -1,24 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { credentialsMatch, generateCredentials, isCredentials, redact } from "../../../lib/mqtt/credentials";
+import { credentialsMatch, isCredentials, redact } from "../../../lib/mqtt/credentials";
 
 describe("broker credentials", () => {
-  it("generates a homey- username and a 24 character URL-safe password", () => {
-    const { username, password } = generateCredentials();
-    assert.match(username, /^homey-[0-9a-f]{6}$/);
-    assert.match(password, /^[A-Za-z0-9_-]{24}$/);
-  });
-
-  it("generates different credentials every time", () => {
-    assert.notDeepEqual(generateCredentials(), generateCredentials());
-  });
-
-  it("uses the injected random source", () => {
-    const zeros = (size: number) => Buffer.alloc(size);
-    assert.deepEqual(generateCredentials(zeros), { username: "homey-000000", password: "A".repeat(24) });
-  });
-
   it("matches only the exact username and password", () => {
     const expected = { username: "homey-abc123", password: "s3cret-password" };
     assert.equal(credentialsMatch(expected, "homey-abc123", Buffer.from("s3cret-password")), true);

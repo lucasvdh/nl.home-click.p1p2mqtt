@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 import type { BrokerCredentials } from "./mqtt/credentials";
-import { generateCredentials, isCredentials } from "./mqtt/credentials";
+import { BRIDGE_DEFAULT_CREDENTIALS, isCredentials } from "./mqtt/credentials";
 import { DEFAULT_BROKER_PORT } from "./mqtt/embedded-broker";
 
 export interface ExternalBrokerSettings {
@@ -72,11 +72,11 @@ function parseBrokerConfig(raw: unknown): BrokerConfig | undefined {
   return { mode: c.mode, port: c.port, credentials: { ...c.credentials }, ...(external ? { external } : {}) };
 }
 
-/** Returns the stored config, or creates one; credentials are generated once and then reused, so the bridge keeps working. */
+/** Returns the stored config, or creates one; stored credentials are never replaced, so a configured bridge keeps working. */
 export function loadOrCreateBrokerConfig(
   raw: unknown,
   save: (config: BrokerConfig) => void,
-  create: () => BrokerCredentials = generateCredentials,
+  create: () => BrokerCredentials = () => ({ ...BRIDGE_DEFAULT_CREDENTIALS }),
 ): BrokerConfig {
   const existing = parseBrokerConfig(raw);
   if (existing) return existing;

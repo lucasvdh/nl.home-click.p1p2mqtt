@@ -1,20 +1,12 @@
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { timingSafeEqual } from "node:crypto";
 
 export interface BrokerCredentials {
   username: string;
   password: string;
 }
 
-export type RandomSource = (size: number) => Buffer;
-
-const PASSWORD_LENGTH = 24;
-
-export function generateCredentials(random: RandomSource = randomBytes): BrokerCredentials {
-  const username = `homey-${random(3).toString("hex")}`;
-  // base64url only uses A-Z, a-z, 0-9, "-" and "_", which the bridge's WiFiManager form accepts as typed.
-  const password = random(18).toString("base64url").slice(0, PASSWORD_LENGTH);
-  return { username, password };
-}
+/** Factory login of the P1P2MQTT firmware, prefilled in its portal. Knowing it gives no control: the ACL refuses every client on P1P2/W. */
+export const BRIDGE_DEFAULT_CREDENTIALS: Readonly<BrokerCredentials> = { username: "P1P2", password: "P1P2" };
 
 function safeEqual(expected: string, actual: Buffer | string | undefined): boolean {
   if (actual === undefined) return false;

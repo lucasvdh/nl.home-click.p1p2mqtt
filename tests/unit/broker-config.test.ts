@@ -14,6 +14,16 @@ describe("loadOrCreateBrokerConfig", () => {
     assert.equal(saved.length, 1);
   });
 
+  it("starts with the login the bridge's portal fills in by default, so only the server address has to be typed", () => {
+    const config = loadOrCreateBrokerConfig(undefined, () => undefined);
+    assert.deepEqual(config.credentials, { username: "P1P2", password: "P1P2" });
+  });
+
+  it("keeps the generated login of an existing installation", () => {
+    const stored = { mode: "embedded", port: 1883, credentials: CREDS };
+    assert.deepEqual(loadOrCreateBrokerConfig(stored, () => assert.fail("must not save")).credentials, CREDS);
+  });
+
   it("reuses stored credentials after a restart", () => {
     const stored = { mode: "embedded", port: 1884, credentials: CREDS };
     let saves = 0;
