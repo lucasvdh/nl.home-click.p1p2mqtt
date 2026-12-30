@@ -188,3 +188,16 @@ describe("error code text", () => {
     assert.equal(errorCodeText("0x00 ? ?", "None"), "0x00 ? ?");
   });
 });
+
+describe("lwt_offset setting", () => {
+  const binding = SETTING_MODELS.heatpump.find((b) => b.setting === "lwt_offset");
+
+  it("follows the Daikin's curve shift and writes it through the same command", () => {
+    assert.equal(binding?.field, "lwtDeviation");
+    assert.equal(binding?.command, "lwtDeviation");
+    assert.equal(binding?.toSetting(-2), -2);
+    assert.equal(binding?.toSetting("x"), undefined);
+    assert.equal(binding?.fromSetting(3), 3);
+    assert.equal(binding?.fromSetting(null), undefined);
+  });
+});

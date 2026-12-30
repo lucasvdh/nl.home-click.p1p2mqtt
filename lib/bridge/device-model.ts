@@ -129,6 +129,13 @@ export interface SettingBinding {
 export const SETTING_MODELS: Record<DeviceRole, readonly SettingBinding[]> = {
   heatpump: [
     {
+      setting: "lwt_offset",
+      field: "lwtDeviation",
+      command: "lwtDeviation",
+      toSetting: (value) => (typeof value === "number" ? value : undefined),
+      fromSetting: asNumber,
+    },
+    {
       setting: "aux_control",
       field: "controlFunction",
       command: "auxControl",

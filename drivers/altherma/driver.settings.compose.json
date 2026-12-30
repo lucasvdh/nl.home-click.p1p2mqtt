@@ -90,6 +90,28 @@
     },
     "children": [
       {
+        "id": "lwt_offset",
+        "type": "number",
+        "value": 0,
+        "attr": {
+          "min": -10,
+          "max": 10,
+          "step": 1
+        },
+        "units": {
+          "en": "K",
+          "nl": "K"
+        },
+        "label": {
+          "en": "Heating curve shift",
+          "nl": "Stooklijncorrectie"
+        },
+        "hint": {
+          "en": "Makes the heating water this many degrees warmer or cooler than the Daikin's weather dependent heating curve. 0 follows the curve. It has nothing to do with hot water. Only works when the Daikin uses a heating curve. Changing it costs one write from the bridge's budget. Shows the Daikin's own value once reported.",
+          "nl": "Maakt het verwarmingswater zoveel graden warmer of koeler dan de weersafhankelijke stooklijn van de Daikin. 0 volgt de stooklijn. Dit staat los van het tapwater. Werkt alleen als de Daikin een stooklijn gebruikt. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is."
+        }
+      },
+      {
         "id": "quiet_mode",
         "type": "dropdown",
         "value": "auto",

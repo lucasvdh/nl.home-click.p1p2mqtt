@@ -6,7 +6,7 @@
   },
   "getable": true,
   "setable": true,
-  "uiComponent": "slider",
+  "uiComponent": "sensor",
   "units": {
     "en": "K",
     "nl": "K"
