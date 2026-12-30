@@ -46,6 +46,11 @@ describe("external broker settings", () => {
     assert.deepEqual(loadOrCreateBrokerConfig(stored, () => undefined), stored);
   });
 
+  it("remembers that MQTT is off, with the login for when it is turned on again", () => {
+    const stored = { mode: "off", port: 1883, credentials: CREDS };
+    assert.deepEqual(loadOrCreateBrokerConfig(stored, () => assert.fail("must not save")), stored);
+  });
+
   it("falls back to the embedded broker when the external settings are damaged", () => {
     const stored = { mode: "external", port: 1883, credentials: CREDS, external: { ...EXTERNAL, port: "x" } };
     const config = loadOrCreateBrokerConfig(stored, () => undefined);

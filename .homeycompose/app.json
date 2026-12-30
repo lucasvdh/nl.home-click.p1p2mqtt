@@ -149,5 +149,15 @@
   "source": "https://github.com/lucasvdh/nl.home-click.p1p2mqtt",
   "support": "https://github.com/lucasvdh/nl.home-click.p1p2mqtt/issues",
   "homeyCommunityTopicId": 163908,
-  "permissions": []
+  "permissions": [],
+  "api": {
+    "getBroker": {
+      "method": "GET",
+      "path": "/broker"
+    },
+    "setBroker": {
+      "method": "PUT",
+      "path": "/broker"
+    }
+  }
 }

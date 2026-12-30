@@ -13,6 +13,7 @@ Maps `context/P1P2MQTT-Homey-handoff.md` to modules and records the design choic
 | Protocol | `lib/protocol/e-series-commands.ts` | no | Command specs and encoding, from the firmware's HA templates |
 | Protocol | `lib/protocol/discovery.ts` | no | Declarative reading of Home Assistant discovery configs; no templates are executed |
 | MQTT | `lib/mqtt/broker-acl.ts`, `credentials.ts`, `packet-guard.ts` | no | ACL decisions, broker login, packet size limits |
+| Broker | `lib/broker-manager.ts` | no | Starts, stops and switches the one active broker connection |
 | MQTT | `lib/mqtt/embedded-broker.ts`, `external-broker.ts` | no | Aedes on `node:net`, or MQTT.js to an existing broker; both implement `Transport` |
 | Bridge | `lib/bridge/registry.ts` | no | Candidates per route, sessions, samples, snapshot and subscribe, conflict detection |
 | Bridge | `lib/bridge/bindings.ts` | no | Installation id to route and the device roles holding it |
@@ -35,7 +36,7 @@ Maps `context/P1P2MQTT-Homey-handoff.md` to modules and records the design choic
 
 ## Broker
 
-- **Two modes.** Embedded (Aedes, default) or an existing broker (MQTT.js). The mode is app-wide; switching runs a connection test first and keeps the old broker on failure. Leaving external mode forgets its password.
+- **Three modes.** Embedded (Aedes, default), an existing broker (MQTT.js), or off. Off runs and connects to nothing, so another MQTT app on the same Homey can take port 1883 before the user connects to it. `lib/broker-manager.ts` owns the switch; the settings page and the pairing screen both use it. Installations are keyed by the bridge's topic names, so devices and Flows survive a switch as long as the bridge keeps its names. Switching Homey before the bridge matters in external mode: control needs values the bridge sends live, and it sends everything when it restarts. The mode is app-wide; switching runs a connection test first and keeps the old broker on failure. Leaving external mode forgets its password.
 - **External mode** subscribes only to `P1P2/P|L|S/#`, sends commands with QoS 0 and a clean session (no hidden resends), and treats the MQTT retain flag as "replay". It reports connected only after every subscription is granted. Route conflicts cannot be detected there, so enabling control doubles as the user's confirmation that routes are unique (handoff §6).
 - **One shared credential in embedded mode.** Every bridge logs in with the same user. New installations use the firmware's factory login `P1P2`/`P1P2`, which the bridge's portal prefills, so only the server address has to be typed; installations from before keep their generated login. Someone on the LAN who knows it can publish false readings and read along, but cannot command the Daikin. The ACL denies every bridge publication on `P1P2/W/#`, so a bridge cannot command another. Per-installation credentials need confirmation of the firmware's subscribe filters first (handoff §4).
 - **Hardening.** A packet guard refuses oversized packets before Aedes buffers them (4 KB before CONNECT, 64 KB after); `server.maxConnections` limits raw sockets. Commands go out with QoS 0.

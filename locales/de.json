@@ -46,12 +46,23 @@
     "status_connected": "Mit Broker verbunden",
     "unique_route_hint": "Bei einem vorhandenen Broker kann Homey nicht sehen, welche Bridge eine Nachricht gesendet hat. Sorge dafür, dass jede Bridge einen eindeutigen Geräte- und Bridge-Namen hat, bevor du die Steuerung erlaubst."
   },
+  "settings": {
+    "intro": "Deine Geräte und Flows bleiben beim Wechsel erhalten. Wechsle zuerst hier und ändere danach die MQTT-Einstellungen der Bridge.",
+    "mode_off": "Aus",
+    "embedded_hint": "Die Bridge verbindet sich mit __host__, Port __port__. Die Zugangsdaten findest du beim Hinzufügen eines Geräts.",
+    "external_hint": "Für eine Broker-App auf diesem Homey gibst du die IP-Adresse von Homey selbst ein: __host__.",
+    "off_hint": "Der eigene Broker von Homey stoppt und Port __port__ wird frei, zum Beispiel für eine andere MQTT-App. Deine Geräte sind nicht verfügbar, bis du einen Broker auswählst.",
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "switching": "Wechsel läuft…"
+  },
   "device": {
     "unavailable": {
       "transport": "Der MQTT-Broker in Homey läuft nicht.",
       "bridge_offline": "Die Bridge ist nicht mit dem MQTT-Broker verbunden.",
       "waiting": "Warten, bis die Bridge Daten sendet.",
-      "route_taken": "Diese Bridge ist bereits mit einem anderen Gerät dieser App verknüpft. Entferne dieses Gerät oder gib der Bridge einen eindeutigen Namen."
+      "route_taken": "Diese Bridge ist bereits mit einem anderen Gerät dieser App verknüpft. Entferne dieses Gerät oder gib der Bridge einen eindeutigen Namen.",
+      "broker_off": "MQTT ist in den App-Einstellungen ausgeschaltet."
     },
     "warning": {
       "conflict": "Zwei Bridges senden unter denselben Namen. Die Steuerung ist gesperrt, bis jede Bridge einen eindeutigen Namen hat."
@@ -59,7 +70,7 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Port __port__ wird auf Homey bereits verwendet, vielleicht von einem anderen MQTT-Broker. Gib den Port frei oder verwende stattdessen deinen vorhandenen MQTT-Broker (Auswahl beim Hinzufügen eines Geräts).",
+      "port_in_use": "Port __port__ wird auf Homey bereits verwendet, vielleicht von einem anderen MQTT-Broker. Gib den Port frei oder wähle in den App-Einstellungen einen vorhandenen MQTT-Broker.",
       "port_denied": "Homey erlaubt der App nicht, Port __port__ zu verwenden.",
       "listen_failed": "Der MQTT-Broker von Homey konnte auf Port __port__ nicht starten.",
       "not_started": "Der MQTT-Broker von Homey läuft noch nicht. Versuche es gleich noch einmal.",

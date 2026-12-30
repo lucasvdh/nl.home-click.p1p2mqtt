@@ -14,9 +14,12 @@ export interface ExternalBrokerSettings {
   clientId: string;
 }
 
+/** "off": Homey runs no broker and connects to none, which leaves the port free for another app. */
+export type BrokerMode = "embedded" | "external" | "off";
+
 export interface BrokerConfig {
-  mode: "embedded" | "external";
-  /** The embedded broker's port and credentials are kept while external mode is active, so switching back needs no bridge change. */
+  mode: BrokerMode;
+  /** The embedded broker's port and credentials are kept in the other modes, so switching back needs no bridge change. */
   port: number;
   credentials: BrokerCredentials;
   external?: ExternalBrokerSettings;
@@ -66,7 +69,7 @@ function parseExternal(raw: unknown): ExternalBrokerSettings | undefined {
 
 function parseBrokerConfig(raw: unknown): BrokerConfig | undefined {
   const c = raw as Partial<BrokerConfig> | null;
-  if (!c || (c.mode !== "embedded" && c.mode !== "external") || !isValidPort(c.port) || !isCredentials(c.credentials)) return undefined;
+  if (!c || (c.mode !== "embedded" && c.mode !== "external" && c.mode !== "off") || !isValidPort(c.port) || !isCredentials(c.credentials)) return undefined;
   const external = parseExternal(c.external);
   if (c.mode === "external" && !external) return { mode: "embedded", port: c.port, credentials: { ...c.credentials } };
   return { mode: c.mode, port: c.port, credentials: { ...c.credentials }, ...(external ? { external } : {}) };

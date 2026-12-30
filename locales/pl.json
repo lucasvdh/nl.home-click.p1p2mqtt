@@ -46,12 +46,23 @@
     "status_connected": "Połączono z brokerem",
     "unique_route_hint": "Przy istniejącym brokerze Homey nie widzi, który mostek wysłał wiadomość. Zanim zezwolisz na sterowanie, upewnij się, że każdy mostek ma unikalną nazwę urządzenia i mostka."
   },
+  "settings": {
+    "intro": "Urządzenia i Flow pozostają po zmianie. Najpierw zmień ustawienie tutaj, a potem ustawienia MQTT mostka.",
+    "mode_off": "Wyłączone",
+    "embedded_hint": "Mostek łączy się z __host__, port __port__. Dane logowania znajdziesz podczas dodawania urządzenia.",
+    "external_hint": "W przypadku aplikacji brokera na tym Homey wpisz adres IP samego Homey: __host__.",
+    "off_hint": "Własny broker Homey zatrzyma się, a port __port__ zostanie zwolniony, na przykład dla innej aplikacji MQTT. Urządzenia będą niedostępne, dopóki nie wybierzesz brokera.",
+    "save": "Zapisz",
+    "saved": "Zapisano.",
+    "switching": "Przełączanie…"
+  },
   "device": {
     "unavailable": {
       "transport": "Broker MQTT w Homey nie działa.",
       "bridge_offline": "Mostek nie jest połączony z brokerem MQTT.",
       "waiting": "Oczekiwanie na dane z mostka.",
-      "route_taken": "Ten mostek jest już powiązany z innym urządzeniem tej aplikacji. Usuń tamto urządzenie lub nadaj mostkowi unikalną nazwę."
+      "route_taken": "Ten mostek jest już powiązany z innym urządzeniem tej aplikacji. Usuń tamto urządzenie lub nadaj mostkowi unikalną nazwę.",
+      "broker_off": "MQTT jest wyłączone w ustawieniach aplikacji."
     },
     "warning": {
       "conflict": "Dwa mostki publikują pod tymi samymi nazwami. Sterowanie jest zablokowane, dopóki każdy mostek nie będzie miał unikalnej nazwy."
@@ -59,7 +70,7 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Port __port__ jest już używany w Homey, być może przez inny broker MQTT. Zwolnij port albo użyj istniejącego brokera MQTT (wybierasz go podczas dodawania urządzenia).",
+      "port_in_use": "Port __port__ jest już używany w Homey, być może przez inny broker MQTT. Zwolnij port albo wybierz istniejący broker MQTT w ustawieniach aplikacji.",
       "port_denied": "Homey nie pozwala aplikacji używać portu __port__.",
       "listen_failed": "Broker MQTT Homey nie mógł się uruchomić na porcie __port__.",
       "not_started": "Broker MQTT Homey jeszcze nie działa. Spróbuj ponownie za chwilę.",

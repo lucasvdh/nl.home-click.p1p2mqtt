@@ -46,12 +46,23 @@
     "status_connected": "Connected to broker",
     "unique_route_hint": "On an existing broker Homey cannot see which bridge sent a message. Make sure each bridge has a unique device and bridge name before you allow control."
   },
+  "settings": {
+    "intro": "Your devices and Flows stay when you switch. Switch here first, then change the MQTT settings on the bridge.",
+    "mode_off": "Off",
+    "embedded_hint": "The bridge connects to __host__, port __port__. You find the login when you add a device.",
+    "external_hint": "For a broker app on this Homey, enter Homey's own IP address: __host__.",
+    "off_hint": "Homey's own broker stops and port __port__ becomes free, for example for another MQTT app. Your devices are unavailable until you choose a broker.",
+    "save": "Save",
+    "saved": "Saved.",
+    "switching": "Switching…"
+  },
   "device": {
     "unavailable": {
       "transport": "The MQTT broker in Homey is not running.",
       "bridge_offline": "The bridge is disconnected from the MQTT broker.",
       "waiting": "Waiting for the bridge to send data.",
-      "route_taken": "This bridge is already linked to another device of this app. Remove that device or give the bridge a unique name."
+      "route_taken": "This bridge is already linked to another device of this app. Remove that device or give the bridge a unique name.",
+      "broker_off": "MQTT is turned off in the app settings."
     },
     "warning": {
       "conflict": "Two bridges publish with the same names. Commands are blocked until each bridge has a unique name."
@@ -59,7 +70,7 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Port __port__ is already in use on Homey, maybe by another MQTT broker. Free the port, or use your existing MQTT broker instead (choose it when adding a device).",
+      "port_in_use": "Port __port__ is already in use on Homey, maybe by another MQTT broker. Free the port, or choose an existing MQTT broker in the app settings.",
       "port_denied": "Homey does not allow the app to use port __port__.",
       "listen_failed": "Homey's MQTT broker could not start on port __port__.",
       "not_started": "Homey's MQTT broker is not running yet. Try again in a moment.",

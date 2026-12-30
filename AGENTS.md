@@ -26,7 +26,7 @@ App-specific traps (keep this list current):
 - The bridge's write budget is scarce. Never raise or reset it, never retry a write automatically, and test repeated writes only against the simulator.
 - Publish commands only to `P1P2/W/{device}/{bridge}`, never to the general `P1P2/W`. Bridges may never publish on `P1P2/W/#`.
 - Never subscribe to `P1P2/R/#` (raw packets) and never store it unbounded. Ignore meter input (`P1P2/P/meter/...`), never register it as a bridge.
-- A device never closes or restarts the shared broker; only the App owns the transport.
+- A device never closes or restarts the shared broker; only the App owns the transport (`lib/broker-manager.ts`).
 - The bridge restarts after about 150 s without MQTT: the broker must come back fast, on the same port with the same credentials.
 - Don't switch on counter requests (C1/C2) or auxiliary control during discovery, pairing or reconnect. `L1`/`L0` go out only when the user changes the `aux_control` device setting.
 - Never log or put broker credentials in Flow tokens, device data or diagnostics; redact IP addresses and client ids.

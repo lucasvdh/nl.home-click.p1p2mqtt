@@ -161,8 +161,8 @@
     function showSection(mode) {
       byId("details").hidden = mode !== "embedded" || activeMode !== "embedded";
       byId("external").hidden = mode !== "external";
-      byId("embedded-switch").hidden = !(mode === "embedded" && activeMode === "external");
-      byId("switch-warning").hidden = mode === activeMode;
+      byId("embedded-switch").hidden = !(mode === "embedded" && activeMode !== "embedded");
+      byId("switch-warning").hidden = mode === activeMode || activeMode === "off";
       Array.prototype.forEach.call(document.querySelectorAll(".embedded-only"), function (el) {
         el.hidden = activeMode !== "embedded";
       });
@@ -195,7 +195,7 @@
 
     function renderInfo(info) {
       activeMode = info.mode;
-      byId(info.mode === "external" ? "mode-external" : "mode-embedded").checked = true;
+      if (info.mode !== "off") byId("mode-" + info.mode).checked = true;
       if (info.mode === "external") {
         byId("ext-host").value = info.host;
         byId("ext-port").value = String(info.port);
@@ -203,7 +203,7 @@
         byId("ext-tls").checked = !!info.tls;
         byId("ext-password-keep").hidden = false;
         if (info.connected) showResult(Homey.__("pair.external_connected", { host: info.host, port: info.port }), false);
-      } else {
+      } else if (info.mode === "embedded") {
         byId("host").value = info.host || Homey.__("pair.host_unknown");
         byId("port").value = String(info.port);
         byId("username").value = info.username || "";

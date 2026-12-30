@@ -46,12 +46,23 @@
     "status_connected": "Koblet til broker",
     "unique_route_hint": "På en eksisterende broker kan ikke Homey se hvilken bro som sendte en melding. Sørg for at hver bro har et unikt enhets- og bronavn før du tillater styring."
   },
+  "settings": {
+    "intro": "Enhetene og Flow-ene dine beholdes når du bytter. Bytt først her, og endre deretter MQTT-innstillingene på broen.",
+    "mode_off": "Av",
+    "embedded_hint": "Broen kobler til __host__, port __port__. Innloggingen vises når du legger til en enhet.",
+    "external_hint": "For en broker-app på denne Homey skriver du inn IP-adressen til Homey selv: __host__.",
+    "off_hint": "Homeys egen broker stopper, og port __port__ blir ledig, for eksempel for en annen MQTT-app. Enhetene dine er utilgjengelige til du velger en broker.",
+    "save": "Lagre",
+    "saved": "Lagret.",
+    "switching": "Bytter…"
+  },
   "device": {
     "unavailable": {
       "transport": "MQTT-brokeren i Homey kjører ikke.",
       "bridge_offline": "Broen er ikke koblet til MQTT-brokeren.",
       "waiting": "Venter på at broen skal sende data.",
-      "route_taken": "Denne broen er allerede knyttet til en annen enhet i denne appen. Fjern den enheten eller gi broen et unikt navn."
+      "route_taken": "Denne broen er allerede knyttet til en annen enhet i denne appen. Fjern den enheten eller gi broen et unikt navn.",
+      "broker_off": "MQTT er slått av i appinnstillingene."
     },
     "warning": {
       "conflict": "To broer publiserer med de samme navnene. Styring er sperret til hver bro har et unikt navn."
@@ -59,7 +70,7 @@
   },
   "error": {
     "broker": {
-      "port_in_use": "Port __port__ er allerede i bruk på Homey, kanskje av en annen MQTT-broker. Frigjør porten, eller bruk den eksisterende MQTT-brokeren din (velges når du legger til en enhet).",
+      "port_in_use": "Port __port__ er allerede i bruk på Homey, kanskje av en annen MQTT-broker. Frigjør porten, eller velg en eksisterende MQTT-broker i appinnstillingene.",
       "port_denied": "Homey tillater ikke at appen bruker port __port__.",
       "listen_failed": "MQTT-brokeren til Homey kunne ikke starte på port __port__.",
       "not_started": "MQTT-brokeren til Homey kjører ikke ennå. Prøv igjen om et øyeblikk.",

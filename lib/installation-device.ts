@@ -40,6 +40,7 @@ export abstract class InstallationDevice extends Homey.Device {
   private unsubscribe: (() => void) | undefined;
   private queue: Promise<void> = Promise.resolve();
   private availability: Availability | undefined;
+  private unavailableMessage: string | undefined;
   private stopped = false;
   private shownControlStatus: string | undefined;
   private readonly shownRanges = new Map<string, string>();
@@ -312,18 +313,20 @@ export abstract class InstallationDevice extends Homey.Device {
     if (!this.route) return;
     const app = getApp(this.homey);
     const next = availabilityFor(app.registry.link, this.snapshot());
-    if (sameAvailability(this.availability, next)) return;
+    const message = next.available
+      ? undefined
+      : next.reason === "transport"
+        ? (app.transportError() ?? this.homey.__("device.unavailable.transport"))
+        : this.homey.__(`device.unavailable.${next.reason}`);
+    if (sameAvailability(this.availability, next) && this.unavailableMessage === message) return;
     this.availability = next;
-    if (!next.available) {
-      const message =
-        next.reason === "transport"
-          ? (app.transportError() ?? this.homey.__("device.unavailable.transport"))
-          : this.homey.__(`device.unavailable.${next.reason}`);
+    this.unavailableMessage = message;
+    if (message !== undefined) {
       await this.setUnavailable(message);
       return;
     }
     await this.setAvailable();
-    if (next.warning === "conflict") await this.setWarning(this.homey.__("device.warning.conflict"));
+    if (next.available && next.warning === "conflict") await this.setWarning(this.homey.__("device.warning.conflict"));
     else if (!this.commandWarning) await this.unsetWarning();
   }
 

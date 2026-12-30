@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+    <style>
+      .hint { margin: 8px 0 16px; font-size: 14px; line-height: 20px; color: var(--homey-text-color-light, #888); }
+      .status { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 16px; font-size: 14px; }
+      .status dt { color: var(--homey-text-color-light, #888); }
+      .status dd { margin: 0; }
+      .message { margin: 12px 0; font-size: 14px; line-height: 20px; }
+      .message.is-error { color: var(--homey-color-danger, #d32f2f); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header class="homey-header">
+      <h1 class="homey-title" data-i18n="pair.mode_title"></h1>
+      <p class="homey-subtitle" data-i18n="settings.intro"></p>
+    </header>
+
+    <form class="homey-form" onsubmit="return false">
+      <dl class="status">
+        <dt id="connected-label"></dt>
+        <dd id="connected">-</dd>
+        <dt data-i18n="pair.status_clients"></dt>
+        <dd id="installations">-</dd>
+      </dl>
+      <p class="message is-error" id="error" hidden></p>
+
+      <fieldset class="homey-form-fieldset">
+        <label class="homey-form-radio">
+          <input class="homey-form-radio-input" type="radio" name="mode" value="embedded" />
+          <span class="homey-form-radio-checkmark"></span>
+          <span class="homey-form-radio-text" data-i18n="pair.mode_embedded"></span>
+        </label>
+        <label class="homey-form-radio">
+          <input class="homey-form-radio-input" type="radio" name="mode" value="external" />
+          <span class="homey-form-radio-checkmark"></span>
+          <span class="homey-form-radio-text" data-i18n="pair.mode_external"></span>
+        </label>
+        <label class="homey-form-radio">
+          <input class="homey-form-radio-input" type="radio" name="mode" value="off" />
+          <span class="homey-form-radio-checkmark"></span>
+          <span class="homey-form-radio-text" data-i18n="settings.mode_off"></span>
+        </label>
+      </fieldset>
+
+      <p class="hint" id="hint-embedded" hidden></p>
+      <p class="hint" id="hint-off" hidden></p>
+
+      <div id="external" hidden>
+        <p class="hint" id="hint-external"></p>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="host" data-i18n="pair.host_label"></label>
+          <input class="homey-form-input" id="host" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="port" data-i18n="pair.port_label"></label>
+          <input class="homey-form-input" id="port" type="number" min="1" max="65535" value="1883" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="username" data-i18n="pair.username_label"></label>
+          <input class="homey-form-input" id="username" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="password" data-i18n="pair.password_label"></label>
+          <input class="homey-form-input" id="password" type="password" autocomplete="off" />
+          <p class="hint" id="password-keep" data-i18n="pair.external_password_keep" hidden></p>
+        </div>
+        <label class="homey-form-checkbox">
+          <input class="homey-form-checkbox-input" id="tls" type="checkbox" />
+          <span class="homey-form-checkbox-checkmark"></span>
+          <span class="homey-form-checkbox-text" data-i18n="pair.external_tls"></span>
+        </label>
+        <p class="hint" data-i18n="pair.unique_route_hint"></p>
+      </div>
+
+      <p class="message" id="result" hidden></p>
+      <button class="homey-button-primary-full" id="save" data-i18n="settings.save"></button>
+    </form>
+
+    <script>
+      function onHomeyReady(Homey) {
+        var POLL_MS = 2000;
+        var SWITCHING_POLL_MS = 500;
+        var saving = false;
+
+        function byId(id) {
+          return document.getElementById(id);
+        }
+
+        function show(id, text, isError) {
+          var el = byId(id);
+          el.hidden = !text;
+          el.textContent = text || "";
+          el.classList.toggle("is-error", !!isError);
+        }
+
+        function message(err) {
+          return (err && (err.message || String(err))) || Homey.__("error.unknown");
+        }
+
+        function selected() {
+          var radio = document.querySelector("input[name=mode]:checked");
+          return radio ? radio.value : null;
+        }
+
+        function showSection() {
+          var mode = selected();
+          byId("hint-embedded").hidden = mode !== "embedded";
+          byId("hint-off").hidden = mode !== "off";
+          byId("external").hidden = mode !== "external";
+        }
+
+        function fillForm(state) {
+          document.querySelector("input[name=mode][value=" + state.mode + "]").checked = true;
+          var external = state.external;
+          byId("password").value = "";
+          byId("password-keep").hidden = !(external && external.passwordSaved);
+          if (external) {
+            byId("host").value = external.host;
+            byId("port").value = String(external.port);
+            byId("username").value = external.username;
+            byId("tls").checked = external.tls;
+          }
+          showSection();
+        }
+
+        function renderStatus(state) {
+          var host = state.embedded.host || Homey.__("pair.host_unknown");
+          byId("connected-label").textContent = Homey.__(state.mode === "external" ? "pair.status_connected" : "pair.status_broker");
+          byId("connected").textContent = Homey.__(state.connected ? "pair.yes" : "pair.no");
+          byId("installations").textContent = state.installations.join(", ") || "-";
+          byId("hint-embedded").textContent = Homey.__("settings.embedded_hint", { host: host, port: state.embedded.port });
+          byId("hint-off").textContent = Homey.__("settings.off_hint", { port: state.embedded.port });
+          byId("hint-external").textContent = Homey.__("settings.external_hint", { host: host });
+          show("error", state.switching ? "" : state.error, true);
+        }
+
+        function finish(text, isError) {
+          saving = false;
+          byId("save").disabled = false;
+          show("result", text, isError);
+        }
+
+        function poll() {
+          Homey.api("GET", "/broker", null, function (err, state) {
+            if (err) {
+              if (saving) finish(message(err), true);
+              else show("error", message(err), true);
+            } else {
+              renderStatus(state);
+              if (saving && !state.switching) {
+                if (!state.switchError) fillForm(state);
+                finish(state.switchError || Homey.__("settings.saved"), !!state.switchError);
+              }
+            }
+            setTimeout(poll, saving ? SWITCHING_POLL_MS : POLL_MS);
+          });
+        }
+
+        Array.prototype.forEach.call(document.querySelectorAll("input[name=mode]"), function (radio) {
+          radio.addEventListener("change", function () {
+            show("result", "");
+            showSection();
+          });
+        });
+
+        byId("save").addEventListener("click", function () {
+          var mode = selected();
+          if (saving || !mode) return;
+          var body = { mode: mode };
+          if (mode === "external") {
+            body.host = byId("host").value;
+            body.port = byId("port").value;
+            body.username = byId("username").value;
+            body.password = byId("password").value;
+            body.tls = byId("tls").checked;
+          }
+          byId("save").disabled = true;
+          show("result", Homey.__("settings.switching"));
+          Homey.api("PUT", "/broker", body, function (err) {
+            if (err) finish(message(err), true);
+            else saving = true;
+          });
+        });
+
+        Homey.api("GET", "/broker", null, function (err, state) {
+          if (err) {
+            show("error", message(err), true);
+          } else {
+            renderStatus(state);
+            fillForm(state);
+          }
+          Homey.ready();
+          setTimeout(poll, POLL_MS);
+        });
+      }
+    </script>
+  </body>
+</html>
