@@ -56,7 +56,7 @@ class P1P2MqttApp extends Homey.App implements AppServices {
     if (config.mode === "external" && config.external) {
       return new ExternalBroker({ settings: config.external, clock: Date.now, timers: this.homey, log: this.log.bind(this) });
     }
-    return new EmbeddedBroker({ port: config.port, credentials: config.credentials, clock: Date.now, log: this.log.bind(this) });
+    return new EmbeddedBroker({ port: config.port, credentials: config.credentials, clock: Date.now, timers: this.homey, log: this.log.bind(this) });
   }
 
   private async startTransport(config: BrokerConfig): Promise<void> {

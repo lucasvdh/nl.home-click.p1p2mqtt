@@ -4,7 +4,7 @@ import { Duplex, PassThrough } from "node:stream";
 import Aedes, { type AedesPublishPacket, type AuthenticateError, type Client } from "aedes";
 
 import { BrokerError, NotConnectedError } from "../errors";
-import type { Clock, Log } from "../timer-host";
+import { type Clock, type Log, NODE_TIMERS, type TimerHost } from "../timer-host";
 import { canPublish, canSubscribe } from "./broker-acl";
 import { type BrokerCredentials, credentialsMatch, redact } from "./credentials";
 import { PacketSizeGuard } from "./packet-guard";
@@ -16,6 +16,7 @@ export const DEFAULT_BROKER_PORT = 1883;
 const ROUTE_NAME = /^[^/#+\s]{1,64}$/;
 const BAD_USERNAME_OR_PASSWORD = 4;
 const SERVER_UNAVAILABLE = 3;
+const RESEND_TOPIC = "homeassistant/status";
 
 export interface EmbeddedBrokerOptions {
   port: number;
@@ -25,12 +26,16 @@ export interface EmbeddedBrokerOptions {
   log?: Log;
   maxClients?: number;
   closeTimeoutMs?: number;
+  /** The firmware overwrites a resend request that arrives while it is still finishing its connect. */
+  resendDelayMs?: number;
+  timers?: TimerHost;
 }
 
 interface Connection {
   connectionId: string;
   username: string;
   routes: Map<string, Route>;
+  resendTimer?: NodeJS.Timeout;
 }
 
 export function routeFromTopic(topic: string): Route | undefined {
@@ -63,6 +68,8 @@ export class EmbeddedBroker implements Transport {
       host: "0.0.0.0",
       maxClients: 8,
       closeTimeoutMs: 3000,
+      resendDelayMs: 5000,
+      timers: NODE_TIMERS,
       log: () => undefined,
       ...options,
     };
@@ -201,9 +208,25 @@ export class EmbeddedBroker implements Transport {
     });
 
     broker.on("publish", (packet, client) => this.onPublish(packet, client));
+    broker.on("subscribe", (subscriptions, client) => {
+      if (subscriptions.some((s) => s.topic === RESEND_TOPIC)) this.scheduleResendRequest(client);
+    });
     broker.on("clientDisconnect", (client) => this.onClientGone(client, "client_disconnected"));
     broker.on("clientError", (client) => this.onClientGone(client, "client_error"));
     return broker;
+  }
+
+  /** After a reconnect the bridge only publishes changes; it resends everything when it sees Home Assistant come online. */
+  private scheduleResendRequest(client: Client): void {
+    const connection = this.connections.get(client);
+    if (!connection || connection.resendTimer) return;
+    connection.resendTimer = this.options.timers.setTimeout(() => {
+      if (!this.accepting || !this.connections.has(client)) return;
+      client.publish(
+        { cmd: "publish", topic: RESEND_TOPIC, payload: Buffer.from("online"), qos: 0, retain: false, dup: false },
+        (err?: Error) => this.options.log("[broker] resend request", err ? "failed" : "sent", redact(client.id)),
+      );
+    }, this.options.resendDelayMs);
   }
 
   private onPublish(packet: AedesPublishPacket, client: Client | null): void {
@@ -243,6 +266,7 @@ export class EmbeddedBroker implements Transport {
     const connection = this.connections.get(client);
     if (!connection) return;
     this.connections.delete(client);
+    this.options.timers.clearTimeout(connection.resendTimer);
     for (const route of connection.routes.values()) {
       this.emitLink({ state: "offline", route, connectionId: connection.connectionId, reason });
     }

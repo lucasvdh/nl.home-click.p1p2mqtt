@@ -21,7 +21,7 @@ const decode = (m: Incoming) => Buffer.from(m.payload).toString("utf8");
 const brokers: EmbeddedBroker[] = [];
 const clients: MqttClient[] = [];
 
-async function startBroker(port = 0, logs: string[] = []) {
+async function startBroker(port = 0, logs: string[] = [], resendDelayMs = 20) {
   const broker = new EmbeddedBroker({
     port,
     host: "127.0.0.1",
@@ -29,6 +29,7 @@ async function startBroker(port = 0, logs: string[] = []) {
     clock: Date.now,
     log: (...args: unknown[]) => logs.push(args.map(String).join(" ")),
     closeTimeoutMs: 500,
+    resendDelayMs,
   });
   brokers.push(broker);
   const messages: Incoming[] = [];
@@ -278,5 +279,47 @@ describe("EmbeddedBroker", () => {
     await broker.sendCommand(ROUTE, new TextEncoder().encode("E3600080014"));
     await waitFor(() => received.length === 1, 2000, "command");
     assert.deepEqual(received, [0]);
+  });
+
+  it("asks a bridge once per connection to resend everything, so control works after an app restart", async () => {
+    const { port, messages } = await startBroker();
+    for (let connection = 0; connection < 2; connection++) {
+      const client = await bridgeClient(port);
+      const received: string[] = [];
+      client.on("message", (topic, payload, packet) => received.push(`${topic}=${payload.toString()}:${packet.retain}`));
+      await client.subscribeAsync("homeassistant/status");
+      await client.subscribeAsync("homeassistant/status");
+      await waitFor(() => received.length > 0, 2000, "resend request");
+      await sleep(80);
+      assert.deepEqual(received, ["homeassistant/status=online:false"]);
+      await client.endAsync();
+    }
+    assert.deepEqual(messages, []);
+  });
+
+  it("does not disturb the other bridges when one reconnects", async () => {
+    const { port } = await startBroker();
+    const other = await bridgeClient(port, "Other_bridge1", { deviceName: "Other", bridgeName: "bridge1" });
+    const received: string[] = [];
+    other.on("message", (topic) => received.push(topic));
+    await other.subscribeAsync("homeassistant/status");
+    await waitFor(() => received.length === 1, 2000, "its own resend request");
+
+    const client = await bridgeClient(port);
+    await client.subscribeAsync("homeassistant/status");
+    await sleep(80);
+    assert.equal(received.length, 1);
+  });
+
+  it("sends no resend request without a subscription, nor after stopping", async () => {
+    const { port, broker } = await startBroker(0, [], 60);
+    const silent = await bridgeClient(port, "silent");
+    const subscribed = await bridgeClient(port);
+    const received: string[] = [];
+    for (const client of [silent, subscribed]) client.on("message", (topic) => received.push(topic));
+    await subscribed.subscribeAsync("homeassistant/status");
+    await broker.stop();
+    await sleep(100);
+    assert.deepEqual(received, []);
   });
 });
