@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Defrost",
-    "nl": "Ontdooien"
+    "nl": "Ontdooien",
+    "de": "Abtauung",
+    "fr": "Dégivrage",
+    "it": "Sbrinamento",
+    "es": "Desescarche",
+    "pl": "Odszranianie",
+    "sv": "Avfrostning",
+    "no": "Avriming",
+    "da": "Afrimning"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Defrost started",
-    "nl": "Ontdooien gestart"
+    "nl": "Ontdooien gestart",
+    "de": "Abtauung gestartet",
+    "fr": "Dégivrage démarré",
+    "it": "Sbrinamento iniziato",
+    "es": "Desescarche iniciado",
+    "pl": "Odszranianie rozpoczęte",
+    "sv": "Avfrostning startad",
+    "no": "Avriming startet",
+    "da": "Afrimning startet"
   },
   "insightsTitleFalse": {
     "en": "Defrost ended",
-    "nl": "Ontdooien beëindigd"
+    "nl": "Ontdooien beëindigd",
+    "de": "Abtauung beendet",
+    "fr": "Dégivrage terminé",
+    "it": "Sbrinamento terminato",
+    "es": "Desescarche terminado",
+    "pl": "Odszranianie zakończone",
+    "sv": "Avfrostning avslutad",
+    "no": "Avriming avsluttet",
+    "da": "Afrimning afsluttet"
   },
   "icon": "/assets/capabilities/defrost_active.svg"
 }

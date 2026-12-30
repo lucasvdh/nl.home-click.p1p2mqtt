@@ -1,0 +1,120 @@
+{
+  "pair": {
+    "intro": "Homey ma własny broker MQTT. Skonfiguruj mostek P1P2MQTT, aby się z nim łączył, i poczekaj, aż instalacja pojawi się poniżej.",
+    "step_portal": "Otwórz portal konfiguracyjny mostka (WiFiManager). Nowy mostek pojawia się jako sieć Wi-Fi; telefon może na chwilę opuścić domowe Wi-Fi. Po wyjściu z aplikacji Homey ten ekran może się zamknąć. Nic nie szkodzi: dodaj urządzenie ponownie, dane poniżej pozostaną takie same.",
+    "step_fields": "Wpisz serwer MQTT, port, użytkownika i hasło dokładnie tak, jak podano poniżej.",
+    "step_server_only": "Zmień tylko serwer MQTT: wpisz adres podany poniżej. Port, użytkownik i hasło są już poprawnie wypełnione w portalu, chyba że wcześniej je zmieniono.",
+    "step_save": "Zapisz. Mostek uruchomi się ponownie i połączy z Homey. Pierwsze wartości mogą pojawić się po minucie, a niektóre dopiero po około dziesięciu minutach.",
+    "step_found": "Wszystko dobrze ustawione? Mostek sam pojawi się na dole tego ekranu, w sekcji Znalezione instalacje. Następnie przejdź dalej przyciskiem Homey pod tym ekranem.",
+    "host_label": "Serwer MQTT",
+    "host_unknown": "Adres IP Homey (zobacz Ustawienia, Ogólne w aplikacji Homey)",
+    "port_label": "Port MQTT",
+    "username_label": "Użytkownik MQTT",
+    "password_label": "Hasło MQTT",
+    "copy_hint": "Stuknij pole, aby zaznaczyć jego wartość.",
+    "readable_hint": "Cyfry są kolorowe i podkreślone, aby odróżnić 0 od O i 1 od l. Odstęp między grupami nie jest częścią tekstu.",
+    "progress_waiting": "Żaden mostek nie jest jeszcze połączony. Gdy będzie dobrze ustawiony, pojawi się na dole w sekcji Znalezione instalacje.",
+    "progress_connected": "Mostek jest połączony. Oczekiwanie na pierwsze wartości z Daikin, może to potrwać kilka minut.",
+    "progress_ready": "Znaleziono: __name__. Przejdź dalej przyciskiem Homey pod tym ekranem, aby dodać urządzenie.",
+    "status_title": "Połączenie",
+    "status_broker": "Broker działa",
+    "status_clients": "Połączone mostki",
+    "status_last_message": "Ostatnia wiadomość",
+    "installations_title": "Znalezione instalacje",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (jeszcze nierozpoznany jako Altherma)",
+    "no_candidates": "Żaden mostek P1P2MQTT nie wysłał jeszcze danych. Sprawdź ustawienia MQTT mostka i odczekaj minutę.",
+    "conflict": "Dwa mostki używają tych samych nazw __name__. Przed dodaniem nadaj każdemu mostkowi unikalną nazwę.",
+    "broker_not_running": "Broker MQTT Homey nie mógł się uruchomić, więc mostek nie może się połączyć. Uruchom aplikację ponownie i spróbuj jeszcze raz.",
+    "yes": "Tak",
+    "no": "Nie",
+    "never": "Jeszcze nic nie odebrano",
+    "seconds_ago": "__seconds__ s temu",
+    "minutes_ago": "__minutes__ min temu",
+    "security": "MQTT nie jest szyfrowane. Trzymaj mostek i Homey we własnej sieci domowej i nigdy nie przekierowuj tego portu w routerze.",
+    "thermostat_name": "Termostat pokojowy",
+    "mode_title": "Broker MQTT",
+    "mode_embedded": "Własny broker Homey",
+    "mode_external": "Istniejący broker MQTT",
+    "mode_external_hint": "Wybierz tę opcję, jeśli mostek już wysyła dane do brokera, na przykład do brokera Home Assistant. Homey odczytuje je stamtąd, a mostek pozostaje bez zmian. Dotyczy to wszystkich instalacji w tej aplikacji.",
+    "external_tls": "Użyj TLS (szyfrowane, wymagany ważny certyfikat)",
+    "external_password_keep": "Pozostaw puste, aby zachować zapisane hasło.",
+    "external_test": "Sprawdź i użyj",
+    "external_testing": "Sprawdzanie połączenia…",
+    "external_connected": "Połączono z __host__:__port__.",
+    "embedded_switch": "Użyj własnego brokera Homey",
+    "switch_warning": "Mostki połączone z drugim brokerem nie będą docierać do Homey, dopóki nie zmienisz ich ustawień MQTT.",
+    "status_connected": "Połączono z brokerem",
+    "unique_route_hint": "Przy istniejącym brokerze Homey nie widzi, który mostek wysłał wiadomość. Zanim zezwolisz na sterowanie, upewnij się, że każdy mostek ma unikalną nazwę urządzenia i mostka."
+  },
+  "device": {
+    "unavailable": {
+      "transport": "Broker MQTT w Homey nie działa.",
+      "bridge_offline": "Mostek nie jest połączony z brokerem MQTT.",
+      "waiting": "Oczekiwanie na dane z mostka.",
+      "route_taken": "Ten mostek jest już powiązany z innym urządzeniem tej aplikacji. Usuń tamto urządzenie lub nadaj mostkowi unikalną nazwę."
+    },
+    "warning": {
+      "conflict": "Dwa mostki publikują pod tymi samymi nazwami. Sterowanie jest zablokowane, dopóki każdy mostek nie będzie miał unikalnej nazwy."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Port __port__ jest już używany w Homey, być może przez inny broker MQTT. Zwolnij port albo użyj istniejącego brokera MQTT (wybierasz go podczas dodawania urządzenia).",
+      "port_denied": "Homey nie pozwala aplikacji używać portu __port__.",
+      "listen_failed": "Broker MQTT Homey nie mógł się uruchomić na porcie __port__.",
+      "not_started": "Broker MQTT Homey jeszcze nie działa. Spróbuj ponownie za chwilę.",
+      "auth_failed": "Broker MQTT odrzucił nazwę użytkownika lub hasło.",
+      "not_authorized": "Broker MQTT nie pozwala temu użytkownikowi odczytywać tematów P1P2. Nadaj użytkownikowi prawo odczytu P1P2/P, P1P2/L i P1P2/S oraz prawo zapisu do P1P2/W.",
+      "unreachable": "Homey nie może połączyć się z brokerem MQTT. Sprawdź adres i port oraz czy broker działa.",
+      "tls_failed": "Bezpieczne połączenie z brokerem MQTT nie powiodło się. Sprawdź, czy broker używa na tym porcie TLS z ważnym certyfikatem.",
+      "connect_timeout": "Broker MQTT nie odpowiedział na czas.",
+      "invalid_settings": "Ustawienia MQTT są nieprawidłowe."
+    },
+    "value_unknown": "Wartość nie jest jeszcze znana.",
+    "unknown": "Coś poszło nie tak.",
+    "broker_input": {
+      "host": "Wpisz nazwę hosta lub adres IP brokera, bez mqtt:// i bez ścieżki.",
+      "port": "Wpisz port od 1 do 65535.",
+      "username": "Nazwa użytkownika jest za długa.",
+      "password": "Hasło jest za długie."
+    }
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Sterowanie jest wyłączone w ustawieniach urządzenia.",
+      "not_aux_controller": "Mostek nie działa jako regulator pomocniczy (L1), więc nie może zmieniać ustawień. Włącz to w ustawieniach urządzenia Daikin Altherma.",
+      "route_conflict": "Dwa mostki używają tych samych nazw. Najpierw nadaj każdemu mostkowi unikalną nazwę.",
+      "bridge_offline": "Mostek nie jest połączony.",
+      "mode_unknown": "Daikin nie podał jeszcze swojego trybu regulacji.",
+      "state_unknown": "Od czasu połączenia mostek nie podał jeszcze stanu sterowania ani limitu zapisów Daikin. Spróbuj ponownie, gdy zacznie wysyłać dane.",
+      "mode_mismatch": "To ustawienie nie pasuje do bieżącego trybu regulacji Daikin.",
+      "out_of_range": "Wybierz wartość od __min__ do __max__.",
+      "above_max": "Temperatura zasilania przekroczyłaby ustawione maksimum __max__ °C. Zwiększ maksimum w ustawieniach urządzenia, jeśli jest to bezpieczne dla Twojego ogrzewania.",
+      "invalid_step": "Wybierz wartość w krokach co __step__.",
+      "no_budget": "Mostek nie ma na razie dostępnych zapisów. Spróbuj ponownie później.",
+      "busy": "Inna zmiana nadal czeka na potwierdzenie.",
+      "superseded": "Nowsza zmiana zastąpiła tę zmianę.",
+      "timeout": "Daikin nie potwierdził zmiany na czas. Pozostaje ostatnia potwierdzona wartość.",
+      "session_changed": "Mostek połączył się ponownie, zanim Daikin potwierdził zmianę.",
+      "transport_failed": "Nie udało się wysłać zmiany do mostka.",
+      "disposed": "Urządzenie zostało zatrzymane przed potwierdzeniem zmiany.",
+      "no_room_control": "Daikin jest sterowany temperaturą zasilania, a nie temperaturą pokojową, więc nie przyjmuje zadanej temperatury pokojowej.",
+      "not_supported": "Daikin tego nie obsługuje."
+    }
+  },
+  "error_code": {
+    "none": "Brak"
+  },
+  "control_status": {
+    "disabled": "Wyłączone",
+    "ready": "Gotowe",
+    "not_aux_controller": "Mostek bez L1",
+    "waiting": "Oczekiwanie na dane",
+    "offline": "Mostek offline",
+    "conflict": "Konflikt nazw",
+    "no_budget": "Brak dostępnych zapisów",
+    "pending": "Oczekiwanie na potwierdzenie",
+    "no_room_control": "Brak regulacji pokojowej"
+  }
+}

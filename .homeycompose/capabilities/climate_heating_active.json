@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Heating mode",
-    "nl": "Verwarmingsmodus"
+    "nl": "Verwarmingsmodus",
+    "de": "Heizmodus",
+    "fr": "Mode chauffage",
+    "it": "Modalità riscaldamento",
+    "es": "Modo calefacción",
+    "pl": "Tryb ogrzewania",
+    "sv": "Värmeläge",
+    "no": "Varmemodus",
+    "da": "Varmetilstand"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Heating mode on",
-    "nl": "Verwarmingsmodus aan"
+    "nl": "Verwarmingsmodus aan",
+    "de": "Heizmodus an",
+    "fr": "Mode chauffage activé",
+    "it": "Modalità riscaldamento attivata",
+    "es": "Modo calefacción activado",
+    "pl": "Tryb ogrzewania włączony",
+    "sv": "Värmeläge på",
+    "no": "Varmemodus på",
+    "da": "Varmetilstand slået til"
   },
   "insightsTitleFalse": {
     "en": "Heating mode off",
-    "nl": "Verwarmingsmodus uit"
+    "nl": "Verwarmingsmodus uit",
+    "de": "Heizmodus aus",
+    "fr": "Mode chauffage désactivé",
+    "it": "Modalità riscaldamento disattivata",
+    "es": "Modo calefacción desactivado",
+    "pl": "Tryb ogrzewania wyłączony",
+    "sv": "Värmeläge av",
+    "no": "Varmemodus av",
+    "da": "Varmetilstand slået fra"
   },
   "icon": "/assets/capabilities/climate_heating_active.svg"
 }

@@ -1,0 +1,120 @@
+{
+  "pair": {
+    "intro": "Homey kör en egen MQTT-broker. Ställ in din P1P2MQTT-brygga på den och vänta tills installationen visas nedan.",
+    "step_portal": "Öppna bryggans inställningsportal (WiFiManager). En ny brygga visas som ett wifi-nätverk; telefonen kan lämna ditt hemnätverk en stund. Om du lämnar Homey-appen kan den här skärmen stängas. Det gör inget: lägg till enheten igen, uppgifterna nedan är desamma.",
+    "step_fields": "Ange MQTT-server, port, användare och lösenord exakt som de visas nedan.",
+    "step_server_only": "Ändra bara MQTT-servern: ange adressen nedan. Port, användare och lösenord är redan rätt ifyllda i portalen, om du inte har ändrat dem tidigare.",
+    "step_save": "Spara. Bryggan startar om och ansluter till Homey. De första värdena kan ta en minut, vissa visas först efter ungefär tio minuter.",
+    "step_found": "Rätt inställd? Då visas bryggan av sig själv längst ned på skärmen, under Hittade installationer. Fortsätt sedan med Homeys knapp under den här skärmen.",
+    "host_label": "MQTT-server",
+    "host_unknown": "Homeys IP-adress (se Inställningar, Allmänt i Homey-appen)",
+    "port_label": "MQTT-port",
+    "username_label": "MQTT-användare",
+    "password_label": "MQTT-lösenord",
+    "copy_hint": "Tryck på ett fält för att markera värdet.",
+    "readable_hint": "Siffror är färgade och understrukna så att du kan skilja 0 från O och 1 från l. Mellanrummet mellan grupperna ingår inte.",
+    "progress_waiting": "Ingen brygga är ansluten ännu. När den är rätt inställd visas den längst ned under Hittade installationer.",
+    "progress_connected": "Bryggan är ansluten. Väntar på de första värdena från Daikin, det kan ta några minuter.",
+    "progress_ready": "Hittad: __name__. Fortsätt med Homeys knapp under den här skärmen för att lägga till enheten.",
+    "status_title": "Anslutning",
+    "status_broker": "Brokern körs",
+    "status_clients": "Anslutna bryggor",
+    "status_last_message": "Senaste meddelande",
+    "installations_title": "Hittade installationer",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (ännu inte identifierad som Altherma)",
+    "no_candidates": "Ingen P1P2MQTT-brygga har skickat data ännu. Kontrollera bryggans MQTT-inställningar och vänta en minut.",
+    "conflict": "Två bryggor använder samma namn __name__. Ge varje brygga ett unikt namn innan du lägger till den.",
+    "broker_not_running": "Homeys MQTT-broker kunde inte starta, så bryggan kan inte ansluta. Starta om appen och försök igen.",
+    "yes": "Ja",
+    "no": "Nej",
+    "never": "Inget mottaget ännu",
+    "seconds_ago": "för __seconds__ s sedan",
+    "minutes_ago": "för __minutes__ min sedan",
+    "security": "MQTT är inte krypterat. Ha bryggan och Homey i ditt eget hemnätverk och vidarebefordra aldrig den här porten i routern.",
+    "thermostat_name": "Rumstermostat",
+    "mode_title": "MQTT-broker",
+    "mode_embedded": "Homeys egen broker",
+    "mode_external": "Befintlig MQTT-broker",
+    "mode_external_hint": "Välj detta om bryggan redan skickar till en broker, till exempel den i Home Assistant. Homey läser av där och bryggan lämnas som den är. Det gäller alla installationer i den här appen.",
+    "external_tls": "Använd TLS (krypterat, giltigt certifikat krävs)",
+    "external_password_keep": "Lämna tomt för att behålla det sparade lösenordet.",
+    "external_test": "Testa och använd",
+    "external_testing": "Testar anslutningen…",
+    "external_connected": "Ansluten till __host__:__port__.",
+    "embedded_switch": "Använd Homeys egen broker",
+    "switch_warning": "Bryggor som är anslutna till den andra brokern når inte Homey förrän du ändrar deras MQTT-inställningar.",
+    "status_connected": "Ansluten till broker",
+    "unique_route_hint": "På en befintlig broker kan Homey inte se vilken brygga som skickade ett meddelande. Se till att varje brygga har ett unikt enhets- och bryggnamn innan du tillåter styrning."
+  },
+  "device": {
+    "unavailable": {
+      "transport": "MQTT-brokern i Homey körs inte.",
+      "bridge_offline": "Bryggan är inte ansluten till MQTT-brokern.",
+      "waiting": "Väntar på att bryggan ska skicka data.",
+      "route_taken": "Den här bryggan är redan kopplad till en annan enhet i appen. Ta bort den enheten eller ge bryggan ett unikt namn."
+    },
+    "warning": {
+      "conflict": "Två bryggor publicerar med samma namn. Styrningen är spärrad tills varje brygga har ett unikt namn."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Port __port__ används redan på Homey, kanske av en annan MQTT-broker. Frigör porten eller använd din befintliga MQTT-broker i stället (väljs när du lägger till en enhet).",
+      "port_denied": "Homey tillåter inte att appen använder port __port__.",
+      "listen_failed": "Homeys MQTT-broker kunde inte starta på port __port__.",
+      "not_started": "Homeys MQTT-broker körs inte ännu. Försök igen om en stund.",
+      "auth_failed": "MQTT-brokern nekade användarnamnet eller lösenordet.",
+      "not_authorized": "MQTT-brokern tillåter inte att den här användaren läser P1P2-ämnena. Ge användaren läsbehörighet till P1P2/P, P1P2/L och P1P2/S och skrivbehörighet till P1P2/W.",
+      "unreachable": "Homey når inte MQTT-brokern. Kontrollera adressen och porten och att brokern körs.",
+      "tls_failed": "Den säkra anslutningen till MQTT-brokern misslyckades. Kontrollera att brokern använder TLS på den här porten med ett giltigt certifikat.",
+      "connect_timeout": "MQTT-brokern svarade inte i tid.",
+      "invalid_settings": "MQTT-inställningarna är ogiltiga."
+    },
+    "value_unknown": "Värdet är inte känt ännu.",
+    "unknown": "Något gick fel.",
+    "broker_input": {
+      "host": "Ange brokerns värdnamn eller IP-adress, utan mqtt:// eller sökväg.",
+      "port": "Ange en port mellan 1 och 65535.",
+      "username": "Användarnamnet är för långt.",
+      "password": "Lösenordet är för långt."
+    }
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Styrning är avstängd i enhetens inställningar.",
+      "not_aux_controller": "Bryggan arbetar inte som extra regulator (L1) och kan därför inte ändra inställningar. Slå på det i inställningarna för enheten Daikin Altherma.",
+      "route_conflict": "Två bryggor använder samma namn. Ge först varje brygga ett unikt namn.",
+      "bridge_offline": "Bryggan är inte ansluten.",
+      "mode_unknown": "Daikin har inte rapporterat sitt reglerläge ännu.",
+      "state_unknown": "Bryggan har inte rapporterat Daikins styrstatus och skrivbudget sedan den anslöt. Försök igen när den skickar data.",
+      "mode_mismatch": "Inställningen gäller inte i Daikins nuvarande reglerläge.",
+      "out_of_range": "Välj ett värde mellan __min__ och __max__.",
+      "above_max": "Då skulle framledningstemperaturen överstiga ditt maximum på __max__ °C. Höj maximum i enhetens inställningar om det är säkert för din värmeanläggning.",
+      "invalid_step": "Välj ett värde i steg om __step__.",
+      "no_budget": "Bryggan har inga skrivningar kvar just nu. Försök igen senare.",
+      "busy": "En annan ändring väntar fortfarande på bekräftelse.",
+      "superseded": "En nyare ändring har ersatt den här.",
+      "timeout": "Daikin bekräftade inte ändringen i tid. Det senast bekräftade värdet ligger kvar.",
+      "session_changed": "Bryggan återanslöt innan Daikin bekräftade ändringen.",
+      "transport_failed": "Ändringen kunde inte skickas till bryggan.",
+      "disposed": "Enheten stoppades innan ändringen bekräftades.",
+      "no_room_control": "Daikin regleras efter framledningstemperatur, inte rumstemperatur, och tar därför inte emot en önskad rumstemperatur.",
+      "not_supported": "Daikin stöder inte detta."
+    }
+  },
+  "error_code": {
+    "none": "Ingen"
+  },
+  "control_status": {
+    "disabled": "Av",
+    "ready": "Klar",
+    "not_aux_controller": "Bryggan är inte L1",
+    "waiting": "Väntar på data",
+    "offline": "Bryggan är offline",
+    "conflict": "Namnkonflikt",
+    "no_budget": "Ingen skrivbudget",
+    "pending": "Väntar på bekräftelse",
+    "no_room_control": "Ingen rumsreglering"
+  }
+}

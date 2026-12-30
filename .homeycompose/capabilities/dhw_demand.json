@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Hot water demand",
-    "nl": "Tapwatervraag"
+    "nl": "Tapwatervraag",
+    "de": "Warmwasserbedarf",
+    "fr": "Demande d'eau chaude",
+    "it": "Richiesta di acqua calda",
+    "es": "Demanda de agua caliente",
+    "pl": "Zapotrzebowanie na ciepłą wodę",
+    "sv": "Varmvattenbehov",
+    "no": "Varmtvannsbehov",
+    "da": "Varmtvandsbehov"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Hot water demand started",
-    "nl": "Tapwatervraag gestart"
+    "nl": "Tapwatervraag gestart",
+    "de": "Warmwasserbedarf begonnen",
+    "fr": "Demande d'eau chaude commencée",
+    "it": "Richiesta di acqua calda iniziata",
+    "es": "Demanda de agua caliente iniciada",
+    "pl": "Zapotrzebowanie na ciepłą wodę rozpoczęte",
+    "sv": "Varmvattenbehov startat",
+    "no": "Varmtvannsbehov startet",
+    "da": "Varmtvandsbehov startet"
   },
   "insightsTitleFalse": {
     "en": "Hot water demand ended",
-    "nl": "Tapwatervraag beëindigd"
+    "nl": "Tapwatervraag beëindigd",
+    "de": "Warmwasserbedarf beendet",
+    "fr": "Demande d'eau chaude terminée",
+    "it": "Richiesta di acqua calda terminata",
+    "es": "Demanda de agua caliente terminada",
+    "pl": "Zapotrzebowanie na ciepłą wodę zakończone",
+    "sv": "Varmvattenbehov avslutat",
+    "no": "Varmtvannsbehov avsluttet",
+    "da": "Varmtvandsbehov afsluttet"
   },
   "icon": "/assets/capabilities/dhw_demand.svg"
 }

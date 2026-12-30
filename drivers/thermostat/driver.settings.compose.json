@@ -3,7 +3,15 @@
     "type": "group",
     "label": {
       "en": "Bridge",
-      "nl": "Bridge"
+      "nl": "Bridge",
+      "de": "Bridge",
+      "fr": "Bridge",
+      "it": "Bridge",
+      "es": "Bridge",
+      "pl": "Mostek",
+      "sv": "Brygga",
+      "no": "Bro",
+      "da": "Bro"
     },
     "children": [
       {
@@ -11,12 +19,28 @@
         "type": "label",
         "label": {
           "en": "Device name",
-          "nl": "Apparaatnaam"
+          "nl": "Apparaatnaam",
+          "de": "Gerätename",
+          "fr": "Nom de l'appareil",
+          "it": "Nome del dispositivo",
+          "es": "Nombre del dispositivo",
+          "pl": "Nazwa urządzenia",
+          "sv": "Enhetsnamn",
+          "no": "Enhetsnavn",
+          "da": "Enhedsnavn"
         },
         "value": "",
         "hint": {
           "en": "The device name the bridge uses in its MQTT topics.",
-          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt."
+          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt.",
+          "de": "Der Gerätename, den die Bridge in ihren MQTT-Topics verwendet.",
+          "fr": "Le nom d'appareil que le bridge utilise dans ses topics MQTT.",
+          "it": "Il nome del dispositivo che il bridge usa nei suoi topic MQTT.",
+          "es": "El nombre de dispositivo que el bridge usa en sus topics MQTT.",
+          "pl": "Nazwa urządzenia, której mostek używa w swoich tematach MQTT.",
+          "sv": "Enhetsnamnet som bryggan använder i sina MQTT-ämnen.",
+          "no": "Enhetsnavnet broen bruker i MQTT-emnene sine.",
+          "da": "Det enhedsnavn, broen bruger i sine MQTT-emner."
         }
       },
       {
@@ -24,12 +48,28 @@
         "type": "label",
         "label": {
           "en": "Bridge name",
-          "nl": "Bridgenaam"
+          "nl": "Bridgenaam",
+          "de": "Bridge-Name",
+          "fr": "Nom du bridge",
+          "it": "Nome del bridge",
+          "es": "Nombre del bridge",
+          "pl": "Nazwa mostka",
+          "sv": "Bryggnamn",
+          "no": "Bronavn",
+          "da": "Bronavn"
         },
         "value": "",
         "hint": {
           "en": "The bridge name the bridge uses in its MQTT topics.",
-          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt."
+          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt.",
+          "de": "Der Bridge-Name, den die Bridge in ihren MQTT-Topics verwendet.",
+          "fr": "Le nom de bridge que le bridge utilise dans ses topics MQTT.",
+          "it": "Il nome del bridge che il bridge usa nei suoi topic MQTT.",
+          "es": "El nombre de bridge que el bridge usa en sus topics MQTT.",
+          "pl": "Nazwa mostka, której mostek używa w swoich tematach MQTT.",
+          "sv": "Bryggnamnet som bryggan använder i sina MQTT-ämnen.",
+          "no": "Bronavnet broen bruker i MQTT-emnene sine.",
+          "da": "Det bronavn, broen bruger i sine MQTT-emner."
         }
       },
       {
@@ -38,11 +78,27 @@
         "value": false,
         "label": {
           "en": "Allow control",
-          "nl": "Bediening toestaan"
+          "nl": "Bediening toestaan",
+          "de": "Steuerung erlauben",
+          "fr": "Autoriser la commande",
+          "it": "Consenti il controllo",
+          "es": "Permitir el control",
+          "pl": "Zezwól na sterowanie",
+          "sv": "Tillåt styrning",
+          "no": "Tillat styring",
+          "da": "Tillad styring"
         },
         "hint": {
           "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin is controlled by room temperature and the bridge has write budget left. Turning heating on or off costs three writes. Turning this off stops changes from Homey but changes nothing on the bridge. On an existing MQTT broker, switching this on also confirms that no other bridge uses the same device and bridge name: Homey cannot check that there.",
-          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de Daikin op kamertemperatuur regelt en de bridge nog schrijfbudget heeft. Verwarming aan- of uitzetten kost drie schrijfacties. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge. Op een bestaande MQTT-broker bevestig je hiermee ook dat geen andere bridge dezelfde apparaat- en bridgenaam gebruikt: Homey kan dat daar niet controleren."
+          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de Daikin op kamertemperatuur regelt en de bridge nog schrijfbudget heeft. Verwarming aan- of uitzetten kost drie schrijfacties. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge. Op een bestaande MQTT-broker bevestig je hiermee ook dat geen andere bridge dezelfde apparaat- en bridgenaam gebruikt: Homey kan dat daar niet controleren.",
+          "de": "Homey sendet eine Änderung nur, wenn die Bridge als Zusatzregler (L1) arbeitet, die Daikin nach Raumtemperatur regelt und die Bridge noch Schreibbudget hat. Heizung ein- oder ausschalten kostet drei Schreibvorgänge. Schaltest du dies aus, sendet Homey keine Änderungen mehr, an der Bridge ändert sich aber nichts. Bei einem vorhandenen MQTT-Broker bestätigst du damit auch, dass keine andere Bridge denselben Geräte- und Bridge-Namen verwendet: Homey kann das dort nicht prüfen.",
+          "fr": "Homey n'envoie une modification que si le bridge fonctionne comme régulateur auxiliaire (L1), si la Daikin est régulée selon la température ambiante et si le bridge dispose encore d'écritures. Activer ou désactiver le chauffage coûte trois écritures. Si vous désactivez cette option, Homey n'envoie plus de modifications, mais rien ne change sur le bridge. Sur un broker MQTT existant, l'activer confirme aussi qu'aucun autre bridge n'utilise les mêmes noms d'appareil et de bridge : Homey ne peut pas le vérifier dans ce cas.",
+          "it": "Homey invia una modifica solo se il bridge funziona come regolatore ausiliario (L1), la Daikin regola in base alla temperatura ambiente e il bridge ha ancora scritture disponibili. Accendere o spegnere il riscaldamento costa tre scritture. Se disattivi questa opzione, Homey non invia più modifiche, ma sul bridge non cambia nulla. Con un broker MQTT esistente, attivandola confermi anche che nessun altro bridge usa gli stessi nomi di dispositivo e bridge: lì Homey non può verificarlo.",
+          "es": "Homey solo envía un cambio si el bridge funciona como regulador auxiliar (L1), la Daikin regula por temperatura ambiente y al bridge le quedan escrituras. Encender o apagar la calefacción cuesta tres escrituras. Si lo desactivas, Homey deja de enviar cambios, pero en el bridge no cambia nada. Con un broker MQTT existente, al activarlo también confirmas que ningún otro bridge usa los mismos nombres de dispositivo y de bridge: Homey no puede comprobarlo allí.",
+          "pl": "Homey wysyła zmianę tylko wtedy, gdy mostek działa jako regulator pomocniczy (L1), Daikin jest sterowany temperaturą pokojową, a mostek ma dostępne zapisy. Włączenie lub wyłączenie ogrzewania zużywa trzy zapisy. Po wyłączeniu tej opcji Homey nie wysyła zmian, ale w mostku nic się nie zmienia. Przy istniejącym brokerze MQTT włączenie potwierdza też, że żaden inny mostek nie używa tej samej nazwy urządzenia i mostka: Homey nie może tego tam sprawdzić.",
+          "sv": "Homey skickar bara en ändring när bryggan arbetar som extra regulator (L1), Daikin regleras efter rumstemperatur och bryggan har skrivbudget kvar. Att slå på eller av värmen kostar tre skrivningar. Om du stänger av detta skickar Homey inga ändringar, men inget ändras på bryggan. På en befintlig MQTT-broker bekräftar du också att ingen annan brygga använder samma enhets- och bryggnamn: Homey kan inte kontrollera det där.",
+          "no": "Homey sender bare en endring når broen fungerer som ekstra regulator (L1), Daikin reguleres etter romtemperatur og broen har skrivebudsjett igjen. Å slå varmen på eller av koster tre skrivinger. Slår du dette av, sender ikke Homey endringer lenger, men ingenting endres på broen. På en eksisterende MQTT-broker bekrefter du også at ingen annen bro bruker samme enhets- og bronavn: Homey kan ikke kontrollere det der.",
+          "da": "Homey sender kun en ændring, når broen fungerer som ekstra regulator (L1), Daikin reguleres efter rumtemperatur, og broen har skrivebudget tilbage. At slå varmen til eller fra koster tre skrivninger. Slår du dette fra, sender Homey ikke længere ændringer, men intet ændres på broen. På en eksisterende MQTT-broker bekræfter du også, at ingen anden bro bruger samme enheds- og bronavn: Homey kan ikke kontrollere det dér."
         }
       }
     ]

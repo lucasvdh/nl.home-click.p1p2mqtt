@@ -1,0 +1,120 @@
+{
+  "pair": {
+    "intro": "Homey betreibt einen eigenen MQTT-Broker. Richte deine P1P2MQTT-Bridge darauf ein und warte, bis die Installation unten erscheint.",
+    "step_portal": "Öffne das Einrichtungsportal der Bridge (WiFiManager). Eine neue Bridge erscheint als WLAN; dein Telefon kann dabei kurz dein Heim-WLAN verlassen. Wenn du die Homey-App verlässt, kann sich dieser Bildschirm schließen. Das macht nichts: Füge das Gerät erneut hinzu, die Angaben unten bleiben gleich.",
+    "step_fields": "Gib MQTT-Server, Port, Benutzer und Passwort genau wie unten angezeigt ein.",
+    "step_server_only": "Ändere nur den MQTT-Server: Gib die Adresse unten ein. Port, Benutzer und Passwort sind im Portal bereits richtig ausgefüllt, sofern du sie nicht früher geändert hast.",
+    "step_save": "Speichere. Die Bridge startet neu und verbindet sich mit Homey. Die ersten Werte können eine Minute dauern, manche erscheinen erst nach etwa zehn Minuten.",
+    "step_found": "Richtig eingerichtet? Dann erscheint deine Bridge von selbst unten auf diesem Bildschirm, unter Gefundene Installationen. Fahre danach mit der Taste von Homey unter diesem Bildschirm fort.",
+    "host_label": "MQTT-Server",
+    "host_unknown": "Die IP-Adresse von Homey (siehe Einstellungen, Allgemein in der Homey-App)",
+    "port_label": "MQTT-Port",
+    "username_label": "MQTT-Benutzer",
+    "password_label": "MQTT-Passwort",
+    "copy_hint": "Tippe auf ein Feld, um den Wert auszuwählen.",
+    "readable_hint": "Ziffern sind farbig und unterstrichen, damit du 0 und O sowie 1 und l unterscheiden kannst. Der Abstand zwischen den Gruppen gehört nicht dazu.",
+    "progress_waiting": "Noch keine Bridge verbunden. Sobald sie richtig eingerichtet ist, erscheint sie unten unter Gefundene Installationen.",
+    "progress_connected": "Deine Bridge ist verbunden. Warten auf die ersten Werte der Daikin, das kann einige Minuten dauern.",
+    "progress_ready": "Gefunden: __name__. Fahre mit der Taste von Homey unter diesem Bildschirm fort, um das Gerät hinzuzufügen.",
+    "status_title": "Verbindung",
+    "status_broker": "Broker aktiv",
+    "status_clients": "Verbundene Bridges",
+    "status_last_message": "Letzte Nachricht",
+    "installations_title": "Gefundene Installationen",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (noch nicht als Altherma erkannt)",
+    "no_candidates": "Bisher hat keine P1P2MQTT-Bridge Daten gesendet. Prüfe die MQTT-Einstellungen der Bridge und warte eine Minute.",
+    "conflict": "Zwei Bridges verwenden dieselben Namen __name__. Gib jeder Bridge einen eindeutigen Namen, bevor du sie hinzufügst.",
+    "broker_not_running": "Der MQTT-Broker von Homey konnte nicht starten, daher kann sich die Bridge nicht verbinden. Starte die App neu und versuche es noch einmal.",
+    "yes": "Ja",
+    "no": "Nein",
+    "never": "Noch nichts empfangen",
+    "seconds_ago": "vor __seconds__ s",
+    "minutes_ago": "vor __minutes__ min",
+    "security": "MQTT ist nicht verschlüsselt. Betreibe Bridge und Homey nur in deinem eigenen Heimnetz und leite diesen Port niemals in deinem Router weiter.",
+    "thermostat_name": "Raumthermostat",
+    "mode_title": "MQTT-Broker",
+    "mode_embedded": "Eigener Broker von Homey",
+    "mode_external": "Vorhandener MQTT-Broker",
+    "mode_external_hint": "Wähle dies, wenn deine Bridge bereits an einen Broker sendet, zum Beispiel an den von Home Assistant. Homey liest dort mit, die Bridge bleibt, wie sie ist. Das gilt für alle Installationen in dieser App.",
+    "external_tls": "TLS verwenden (verschlüsselt, gültiges Zertifikat erforderlich)",
+    "external_password_keep": "Leer lassen, um das gespeicherte Passwort zu behalten.",
+    "external_test": "Testen und verwenden",
+    "external_testing": "Verbindung wird getestet…",
+    "external_connected": "Verbunden mit __host__:__port__.",
+    "embedded_switch": "Eigenen Broker von Homey verwenden",
+    "switch_warning": "Bridges, die mit dem anderen Broker verbunden sind, erreichen Homey nicht mehr, bis du ihre MQTT-Einstellungen änderst.",
+    "status_connected": "Mit Broker verbunden",
+    "unique_route_hint": "Bei einem vorhandenen Broker kann Homey nicht sehen, welche Bridge eine Nachricht gesendet hat. Sorge dafür, dass jede Bridge einen eindeutigen Geräte- und Bridge-Namen hat, bevor du die Steuerung erlaubst."
+  },
+  "device": {
+    "unavailable": {
+      "transport": "Der MQTT-Broker in Homey läuft nicht.",
+      "bridge_offline": "Die Bridge ist nicht mit dem MQTT-Broker verbunden.",
+      "waiting": "Warten, bis die Bridge Daten sendet.",
+      "route_taken": "Diese Bridge ist bereits mit einem anderen Gerät dieser App verknüpft. Entferne dieses Gerät oder gib der Bridge einen eindeutigen Namen."
+    },
+    "warning": {
+      "conflict": "Zwei Bridges senden unter denselben Namen. Die Steuerung ist gesperrt, bis jede Bridge einen eindeutigen Namen hat."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Port __port__ wird auf Homey bereits verwendet, vielleicht von einem anderen MQTT-Broker. Gib den Port frei oder verwende stattdessen deinen vorhandenen MQTT-Broker (Auswahl beim Hinzufügen eines Geräts).",
+      "port_denied": "Homey erlaubt der App nicht, Port __port__ zu verwenden.",
+      "listen_failed": "Der MQTT-Broker von Homey konnte auf Port __port__ nicht starten.",
+      "not_started": "Der MQTT-Broker von Homey läuft noch nicht. Versuche es gleich noch einmal.",
+      "auth_failed": "Der MQTT-Broker hat Benutzername oder Passwort abgelehnt.",
+      "not_authorized": "Der MQTT-Broker erlaubt diesem Benutzer nicht, die P1P2-Topics zu lesen. Gib dem Benutzer Leserechte für P1P2/P, P1P2/L und P1P2/S und Schreibrechte für P1P2/W.",
+      "unreachable": "Homey kann den MQTT-Broker nicht erreichen. Prüfe Adresse und Port und ob der Broker läuft.",
+      "tls_failed": "Die sichere Verbindung zum MQTT-Broker ist fehlgeschlagen. Prüfe, ob der Broker auf diesem Port TLS mit einem gültigen Zertifikat verwendet.",
+      "connect_timeout": "Der MQTT-Broker hat nicht rechtzeitig geantwortet.",
+      "invalid_settings": "Die MQTT-Einstellungen sind ungültig."
+    },
+    "value_unknown": "Der Wert ist noch nicht bekannt.",
+    "unknown": "Etwas ist schiefgelaufen.",
+    "broker_input": {
+      "host": "Gib den Hostnamen oder die IP-Adresse des Brokers ein, ohne mqtt:// oder Pfad.",
+      "port": "Gib einen Port zwischen 1 und 65535 ein.",
+      "username": "Der Benutzername ist zu lang.",
+      "password": "Das Passwort ist zu lang."
+    }
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Die Steuerung ist in den Geräteeinstellungen ausgeschaltet.",
+      "not_aux_controller": "Die Bridge arbeitet nicht als Zusatzregler (L1) und kann daher keine Einstellungen ändern. Schalte dies in den Einstellungen des Geräts Daikin Altherma ein.",
+      "route_conflict": "Zwei Bridges verwenden dieselben Namen. Gib zuerst jeder Bridge einen eindeutigen Namen.",
+      "bridge_offline": "Die Bridge ist nicht verbunden.",
+      "mode_unknown": "Die Daikin hat ihren Regelmodus noch nicht gemeldet.",
+      "state_unknown": "Die Bridge hat den Steuerungsstatus und das Schreibbudget der Daikin seit dem Verbinden noch nicht gemeldet. Versuche es erneut, sobald sie Daten sendet.",
+      "mode_mismatch": "Diese Einstellung passt nicht zum aktuellen Regelmodus der Daikin.",
+      "out_of_range": "Wähle einen Wert zwischen __min__ und __max__.",
+      "above_max": "Damit würde die Vorlauftemperatur über dein Maximum von __max__ °C steigen. Erhöhe das Maximum in den Geräteeinstellungen nur, wenn das für deine Heizung sicher ist.",
+      "invalid_step": "Wähle einen Wert in Schritten von __step__.",
+      "no_budget": "Die Bridge hat vorerst keine Schreibvorgänge mehr übrig. Versuche es später noch einmal.",
+      "busy": "Eine andere Änderung wartet noch auf Bestätigung.",
+      "superseded": "Eine neuere Änderung hat diese ersetzt.",
+      "timeout": "Die Daikin hat die Änderung nicht rechtzeitig bestätigt. Der zuletzt bestätigte Wert bleibt bestehen.",
+      "session_changed": "Die Bridge hat sich neu verbunden, bevor die Daikin die Änderung bestätigt hat.",
+      "transport_failed": "Die Änderung konnte nicht an die Bridge gesendet werden.",
+      "disposed": "Das Gerät wurde beendet, bevor die Änderung bestätigt war.",
+      "no_room_control": "Die Daikin regelt nach Vorlauftemperatur, nicht nach Raumtemperatur, und nimmt daher keine gewünschte Raumtemperatur an.",
+      "not_supported": "Die Daikin unterstützt das nicht."
+    }
+  },
+  "error_code": {
+    "none": "Keiner"
+  },
+  "control_status": {
+    "disabled": "Aus",
+    "ready": "Bereit",
+    "not_aux_controller": "Bridge nicht L1",
+    "waiting": "Warten auf Daten",
+    "offline": "Bridge offline",
+    "conflict": "Namenskonflikt",
+    "no_budget": "Kein Schreibbudget",
+    "pending": "Warten auf Bestätigung",
+    "no_room_control": "Keine Raumregelung"
+  }
+}

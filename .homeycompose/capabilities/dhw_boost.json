@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Hot water boost",
-    "nl": "Tapwaterboost"
+    "nl": "Tapwaterboost",
+    "de": "Warmwasser-Boost",
+    "fr": "Boost eau chaude",
+    "it": "Boost acqua calda",
+    "es": "Boost de agua caliente",
+    "pl": "Szybkie grzanie ciepłej wody",
+    "sv": "Varmvattenboost",
+    "no": "Varmtvannsboost",
+    "da": "Varmtvandsboost"
   },
   "getable": true,
   "setable": true,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Hot water boost on",
-    "nl": "Tapwaterboost aan"
+    "nl": "Tapwaterboost aan",
+    "de": "Warmwasser-Boost an",
+    "fr": "Boost eau chaude activé",
+    "it": "Boost acqua calda attivato",
+    "es": "Boost de agua caliente activado",
+    "pl": "Szybkie grzanie ciepłej wody włączone",
+    "sv": "Varmvattenboost på",
+    "no": "Varmtvannsboost på",
+    "da": "Varmtvandsboost slået til"
   },
   "insightsTitleFalse": {
     "en": "Hot water boost off",
-    "nl": "Tapwaterboost uit"
+    "nl": "Tapwaterboost uit",
+    "de": "Warmwasser-Boost aus",
+    "fr": "Boost eau chaude désactivé",
+    "it": "Boost acqua calda disattivato",
+    "es": "Boost de agua caliente desactivado",
+    "pl": "Szybkie grzanie ciepłej wody wyłączone",
+    "sv": "Varmvattenboost av",
+    "no": "Varmtvannsboost av",
+    "da": "Varmtvandsboost slået fra"
   },
   "icon": "/assets/capabilities/dhw_boost.svg"
 }

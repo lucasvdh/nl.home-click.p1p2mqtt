@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Backup heater",
-    "nl": "Bijverwarmingselement"
+    "nl": "Bijverwarmingselement",
+    "de": "Zusatzheizung",
+    "fr": "Résistance d'appoint",
+    "it": "Resistenza di supporto",
+    "es": "Resistencia de apoyo",
+    "pl": "Grzałka wspomagająca",
+    "sv": "Tillsatsvärmare",
+    "no": "Tilleggsvarmer",
+    "da": "Supplerende varmelegeme"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Backup heater on",
-    "nl": "Bijverwarmingselement aan"
+    "nl": "Bijverwarmingselement aan",
+    "de": "Zusatzheizung an",
+    "fr": "Résistance d'appoint activée",
+    "it": "Resistenza di supporto accesa",
+    "es": "Resistencia de apoyo encendida",
+    "pl": "Grzałka wspomagająca włączona",
+    "sv": "Tillsatsvärmare på",
+    "no": "Tilleggsvarmer på",
+    "da": "Supplerende varmelegeme tændt"
   },
   "insightsTitleFalse": {
     "en": "Backup heater off",
-    "nl": "Bijverwarmingselement uit"
+    "nl": "Bijverwarmingselement uit",
+    "de": "Zusatzheizung aus",
+    "fr": "Résistance d'appoint désactivée",
+    "it": "Resistenza di supporto spenta",
+    "es": "Resistencia de apoyo apagada",
+    "pl": "Grzałka wspomagająca wyłączona",
+    "sv": "Tillsatsvärmare av",
+    "no": "Tilleggsvarmer av",
+    "da": "Supplerende varmelegeme slukket"
   },
   "icon": "/assets/capabilities/backup_heater_active.svg"
 }

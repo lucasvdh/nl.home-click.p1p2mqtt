@@ -2,7 +2,15 @@
   "type": "number",
   "title": {
     "en": "COP since installation",
-    "nl": "COP sinds installatie"
+    "nl": "COP sinds installatie",
+    "de": "COP seit Installation",
+    "fr": "COP depuis l'installation",
+    "it": "COP dall'installazione",
+    "es": "COP desde la instalación",
+    "pl": "COP od instalacji",
+    "sv": "COP sedan installationen",
+    "no": "COP siden installasjonen",
+    "da": "COP siden installationen"
   },
   "decimals": 2,
   "min": 0,

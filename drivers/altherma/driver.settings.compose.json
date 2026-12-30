@@ -3,7 +3,15 @@
     "type": "group",
     "label": {
       "en": "Bridge",
-      "nl": "Bridge"
+      "nl": "Bridge",
+      "de": "Bridge",
+      "fr": "Bridge",
+      "it": "Bridge",
+      "es": "Bridge",
+      "pl": "Mostek",
+      "sv": "Brygga",
+      "no": "Bro",
+      "da": "Bro"
     },
     "children": [
       {
@@ -11,12 +19,28 @@
         "type": "label",
         "label": {
           "en": "Device name",
-          "nl": "Apparaatnaam"
+          "nl": "Apparaatnaam",
+          "de": "Gerätename",
+          "fr": "Nom de l'appareil",
+          "it": "Nome del dispositivo",
+          "es": "Nombre del dispositivo",
+          "pl": "Nazwa urządzenia",
+          "sv": "Enhetsnamn",
+          "no": "Enhetsnavn",
+          "da": "Enhedsnavn"
         },
         "value": "",
         "hint": {
           "en": "The device name the bridge uses in its MQTT topics.",
-          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt."
+          "nl": "De apparaatnaam die de bridge in zijn MQTT-topics gebruikt.",
+          "de": "Der Gerätename, den die Bridge in ihren MQTT-Topics verwendet.",
+          "fr": "Le nom d'appareil que le bridge utilise dans ses topics MQTT.",
+          "it": "Il nome del dispositivo che il bridge usa nei suoi topic MQTT.",
+          "es": "El nombre de dispositivo que el bridge usa en sus topics MQTT.",
+          "pl": "Nazwa urządzenia, której mostek używa w swoich tematach MQTT.",
+          "sv": "Enhetsnamnet som bryggan använder i sina MQTT-ämnen.",
+          "no": "Enhetsnavnet broen bruker i MQTT-emnene sine.",
+          "da": "Det enhedsnavn, broen bruger i sine MQTT-emner."
         }
       },
       {
@@ -24,12 +48,28 @@
         "type": "label",
         "label": {
           "en": "Bridge name",
-          "nl": "Bridgenaam"
+          "nl": "Bridgenaam",
+          "de": "Bridge-Name",
+          "fr": "Nom du bridge",
+          "it": "Nome del bridge",
+          "es": "Nombre del bridge",
+          "pl": "Nazwa mostka",
+          "sv": "Bryggnamn",
+          "no": "Bronavn",
+          "da": "Bronavn"
         },
         "value": "",
         "hint": {
           "en": "The bridge name the bridge uses in its MQTT topics.",
-          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt."
+          "nl": "De bridgenaam die de bridge in zijn MQTT-topics gebruikt.",
+          "de": "Der Bridge-Name, den die Bridge in ihren MQTT-Topics verwendet.",
+          "fr": "Le nom de bridge que le bridge utilise dans ses topics MQTT.",
+          "it": "Il nome del bridge che il bridge usa nei suoi topic MQTT.",
+          "es": "El nombre de bridge que el bridge usa en sus topics MQTT.",
+          "pl": "Nazwa mostka, której mostek używa w swoich tematach MQTT.",
+          "sv": "Bryggnamnet som bryggan använder i sina MQTT-ämnen.",
+          "no": "Bronavnet broen bruker i MQTT-emnene sine.",
+          "da": "Det bronavn, broen bruger i sine MQTT-emner."
         }
       },
       {
@@ -38,11 +78,27 @@
         "value": false,
         "label": {
           "en": "Allow control",
-          "nl": "Bediening toestaan"
+          "nl": "Bediening toestaan",
+          "de": "Steuerung erlauben",
+          "fr": "Autoriser la commande",
+          "it": "Consenti il controllo",
+          "es": "Permitir el control",
+          "pl": "Zezwól na sterowanie",
+          "sv": "Tillåt styrning",
+          "no": "Tillat styring",
+          "da": "Tillad styring"
         },
         "hint": {
           "en": "Homey only sends a change when the bridge acts as auxiliary controller (L1), the Daikin's control mode fits the setting and the bridge has write budget left. Turning this off stops changes from Homey but changes nothing on the bridge. On an existing MQTT broker, switching this on also confirms that no other bridge uses the same device and bridge name: Homey cannot check that there.",
-          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de regelmodus van de Daikin bij de instelling past en de bridge nog schrijfbudget heeft. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge. Op een bestaande MQTT-broker bevestig je hiermee ook dat geen andere bridge dezelfde apparaat- en bridgenaam gebruikt: Homey kan dat daar niet controleren."
+          "nl": "Homey stuurt een wijziging alleen als de bridge als extra regelaar (L1) werkt, de regelmodus van de Daikin bij de instelling past en de bridge nog schrijfbudget heeft. Zet je dit uit, dan stuurt Homey geen wijzigingen meer, maar verandert er niets aan de bridge. Op een bestaande MQTT-broker bevestig je hiermee ook dat geen andere bridge dezelfde apparaat- en bridgenaam gebruikt: Homey kan dat daar niet controleren.",
+          "de": "Homey sendet eine Änderung nur, wenn die Bridge als Zusatzregler (L1) arbeitet, der Regelmodus der Daikin zur Einstellung passt und die Bridge noch Schreibbudget hat. Schaltest du dies aus, sendet Homey keine Änderungen mehr, an der Bridge ändert sich aber nichts. Bei einem vorhandenen MQTT-Broker bestätigst du damit auch, dass keine andere Bridge denselben Geräte- und Bridge-Namen verwendet: Homey kann das dort nicht prüfen.",
+          "fr": "Homey n'envoie une modification que si le bridge fonctionne comme régulateur auxiliaire (L1), si le mode de régulation de la Daikin correspond au réglage et si le bridge dispose encore d'écritures. Si vous désactivez cette option, Homey n'envoie plus de modifications, mais rien ne change sur le bridge. Sur un broker MQTT existant, l'activer confirme aussi qu'aucun autre bridge n'utilise les mêmes noms d'appareil et de bridge : Homey ne peut pas le vérifier dans ce cas.",
+          "it": "Homey invia una modifica solo se il bridge funziona come regolatore ausiliario (L1), la modalità di regolazione della Daikin è adatta all'impostazione e il bridge ha ancora scritture disponibili. Se disattivi questa opzione, Homey non invia più modifiche, ma sul bridge non cambia nulla. Con un broker MQTT esistente, attivandola confermi anche che nessun altro bridge usa gli stessi nomi di dispositivo e bridge: lì Homey non può verificarlo.",
+          "es": "Homey solo envía un cambio si el bridge funciona como regulador auxiliar (L1), el modo de regulación de la Daikin corresponde al ajuste y al bridge le quedan escrituras. Si lo desactivas, Homey deja de enviar cambios, pero en el bridge no cambia nada. Con un broker MQTT existente, al activarlo también confirmas que ningún otro bridge usa los mismos nombres de dispositivo y de bridge: Homey no puede comprobarlo allí.",
+          "pl": "Homey wysyła zmianę tylko wtedy, gdy mostek działa jako regulator pomocniczy (L1), tryb regulacji Daikin pasuje do ustawienia, a mostek ma dostępne zapisy. Po wyłączeniu Homey nie wysyła zmian, ale w mostku nic się nie zmienia. Przy istniejącym brokerze MQTT włączenie potwierdza też, że żaden inny mostek nie używa tej samej nazwy urządzenia i mostka: Homey nie może tego tam sprawdzić.",
+          "sv": "Homey skickar bara en ändring när bryggan arbetar som extra regulator (L1), Daikins reglerläge passar inställningen och bryggan har skrivbudget kvar. Om du stänger av detta skickar Homey inga ändringar, men inget ändras på bryggan. På en befintlig MQTT-broker bekräftar du också att ingen annan brygga använder samma enhets- och bryggnamn: Homey kan inte kontrollera det där.",
+          "no": "Homey sender bare en endring når broen fungerer som ekstra regulator (L1), reguleringsmodusen til Daikin passer til innstillingen og broen har skrivebudsjett igjen. Slår du dette av, sender ikke Homey endringer lenger, men ingenting endres på broen. På en eksisterende MQTT-broker bekrefter du også at ingen annen bro bruker samme enhets- og bronavn: Homey kan ikke kontrollere det der.",
+          "da": "Homey sender kun en ændring, når broen fungerer som ekstra regulator (L1), Daikins reguleringstilstand passer til indstillingen, og broen har skrivebudget tilbage. Slår du dette fra, sender Homey ikke længere ændringer, men intet ændres på broen. På en eksisterende MQTT-broker bekræfter du også, at ingen anden bro bruger samme enheds- og bronavn: Homey kan ikke kontrollere det dér."
         }
       },
       {
@@ -51,11 +107,27 @@
         "value": false,
         "label": {
           "en": "Bridge as auxiliary controller (L1)",
-          "nl": "Bridge als extra regelaar (L1)"
+          "nl": "Bridge als extra regelaar (L1)",
+          "de": "Bridge als Zusatzregler (L1)",
+          "fr": "Bridge comme régulateur auxiliaire (L1)",
+          "it": "Bridge come regolatore ausiliario (L1)",
+          "es": "Bridge como regulador auxiliar (L1)",
+          "pl": "Mostek jako regulator pomocniczy (L1)",
+          "sv": "Brygga som extra regulator (L1)",
+          "no": "Bro som ekstra regulator (L1)",
+          "da": "Bro som ekstra regulator (L1)"
         },
         "hint": {
           "en": "Lets the bridge act as an extra controller next to the Daikin's own controller, which Homey needs to change settings. Switching this on sends L1 to the bridge, switching it off sends L0. It only works when Allow control is on. The bridge remembers it after a restart, and this shows the bridge's own state once reported.",
-          "nl": "Laat de bridge als extra regelaar naast de eigen bediening van de Daikin werken. Dat is nodig om vanuit Homey instellingen te wijzigen. Zet je dit aan, dan stuurt Homey L1 naar de bridge, zet je het uit, dan L0. Dit werkt alleen als Bediening toestaan aan staat. De bridge onthoudt het ook na een herstart, en hier zie je de stand van de bridge zodra die bekend is."
+          "nl": "Laat de bridge als extra regelaar naast de eigen bediening van de Daikin werken. Dat is nodig om vanuit Homey instellingen te wijzigen. Zet je dit aan, dan stuurt Homey L1 naar de bridge, zet je het uit, dan L0. Dit werkt alleen als Bediening toestaan aan staat. De bridge onthoudt het ook na een herstart, en hier zie je de stand van de bridge zodra die bekend is.",
+          "de": "Lässt die Bridge als zusätzlichen Regler neben der eigenen Bedienung der Daikin arbeiten. Homey braucht das, um Einstellungen zu ändern. Beim Einschalten wird L1 an die Bridge gesendet, beim Ausschalten L0. Das funktioniert nur, wenn Steuerung erlauben eingeschaltet ist. Die Bridge merkt sich das auch nach einem Neustart, und hier siehst du ihren eigenen Zustand, sobald er gemeldet wurde.",
+          "fr": "Fait fonctionner le bridge comme régulateur supplémentaire à côté de la commande propre à la Daikin, ce dont Homey a besoin pour modifier les réglages. L'activation envoie L1 au bridge, la désactivation envoie L0. Cela ne fonctionne que si Autoriser la commande est activé. Le bridge s'en souvient après un redémarrage, et son état réel s'affiche ici dès qu'il est communiqué.",
+          "it": "Fa funzionare il bridge come regolatore aggiuntivo accanto al comando proprio della Daikin; Homey ne ha bisogno per modificare le impostazioni. Attivando l'opzione si invia L1 al bridge, disattivandola L0. Funziona solo se Consenti il controllo è attivo. Il bridge lo ricorda anche dopo un riavvio e qui vedi il suo stato reale appena viene comunicato.",
+          "es": "Hace que el bridge funcione como regulador adicional junto al mando propio de la Daikin, algo que Homey necesita para cambiar ajustes. Al activarlo se envía L1 al bridge y al desactivarlo, L0. Solo funciona si Permitir el control está activado. El bridge lo recuerda tras un reinicio, y aquí se muestra su estado real en cuanto lo comunica.",
+          "pl": "Pozwala mostkowi działać jako dodatkowy regulator obok własnego sterownika Daikin, czego Homey potrzebuje do zmiany ustawień. Włączenie wysyła do mostka L1, a wyłączenie L0. Działa tylko wtedy, gdy opcja Zezwól na sterowanie jest włączona. Mostek pamięta to po ponownym uruchomieniu, a tutaj widać jego rzeczywisty stan, gdy tylko go poda.",
+          "sv": "Låter bryggan arbeta som en extra regulator bredvid Daikins egen styrning, vilket Homey behöver för att ändra inställningar. När du slår på detta skickas L1 till bryggan, när du stänger av det skickas L0. Det fungerar bara när Tillåt styrning är på. Bryggan minns det efter en omstart, och här visas bryggans egen status när den har rapporterats.",
+          "no": "Lar broen fungere som en ekstra regulator ved siden av Daikins egen styring, noe Homey trenger for å endre innstillinger. Når du slår dette på, sendes L1 til broen, og når du slår det av, sendes L0. Det virker bare når Tillat styring er på. Broen husker det etter en omstart, og her vises broens egen tilstand når den er rapportert.",
+          "da": "Lader broen fungere som en ekstra regulator ved siden af Daikins egen betjening, hvilket Homey har brug for til at ændre indstillinger. Når du slår dette til, sendes L1 til broen, og når du slår det fra, sendes L0. Det virker kun, når Tillad styring er slået til. Broen husker det efter en genstart, og her vises broens egen tilstand, når den er meldt."
         }
       },
       {
@@ -69,15 +141,39 @@
         },
         "units": {
           "en": "°C",
-          "nl": "°C"
+          "nl": "°C",
+          "de": "°C",
+          "fr": "°C",
+          "it": "°C",
+          "es": "°C",
+          "pl": "°C",
+          "sv": "°C",
+          "no": "°C",
+          "da": "°C"
         },
         "label": {
           "en": "Maximum supply temperature",
-          "nl": "Maximale aanvoertemperatuur"
+          "nl": "Maximale aanvoertemperatuur",
+          "de": "Maximale Vorlauftemperatur",
+          "fr": "Température de départ maximale",
+          "it": "Temperatura di mandata massima",
+          "es": "Temperatura de impulsión máxima",
+          "pl": "Maksymalna temperatura zasilania",
+          "sv": "Högsta framledningstemperatur",
+          "no": "Høyeste turtemperatur",
+          "da": "Højeste fremløbstemperatur"
         },
         "hint": {
           "en": "Homey never sets or shifts the supply temperature above this value, and never above the maximum the installer set on the Daikin. Floor heating usually needs 45 °C or less; check with your installer before raising it.",
-          "nl": "Homey stelt de aanvoertemperatuur nooit hoger in dan deze waarde, en ook nooit boven het maximum dat de installateur op de Daikin heeft ingesteld. Vloerverwarming heeft meestal genoeg aan 45 °C of minder; overleg met je installateur voordat je dit verhoogt."
+          "nl": "Homey stelt de aanvoertemperatuur nooit hoger in dan deze waarde, en ook nooit boven het maximum dat de installateur op de Daikin heeft ingesteld. Vloerverwarming heeft meestal genoeg aan 45 °C of minder; overleg met je installateur voordat je dit verhoogt.",
+          "de": "Homey stellt die Vorlauftemperatur nie über diesen Wert ein und nie über das Maximum, das der Installateur an der Daikin eingestellt hat. Eine Fußbodenheizung braucht meist höchstens 45 °C; frage deinen Installateur, bevor du den Wert erhöhst.",
+          "fr": "Homey ne règle jamais la température de départ au-dessus de cette valeur, ni au-dessus du maximum défini par l'installateur sur la Daikin. Un plancher chauffant a généralement besoin de 45 °C au maximum ; consultez votre installateur avant d'augmenter cette valeur.",
+          "it": "Homey non imposta mai la temperatura di mandata sopra questo valore, né sopra il massimo impostato dall'installatore sulla Daikin. Un riscaldamento a pavimento richiede di solito al massimo 45 °C; consulta il tuo installatore prima di aumentare il valore.",
+          "es": "Homey nunca ajusta la temperatura de impulsión por encima de este valor, ni por encima del máximo que el instalador configuró en la Daikin. El suelo radiante suele necesitar 45 °C o menos; consulta a tu instalador antes de aumentarlo.",
+          "pl": "Homey nigdy nie ustawia temperatury zasilania powyżej tej wartości ani powyżej maksimum ustawionego przez instalatora w Daikin. Ogrzewanie podłogowe zwykle wymaga najwyżej 45 °C; przed zwiększeniem skonsultuj się z instalatorem.",
+          "sv": "Homey ställer aldrig in framledningstemperaturen över detta värde och aldrig över det maximum som installatören har ställt in på Daikin. Golvvärme behöver oftast högst 45 °C; rådfråga din installatör innan du höjer värdet.",
+          "no": "Homey stiller aldri turtemperaturen høyere enn denne verdien, og aldri høyere enn maksimumet installatøren har stilt inn på Daikin. Gulvvarme trenger vanligvis høyst 45 °C; snakk med installatøren før du øker verdien.",
+          "da": "Homey indstiller aldrig fremløbstemperaturen højere end denne værdi og aldrig højere end det maksimum, installatøren har indstillet på Daikin. Gulvvarme har normalt højst brug for 45 °C; tal med din installatør, før du hæver værdien."
         }
       }
     ]
@@ -86,7 +182,15 @@
     "type": "group",
     "label": {
       "en": "Daikin settings",
-      "nl": "Daikin-instellingen"
+      "nl": "Daikin-instellingen",
+      "de": "Daikin-Einstellungen",
+      "fr": "Réglages Daikin",
+      "it": "Impostazioni Daikin",
+      "es": "Ajustes de Daikin",
+      "pl": "Ustawienia Daikin",
+      "sv": "Daikin-inställningar",
+      "no": "Daikin-innstillinger",
+      "da": "Daikin-indstillinger"
     },
     "children": [
       {
@@ -100,15 +204,39 @@
         },
         "units": {
           "en": "K",
-          "nl": "K"
+          "nl": "K",
+          "de": "K",
+          "fr": "K",
+          "it": "K",
+          "es": "K",
+          "pl": "K",
+          "sv": "K",
+          "no": "K",
+          "da": "K"
         },
         "label": {
           "en": "Heating curve shift",
-          "nl": "Stooklijncorrectie"
+          "nl": "Stooklijncorrectie",
+          "de": "Heizkurvenverschiebung",
+          "fr": "Décalage de la courbe de chauffe",
+          "it": "Spostamento della curva climatica",
+          "es": "Desplazamiento de la curva de calefacción",
+          "pl": "Przesunięcie krzywej grzewczej",
+          "sv": "Förskjutning av värmekurvan",
+          "no": "Forskyvning av varmekurven",
+          "da": "Forskydning af varmekurven"
         },
         "hint": {
           "en": "Makes the heating water this many degrees warmer or cooler than the Daikin's weather dependent heating curve. 0 follows the curve. It has nothing to do with hot water. Only works when the Daikin uses a heating curve. Changing it costs one write from the bridge's budget. Shows the Daikin's own value once reported.",
-          "nl": "Maakt het verwarmingswater zoveel graden warmer of koeler dan de weersafhankelijke stooklijn van de Daikin. 0 volgt de stooklijn. Dit staat los van het tapwater. Werkt alleen als de Daikin een stooklijn gebruikt. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is."
+          "nl": "Maakt het verwarmingswater zoveel graden warmer of koeler dan de weersafhankelijke stooklijn van de Daikin. 0 volgt de stooklijn. Dit staat los van het tapwater. Werkt alleen als de Daikin een stooklijn gebruikt. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is.",
+          "de": "Macht das Heizwasser um so viele Grad wärmer oder kühler als die witterungsgeführte Heizkurve der Daikin. 0 folgt der Heizkurve. Mit dem Warmwasser hat das nichts zu tun. Funktioniert nur, wenn die Daikin eine Heizkurve verwendet. Eine Änderung kostet einen Schreibvorgang aus dem Budget der Bridge. Zeigt den Wert der Daikin, sobald er gemeldet wurde.",
+          "fr": "Rend l'eau de chauffage plus chaude ou plus froide de ce nombre de degrés par rapport à la courbe de chauffe de la Daikin, qui dépend de la météo. 0 suit la courbe. Cela n'a aucun rapport avec l'eau chaude sanitaire. Ne fonctionne que si la Daikin utilise une courbe de chauffe. Une modification coûte une écriture du quota du bridge. Affiche la valeur de la Daikin dès qu'elle est communiquée.",
+          "it": "Rende l'acqua di riscaldamento più calda o più fredda di questi gradi rispetto alla curva climatica della Daikin. 0 segue la curva. Non riguarda l'acqua calda sanitaria. Funziona solo se la Daikin usa una curva climatica. Una modifica costa una scrittura tra quelle disponibili del bridge. Mostra il valore della Daikin appena viene comunicato.",
+          "es": "Hace que el agua de calefacción esté tantos grados más caliente o más fría que la curva climática de la Daikin. 0 sigue la curva. No tiene nada que ver con el agua caliente sanitaria. Solo funciona si la Daikin usa una curva climática. Cambiarlo cuesta una de las escrituras disponibles del bridge. Muestra el valor de la Daikin en cuanto se comunica.",
+          "pl": "Podnosi lub obniża temperaturę wody grzewczej o tyle stopni względem pogodowej krzywej grzewczej Daikin. 0 oznacza pracę zgodnie z krzywą. Nie ma to nic wspólnego z ciepłą wodą użytkową. Działa tylko wtedy, gdy Daikin używa krzywej grzewczej. Zmiana zużywa jeden zapis z limitu mostka. Pokazuje wartość z Daikin, gdy tylko zostanie podana.",
+          "sv": "Gör värmevattnet så här många grader varmare eller svalare än Daikins väderstyrda värmekurva. 0 följer kurvan. Det har inget med varmvattnet att göra. Fungerar bara när Daikin använder en värmekurva. En ändring kostar en skrivning av bryggans budget. Visar Daikins eget värde när det har rapporterats.",
+          "no": "Gjør varmevannet så mange grader varmere eller kjøligere enn den værstyrte varmekurven til Daikin. 0 følger kurven. Dette har ingenting med varmtvannet i kranen å gjøre. Virker bare når Daikin bruker en varmekurve. En endring koster én skriving av budsjettet til broen. Viser Daikins egen verdi når den er rapportert.",
+          "da": "Gør varmevandet så mange grader varmere eller køligere end Daikins vejrkompenserede varmekurve. 0 følger kurven. Det har intet med det varme brugsvand at gøre. Virker kun, når Daikin bruger en varmekurve. En ændring koster én skrivning af broens budget. Viser Daikins egen værdi, når den er meldt."
         }
       },
       {
@@ -117,32 +245,72 @@
         "value": "auto",
         "label": {
           "en": "Quiet mode",
-          "nl": "Stille modus"
+          "nl": "Stille modus",
+          "de": "Flüstermodus",
+          "fr": "Mode silencieux",
+          "it": "Modalità silenziosa",
+          "es": "Modo silencioso",
+          "pl": "Tryb cichy",
+          "sv": "Tyst läge",
+          "no": "Stillemodus",
+          "da": "Lydsvag tilstand"
         },
         "hint": {
           "en": "Changes the quiet mode on the Daikin, which costs one write from the bridge's budget. Some newer Altherma 3 units ignore it. Shows the Daikin's own value once reported.",
-          "nl": "Wijzigt de stille modus op de Daikin; dat kost één schrijfactie van het budget van de bridge. Sommige nieuwere Altherma 3-units negeren dit. Toont de waarde van de Daikin zodra die bekend is."
+          "nl": "Wijzigt de stille modus op de Daikin; dat kost één schrijfactie van het budget van de bridge. Sommige nieuwere Altherma 3-units negeren dit. Toont de waarde van de Daikin zodra die bekend is.",
+          "de": "Ändert den Flüstermodus der Daikin; das kostet einen Schreibvorgang aus dem Budget der Bridge. Einige neuere Altherma 3 ignorieren ihn. Zeigt den Wert der Daikin, sobald er gemeldet wurde.",
+          "fr": "Modifie le mode silencieux de la Daikin, ce qui coûte une écriture du quota du bridge. Certaines unités Altherma 3 récentes l'ignorent. Affiche la valeur de la Daikin dès qu'elle est communiquée.",
+          "it": "Modifica la modalità silenziosa della Daikin; costa una scrittura tra quelle disponibili del bridge. Alcune unità Altherma 3 più recenti la ignorano. Mostra il valore della Daikin appena viene comunicato.",
+          "es": "Cambia el modo silencioso de la Daikin, lo que cuesta una de las escrituras disponibles del bridge. Algunas unidades Altherma 3 más nuevas lo ignoran. Muestra el valor de la Daikin en cuanto se comunica.",
+          "pl": "Zmienia tryb cichy w Daikin, co zużywa jeden zapis z limitu mostka. Niektóre nowsze jednostki Altherma 3 go ignorują. Pokazuje wartość z Daikin, gdy tylko zostanie podana.",
+          "sv": "Ändrar tyst läge på Daikin, vilket kostar en skrivning av bryggans budget. Vissa nyare Altherma 3-enheter ignorerar det. Visar Daikins eget värde när det har rapporterats.",
+          "no": "Endrer stillemodus på Daikin, noe som koster én skriving av budsjettet til broen. Noen nyere Altherma 3-enheter ignorerer den. Viser Daikins egen verdi når den er rapportert.",
+          "da": "Ændrer den lydsvage tilstand på Daikin, hvilket koster én skrivning af broens budget. Nogle nyere Altherma 3-enheder ignorerer den. Viser Daikins egen værdi, når den er meldt."
         },
         "values": [
           {
             "id": "auto",
             "label": {
               "en": "Automatic",
-              "nl": "Automatisch"
+              "nl": "Automatisch",
+              "de": "Automatisch",
+              "fr": "Automatique",
+              "it": "Automatica",
+              "es": "Automático",
+              "pl": "Automatyczny",
+              "sv": "Automatiskt",
+              "no": "Automatisk",
+              "da": "Automatisk"
             }
           },
           {
             "id": "off",
             "label": {
               "en": "Always off",
-              "nl": "Altijd uit"
+              "nl": "Altijd uit",
+              "de": "Immer aus",
+              "fr": "Toujours désactivé",
+              "it": "Sempre disattivata",
+              "es": "Siempre desactivado",
+              "pl": "Zawsze wyłączony",
+              "sv": "Alltid av",
+              "no": "Alltid av",
+              "da": "Altid fra"
             }
           },
           {
             "id": "on",
             "label": {
               "en": "On",
-              "nl": "Aan"
+              "nl": "Aan",
+              "de": "An",
+              "fr": "Activé",
+              "it": "Attivata",
+              "es": "Activado",
+              "pl": "Włączony",
+              "sv": "På",
+              "no": "På",
+              "da": "Til"
             }
           }
         ]
@@ -158,11 +326,27 @@
         },
         "label": {
           "en": "Gas price",
-          "nl": "Gasprijs"
+          "nl": "Gasprijs",
+          "de": "Gaspreis",
+          "fr": "Prix du gaz",
+          "it": "Prezzo del gas",
+          "es": "Precio del gas",
+          "pl": "Cena gazu",
+          "sv": "Gaspris",
+          "no": "Gasspris",
+          "da": "Gaspris"
         },
         "hint": {
           "en": "The gas price the hybrid uses to choose between heat pump and boiler, in the unit set on the Daikin. Changing it costs one write from the bridge's budget. Shows the Daikin's own value once reported.",
-          "nl": "De gasprijs waarmee de hybride kiest tussen warmtepomp en ketel, in de eenheid die op de Daikin is ingesteld. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is."
+          "nl": "De gasprijs waarmee de hybride kiest tussen warmtepomp en ketel, in de eenheid die op de Daikin is ingesteld. Wijzigen kost één schrijfactie van het budget van de bridge. Toont de waarde van de Daikin zodra die bekend is.",
+          "de": "Der Gaspreis, nach dem das Hybridsystem zwischen Wärmepumpe und Therme wählt, in der an der Daikin eingestellten Einheit. Eine Änderung kostet einen Schreibvorgang aus dem Budget der Bridge. Zeigt den Wert der Daikin, sobald er gemeldet wurde.",
+          "fr": "Le prix du gaz que le système hybride utilise pour choisir entre la pompe à chaleur et la chaudière, dans l'unité définie sur la Daikin. Une modification coûte une écriture du quota du bridge. Affiche la valeur de la Daikin dès qu'elle est communiquée.",
+          "it": "Il prezzo del gas che il sistema ibrido usa per scegliere tra pompa di calore e caldaia, nell'unità impostata sulla Daikin. Una modifica costa una scrittura tra quelle disponibili del bridge. Mostra il valore della Daikin appena viene comunicato.",
+          "es": "El precio del gas que el sistema híbrido usa para elegir entre la bomba de calor y la caldera, en la unidad configurada en la Daikin. Cambiarlo cuesta una de las escrituras disponibles del bridge. Muestra el valor de la Daikin en cuanto se comunica.",
+          "pl": "Cena gazu, na podstawie której układ hybrydowy wybiera między pompą ciepła a kotłem, w jednostce ustawionej w Daikin. Zmiana zużywa jeden zapis z limitu mostka. Pokazuje wartość z Daikin, gdy tylko zostanie podana.",
+          "sv": "Gaspriset som hybridsystemet använder för att välja mellan värmepump och panna, i den enhet som är inställd på Daikin. En ändring kostar en skrivning av bryggans budget. Visar Daikins eget värde när det har rapporterats.",
+          "no": "Gassprisen hybridsystemet bruker for å velge mellom varmepumpe og kjel, i enheten som er stilt inn på Daikin. En endring koster én skriving av budsjettet til broen. Viser Daikins egen verdi når den er rapportert.",
+          "da": "Den gaspris, hybridsystemet bruger til at vælge mellem varmepumpe og kedel, i den enhed, der er indstillet på Daikin. En ændring koster én skrivning af broens budget. Viser Daikins egen værdi, når den er meldt."
         }
       }
     ]

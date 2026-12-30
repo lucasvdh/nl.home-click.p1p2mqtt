@@ -2,7 +2,15 @@
   "type": "string",
   "title": {
     "en": "Control",
-    "nl": "Bediening"
+    "nl": "Bediening",
+    "de": "Steuerung",
+    "fr": "Commande",
+    "it": "Controllo",
+    "es": "Control",
+    "pl": "Sterowanie",
+    "sv": "Styrning",
+    "no": "Styring",
+    "da": "Styring"
   },
   "getable": true,
   "setable": false,

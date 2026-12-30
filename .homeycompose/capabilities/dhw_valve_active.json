@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Valve to hot water tank",
-    "nl": "Klep naar tapwatervat"
+    "nl": "Klep naar tapwatervat",
+    "de": "Ventil zum Warmwasserspeicher",
+    "fr": "Vanne vers le ballon d'eau chaude",
+    "it": "Valvola verso il serbatoio acqua calda",
+    "es": "Válvula al depósito de agua caliente",
+    "pl": "Zawór do zasobnika ciepłej wody",
+    "sv": "Ventil till varmvattentank",
+    "no": "Ventil til varmtvannstank",
+    "da": "Ventil til varmtvandsbeholder"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Valve switched to hot water tank",
-    "nl": "Klep naar tapwatervat omgezet"
+    "nl": "Klep naar tapwatervat omgezet",
+    "de": "Ventil auf Warmwasserspeicher umgeschaltet",
+    "fr": "Vanne basculée vers le ballon d'eau chaude",
+    "it": "Valvola commutata sul serbatoio acqua calda",
+    "es": "Válvula cambiada al depósito de agua caliente",
+    "pl": "Zawór przełączony na zasobnik ciepłej wody",
+    "sv": "Ventil växlad till varmvattentank",
+    "no": "Ventil byttet til varmtvannstank",
+    "da": "Ventil skiftet til varmtvandsbeholder"
   },
   "insightsTitleFalse": {
     "en": "Valve switched to heating",
-    "nl": "Klep naar verwarming omgezet"
+    "nl": "Klep naar verwarming omgezet",
+    "de": "Ventil auf Heizung umgeschaltet",
+    "fr": "Vanne basculée vers le chauffage",
+    "it": "Valvola commutata sul riscaldamento",
+    "es": "Válvula cambiada a calefacción",
+    "pl": "Zawór przełączony na ogrzewanie",
+    "sv": "Ventil växlad till värme",
+    "no": "Ventil byttet til oppvarming",
+    "da": "Ventil skiftet til opvarmning"
   },
   "icon": "/assets/capabilities/dhw_valve_active.svg"
 }

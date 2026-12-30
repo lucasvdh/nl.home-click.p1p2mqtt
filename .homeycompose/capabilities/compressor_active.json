@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Compressor",
-    "nl": "Compressor"
+    "nl": "Compressor",
+    "de": "Verdichter",
+    "fr": "Compresseur",
+    "it": "Compressore",
+    "es": "Compresor",
+    "pl": "Sprężarka",
+    "sv": "Kompressor",
+    "no": "Kompressor",
+    "da": "Kompressor"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Compressor started",
-    "nl": "Compressor gestart"
+    "nl": "Compressor gestart",
+    "de": "Verdichter gestartet",
+    "fr": "Compresseur démarré",
+    "it": "Compressore avviato",
+    "es": "Compresor en marcha",
+    "pl": "Sprężarka uruchomiona",
+    "sv": "Kompressor startad",
+    "no": "Kompressor startet",
+    "da": "Kompressor startet"
   },
   "insightsTitleFalse": {
     "en": "Compressor stopped",
-    "nl": "Compressor gestopt"
+    "nl": "Compressor gestopt",
+    "de": "Verdichter gestoppt",
+    "fr": "Compresseur arrêté",
+    "it": "Compressore arrestato",
+    "es": "Compresor parado",
+    "pl": "Sprężarka zatrzymana",
+    "sv": "Kompressor stoppad",
+    "no": "Kompressor stoppet",
+    "da": "Kompressor stoppet"
   },
   "icon": "/assets/capabilities/compressor_active.svg"
 }

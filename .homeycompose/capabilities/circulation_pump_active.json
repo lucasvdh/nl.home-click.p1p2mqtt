@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Circulation pump",
-    "nl": "Circulatiepomp"
+    "nl": "Circulatiepomp",
+    "de": "Umwälzpumpe",
+    "fr": "Circulateur",
+    "it": "Pompa di circolazione",
+    "es": "Bomba de circulación",
+    "pl": "Pompa obiegowa",
+    "sv": "Cirkulationspump",
+    "no": "Sirkulasjonspumpe",
+    "da": "Cirkulationspumpe"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Circulation pump started",
-    "nl": "Circulatiepomp gestart"
+    "nl": "Circulatiepomp gestart",
+    "de": "Umwälzpumpe gestartet",
+    "fr": "Circulateur démarré",
+    "it": "Pompa di circolazione avviata",
+    "es": "Bomba de circulación en marcha",
+    "pl": "Pompa obiegowa uruchomiona",
+    "sv": "Cirkulationspump startad",
+    "no": "Sirkulasjonspumpe startet",
+    "da": "Cirkulationspumpe startet"
   },
   "insightsTitleFalse": {
     "en": "Circulation pump stopped",
-    "nl": "Circulatiepomp gestopt"
+    "nl": "Circulatiepomp gestopt",
+    "de": "Umwälzpumpe gestoppt",
+    "fr": "Circulateur arrêté",
+    "it": "Pompa di circolazione arrestata",
+    "es": "Bomba de circulación parada",
+    "pl": "Pompa obiegowa zatrzymana",
+    "sv": "Cirkulationspump stoppad",
+    "no": "Sirkulasjonspumpe stoppet",
+    "da": "Cirkulationspumpe stoppet"
   },
   "icon": "/assets/capabilities/circulation_pump_active.svg"
 }

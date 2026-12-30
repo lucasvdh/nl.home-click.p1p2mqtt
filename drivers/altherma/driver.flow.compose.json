@@ -4,55 +4,135 @@
       "id": "compressor_started",
       "title": {
         "en": "Compressor started",
-        "nl": "Compressor gestart"
+        "nl": "Compressor gestart",
+        "de": "Verdichter gestartet",
+        "fr": "Compresseur démarré",
+        "it": "Compressore avviato",
+        "es": "Compresor en marcha",
+        "pl": "Sprężarka uruchomiona",
+        "sv": "Kompressor startad",
+        "no": "Kompressor startet",
+        "da": "Kompressor startet"
       },
       "hint": {
         "en": "Runs when the heat pump compressor starts. Values replayed after a reconnect never start this Flow.",
-        "nl": "Start wanneer de compressor van de warmtepomp aangaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+        "nl": "Start wanneer de compressor van de warmtepomp aangaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet.",
+        "de": "Wird ausgelöst, wenn der Verdichter der Wärmepumpe startet. Werte, die nach einer neuen Verbindung wiederholt werden, starten diesen Flow nie.",
+        "fr": "Se déclenche lorsque le compresseur de la pompe à chaleur démarre. Les valeurs répétées après une reconnexion ne déclenchent jamais ce Flow.",
+        "it": "Si attiva quando il compressore della pompa di calore si avvia. I valori ripetuti dopo una riconnessione non avviano mai questo Flow.",
+        "es": "Se activa cuando arranca el compresor de la bomba de calor. Los valores repetidos tras una reconexión nunca inician este Flow.",
+        "pl": "Uruchamia się, gdy startuje sprężarka pompy ciepła. Wartości powtórzone po ponownym połączeniu nigdy nie uruchamiają tego Flow.",
+        "sv": "Körs när värmepumpens kompressor startar. Värden som upprepas efter en återanslutning startar aldrig detta Flow.",
+        "no": "Kjøres når kompressoren i varmepumpen starter. Verdier som gjentas etter en ny tilkobling, starter aldri denne Flow-en.",
+        "da": "Kører, når varmepumpens kompressor starter. Værdier, der gentages efter en ny forbindelse, starter aldrig dette Flow."
       }
     },
     {
       "id": "compressor_stopped",
       "title": {
         "en": "Compressor stopped",
-        "nl": "Compressor gestopt"
+        "nl": "Compressor gestopt",
+        "de": "Verdichter gestoppt",
+        "fr": "Compresseur arrêté",
+        "it": "Compressore arrestato",
+        "es": "Compresor parado",
+        "pl": "Sprężarka zatrzymana",
+        "sv": "Kompressor stoppad",
+        "no": "Kompressor stoppet",
+        "da": "Kompressor stoppet"
       },
       "hint": {
         "en": "Runs when the heat pump compressor stops. Values replayed after a reconnect never start this Flow.",
-        "nl": "Start wanneer de compressor van de warmtepomp uitgaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+        "nl": "Start wanneer de compressor van de warmtepomp uitgaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet.",
+        "de": "Wird ausgelöst, wenn der Verdichter der Wärmepumpe stoppt. Werte, die nach einer neuen Verbindung wiederholt werden, starten diesen Flow nie.",
+        "fr": "Se déclenche lorsque le compresseur de la pompe à chaleur s'arrête. Les valeurs répétées après une reconnexion ne déclenchent jamais ce Flow.",
+        "it": "Si attiva quando il compressore della pompa di calore si arresta. I valori ripetuti dopo una riconnessione non avviano mai questo Flow.",
+        "es": "Se activa cuando se para el compresor de la bomba de calor. Los valores repetidos tras una reconexión nunca inician este Flow.",
+        "pl": "Uruchamia się, gdy zatrzymuje się sprężarka pompy ciepła. Wartości powtórzone po ponownym połączeniu nigdy nie uruchamiają tego Flow.",
+        "sv": "Körs när värmepumpens kompressor stannar. Värden som upprepas efter en återanslutning startar aldrig detta Flow.",
+        "no": "Kjøres når kompressoren i varmepumpen stopper. Verdier som gjentas etter en ny tilkobling, starter aldri denne Flow-en.",
+        "da": "Kører, når varmepumpens kompressor stopper. Værdier, der gentages efter en ny forbindelse, starter aldrig dette Flow."
       }
     },
     {
       "id": "gasboiler_started",
       "title": {
         "en": "Gas boiler started",
-        "nl": "Gasketel gestart"
+        "nl": "Gasketel gestart",
+        "de": "Gastherme gestartet",
+        "fr": "Chaudière gaz démarrée",
+        "it": "Caldaia a gas avviata",
+        "es": "Caldera de gas en marcha",
+        "pl": "Kocioł gazowy uruchomiony",
+        "sv": "Gaspanna startad",
+        "no": "Gasskjel startet",
+        "da": "Gaskedel startet"
       },
       "hint": {
         "en": "Runs when the gas boiler starts heating, for space heating or hot water. Values replayed after a reconnect never start this Flow.",
-        "nl": "Start wanneer de gasketel gaat stoken, voor verwarming of tapwater. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+        "nl": "Start wanneer de gasketel gaat stoken, voor verwarming of tapwater. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet.",
+        "de": "Wird ausgelöst, wenn die Gastherme zu heizen beginnt, für Raumheizung oder Warmwasser. Werte, die nach einer neuen Verbindung wiederholt werden, starten diesen Flow nie.",
+        "fr": "Se déclenche lorsque la chaudière gaz commence à chauffer, pour le chauffage ou l'eau chaude. Les valeurs répétées après une reconnexion ne déclenchent jamais ce Flow.",
+        "it": "Si attiva quando la caldaia a gas inizia a scaldare, per il riscaldamento o l'acqua calda. I valori ripetuti dopo una riconnessione non avviano mai questo Flow.",
+        "es": "Se activa cuando la caldera de gas empieza a calentar, para calefacción o agua caliente. Los valores repetidos tras una reconexión nunca inician este Flow.",
+        "pl": "Uruchamia się, gdy kocioł gazowy zaczyna grzać, na potrzeby ogrzewania lub ciepłej wody. Wartości powtórzone po ponownym połączeniu nigdy nie uruchamiają tego Flow.",
+        "sv": "Körs när gaspannan börjar värma, för uppvärmning eller varmvatten. Värden som upprepas efter en återanslutning startar aldrig detta Flow.",
+        "no": "Kjøres når gasskjelen begynner å varme, til oppvarming eller varmtvann. Verdier som gjentas etter en ny tilkobling, starter aldri denne Flow-en.",
+        "da": "Kører, når gaskedlen begynder at varme, til opvarmning eller varmt vand. Værdier, der gentages efter en ny forbindelse, starter aldrig dette Flow."
       }
     },
     {
       "id": "gasboiler_stopped",
       "title": {
         "en": "Gas boiler stopped",
-        "nl": "Gasketel gestopt"
+        "nl": "Gasketel gestopt",
+        "de": "Gastherme gestoppt",
+        "fr": "Chaudière gaz arrêtée",
+        "it": "Caldaia a gas arrestata",
+        "es": "Caldera de gas parada",
+        "pl": "Kocioł gazowy zatrzymany",
+        "sv": "Gaspanna stoppad",
+        "no": "Gasskjel stoppet",
+        "da": "Gaskedel stoppet"
       },
       "hint": {
         "en": "Runs when the gas boiler stops heating. Values replayed after a reconnect never start this Flow.",
-        "nl": "Start wanneer de gasketel stopt met stoken. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+        "nl": "Start wanneer de gasketel stopt met stoken. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet.",
+        "de": "Wird ausgelöst, wenn die Gastherme aufhört zu heizen. Werte, die nach einer neuen Verbindung wiederholt werden, starten diesen Flow nie.",
+        "fr": "Se déclenche lorsque la chaudière gaz cesse de chauffer. Les valeurs répétées après une reconnexion ne déclenchent jamais ce Flow.",
+        "it": "Si attiva quando la caldaia a gas smette di scaldare. I valori ripetuti dopo una riconnessione non avviano mai questo Flow.",
+        "es": "Se activa cuando la caldera de gas deja de calentar. Los valores repetidos tras una reconexión nunca inician este Flow.",
+        "pl": "Uruchamia się, gdy kocioł gazowy przestaje grzać. Wartości powtórzone po ponownym połączeniu nigdy nie uruchamiają tego Flow.",
+        "sv": "Körs när gaspannan slutar värma. Värden som upprepas efter en återanslutning startar aldrig detta Flow.",
+        "no": "Kjøres når gasskjelen slutter å varme. Verdier som gjentas etter en ny tilkobling, starter aldri denne Flow-en.",
+        "da": "Kører, når gaskedlen holder op med at varme. Værdier, der gentages efter en ny forbindelse, starter aldrig dette Flow."
       }
     },
     {
       "id": "error_code_changed",
       "title": {
         "en": "Error code changed",
-        "nl": "Foutcode gewijzigd"
+        "nl": "Foutcode gewijzigd",
+        "de": "Fehlercode geändert",
+        "fr": "Code d'erreur modifié",
+        "it": "Codice di errore cambiato",
+        "es": "El código de error ha cambiado",
+        "pl": "Kod błędu zmieniony",
+        "sv": "Felkoden har ändrats",
+        "no": "Feilkoden er endret",
+        "da": "Fejlkoden er ændret"
       },
       "hint": {
         "en": "Runs when the error report of the Daikin changes, also when an error is cleared. The meaning of the codes is largely unknown; compare them with the code on your thermostat. Values replayed after a reconnect never start this Flow.",
-        "nl": "Start wanneer de foutmelding van de Daikin verandert, ook als een fout verdwijnt. De betekenis van de codes is grotendeels onbekend; vergelijk ze met de code op je thermostaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet."
+        "nl": "Start wanneer de foutmelding van de Daikin verandert, ook als een fout verdwijnt. De betekenis van de codes is grotendeels onbekend; vergelijk ze met de code op je thermostaat. Waarden die na het opnieuw verbinden worden herhaald, starten deze Flow niet.",
+        "de": "Wird ausgelöst, wenn sich die Fehlermeldung der Daikin ändert, auch wenn ein Fehler verschwindet. Die Bedeutung der Codes ist weitgehend unbekannt; vergleiche sie mit dem Code auf deinem Thermostat. Werte, die nach einer neuen Verbindung wiederholt werden, starten diesen Flow nie.",
+        "fr": "Se déclenche lorsque le signalement d'erreur de la Daikin change, y compris lorsqu'une erreur disparaît. La signification des codes est en grande partie inconnue ; comparez-les avec le code affiché sur votre thermostat. Les valeurs répétées après une reconnexion ne déclenchent jamais ce Flow.",
+        "it": "Si attiva quando cambia la segnalazione di errore della Daikin, anche quando un errore scompare. Il significato dei codici è in gran parte sconosciuto; confrontali con il codice sul tuo termostato. I valori ripetuti dopo una riconnessione non avviano mai questo Flow.",
+        "es": "Se activa cuando cambia el aviso de error de la Daikin, también cuando desaparece un error. El significado de los códigos se desconoce en gran parte; compáralos con el código de tu termostato. Los valores repetidos tras una reconexión nunca inician este Flow.",
+        "pl": "Uruchamia się, gdy zmienia się zgłoszenie błędu Daikin, także gdy błąd znika. Znaczenie kodów jest w dużej mierze nieznane; porównaj je z kodem na termostacie. Wartości powtórzone po ponownym połączeniu nigdy nie uruchamiają tego Flow.",
+        "sv": "Körs när Daikins felrapport ändras, även när ett fel försvinner. Kodernas betydelse är till stor del okänd; jämför dem med koden på din termostat. Värden som upprepas efter en återanslutning startar aldrig detta Flow.",
+        "no": "Kjøres når feilmeldingen fra Daikin endres, også når en feil forsvinner. Betydningen av kodene er stort sett ukjent; sammenlign dem med koden på termostaten. Verdier som gjentas etter en ny tilkobling, starter aldri denne Flow-en.",
+        "da": "Kører, når Daikins fejlmelding ændres, også når en fejl forsvinder. Kodernes betydning er stort set ukendt; sammenlign dem med koden på din termostat. Værdier, der gentages efter en ny forbindelse, starter aldrig dette Flow."
       },
       "tokens": [
         {
@@ -60,11 +140,27 @@
           "type": "string",
           "title": {
             "en": "Error code",
-            "nl": "Foutcode"
+            "nl": "Foutcode",
+            "de": "Fehlercode",
+            "fr": "Code d'erreur",
+            "it": "Codice di errore",
+            "es": "Código de error",
+            "pl": "Kod błędu",
+            "sv": "Felkod",
+            "no": "Feilkode",
+            "da": "Fejlkode"
           },
           "example": {
             "en": "0x02 0x4D 0x2C",
-            "nl": "0x02 0x4D 0x2C"
+            "nl": "0x02 0x4D 0x2C",
+            "de": "0x02 0x4D 0x2C",
+            "fr": "0x02 0x4D 0x2C",
+            "it": "0x02 0x4D 0x2C",
+            "es": "0x02 0x4D 0x2C",
+            "pl": "0x02 0x4D 0x2C",
+            "sv": "0x02 0x4D 0x2C",
+            "no": "0x02 0x4D 0x2C",
+            "da": "0x02 0x4D 0x2C"
           }
         },
         {
@@ -72,11 +168,27 @@
           "type": "string",
           "title": {
             "en": "Previous error code",
-            "nl": "Vorige foutcode"
+            "nl": "Vorige foutcode",
+            "de": "Vorheriger Fehlercode",
+            "fr": "Code d'erreur précédent",
+            "it": "Codice di errore precedente",
+            "es": "Código de error anterior",
+            "pl": "Poprzedni kod błędu",
+            "sv": "Föregående felkod",
+            "no": "Forrige feilkode",
+            "da": "Forrige fejlkode"
           },
           "example": {
             "en": "0x00 0x00 0x00",
-            "nl": "0x00 0x00 0x00"
+            "nl": "0x00 0x00 0x00",
+            "de": "0x00 0x00 0x00",
+            "fr": "0x00 0x00 0x00",
+            "it": "0x00 0x00 0x00",
+            "es": "0x00 0x00 0x00",
+            "pl": "0x00 0x00 0x00",
+            "sv": "0x00 0x00 0x00",
+            "no": "0x00 0x00 0x00",
+            "da": "0x00 0x00 0x00"
           }
         },
         {
@@ -84,7 +196,15 @@
           "type": "boolean",
           "title": {
             "en": "Error active",
-            "nl": "Fout actief"
+            "nl": "Fout actief",
+            "de": "Fehler aktiv",
+            "fr": "Erreur active",
+            "it": "Errore attivo",
+            "es": "Error activo",
+            "pl": "Błąd aktywny",
+            "sv": "Fel aktivt",
+            "no": "Feil aktiv",
+            "da": "Fejl aktiv"
           },
           "example": true
         }
@@ -96,44 +216,108 @@
       "id": "compressor_is_active",
       "title": {
         "en": "Compressor !{{is|isn't}} running",
-        "nl": "Compressor !{{draait|draait niet}}"
+        "nl": "Compressor !{{draait|draait niet}}",
+        "de": "Verdichter !{{läuft|läuft nicht}}",
+        "fr": "Le compresseur !{{fonctionne|ne fonctionne pas}}",
+        "it": "Il compressore !{{è|non è}} in funzione",
+        "es": "El compresor !{{está|no está}} en marcha",
+        "pl": "Sprężarka !{{pracuje|nie pracuje}}",
+        "sv": "Kompressorn !{{är|är inte}} igång",
+        "no": "Kompressoren !{{går|går ikke}}",
+        "da": "Kompressoren !{{kører|kører ikke}}"
       },
       "hint": {
         "en": "Fails with an error while the state is not known yet, so the inverted card can't pass on missing data.",
-        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens.",
+        "de": "Schlägt fehl, solange der Zustand noch nicht bekannt ist, damit die umgekehrte Karte bei fehlenden Daten nicht zutrifft.",
+        "fr": "Échoue tant que l'état n'est pas encore connu, afin que la carte inversée ne soit pas validée en l'absence de données.",
+        "it": "Genera un errore finché lo stato non è ancora noto, così la scheda invertita non risulta vera in mancanza di dati.",
+        "es": "Da un error mientras el estado todavía no se conoce, para que la tarjeta invertida no se cumpla por falta de datos.",
+        "pl": "Zgłasza błąd, dopóki stan nie jest znany, aby odwrócona karta nie była spełniona przy braku danych.",
+        "sv": "Ger ett fel så länge tillståndet inte är känt, så att det omvända kortet inte godkänns när data saknas.",
+        "no": "Gir en feil så lenge tilstanden ikke er kjent, slik at det omvendte kortet ikke godkjennes når data mangler.",
+        "da": "Giver en fejl, så længe tilstanden ikke er kendt, så det omvendte kort ikke godkendes, når data mangler."
       }
     },
     {
       "id": "gasboiler_is_active",
       "title": {
         "en": "Gas boiler !{{is|isn't}} heating",
-        "nl": "Gasketel !{{stookt|stookt niet}}"
+        "nl": "Gasketel !{{stookt|stookt niet}}",
+        "de": "Gastherme !{{heizt|heizt nicht}}",
+        "fr": "La chaudière gaz !{{chauffe|ne chauffe pas}}",
+        "it": "La caldaia a gas !{{sta|non sta}} scaldando",
+        "es": "La caldera de gas !{{está|no está}} calentando",
+        "pl": "Kocioł gazowy !{{grzeje|nie grzeje}}",
+        "sv": "Gaspannan !{{värmer|värmer inte}}",
+        "no": "Gasskjelen !{{varmer|varmer ikke}}",
+        "da": "Gaskedlen !{{varmer|varmer ikke}}"
       },
       "hint": {
         "en": "Fails with an error while the state is not known yet, so the inverted card can't pass on missing data.",
-        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+        "nl": "Geeft een fout zolang de status nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens.",
+        "de": "Schlägt fehl, solange der Zustand noch nicht bekannt ist, damit die umgekehrte Karte bei fehlenden Daten nicht zutrifft.",
+        "fr": "Échoue tant que l'état n'est pas encore connu, afin que la carte inversée ne soit pas validée en l'absence de données.",
+        "it": "Genera un errore finché lo stato non è ancora noto, così la scheda invertita non risulta vera in mancanza di dati.",
+        "es": "Da un error mientras el estado todavía no se conoce, para que la tarjeta invertida no se cumpla por falta de datos.",
+        "pl": "Zgłasza błąd, dopóki stan nie jest znany, aby odwrócona karta nie była spełniona przy braku danych.",
+        "sv": "Ger ett fel så länge tillståndet inte är känt, så att det omvända kortet inte godkänns när data saknas.",
+        "no": "Gir en feil så lenge tilstanden ikke er kjent, slik at det omvendte kortet ikke godkjennes når data mangler.",
+        "da": "Giver en fejl, så længe tilstanden ikke er kendt, så det omvendte kort ikke godkendes, når data mangler."
       }
     },
     {
       "id": "control_available",
       "title": {
         "en": "Control !{{is|isn't}} available",
-        "nl": "Bediening !{{is|is niet}} beschikbaar"
+        "nl": "Bediening !{{is|is niet}} beschikbaar",
+        "de": "Steuerung !{{ist|ist nicht}} verfügbar",
+        "fr": "La commande !{{est|n'est pas}} disponible",
+        "it": "Il controllo !{{è|non è}} disponibile",
+        "es": "El control !{{está|no está}} disponible",
+        "pl": "Sterowanie !{{jest|nie jest}} dostępne",
+        "sv": "Styrning !{{är|är inte}} tillgänglig",
+        "no": "Styring !{{er|er ikke}} tilgjengelig",
+        "da": "Styring !{{er|er ikke}} tilgængelig"
       },
       "hint": {
         "en": "Available when control is allowed in the device settings, the bridge acts as auxiliary controller (L1), is connected and has write budget left.",
-        "nl": "Beschikbaar als bediening in de apparaatinstellingen aan staat en de bridge als extra regelaar (L1) werkt, verbonden is en nog schrijfbudget heeft."
+        "nl": "Beschikbaar als bediening in de apparaatinstellingen aan staat en de bridge als extra regelaar (L1) werkt, verbonden is en nog schrijfbudget heeft.",
+        "de": "Verfügbar, wenn die Steuerung in den Geräteeinstellungen erlaubt ist und die Bridge als Zusatzregler (L1) arbeitet, verbunden ist und noch Schreibbudget hat.",
+        "fr": "Disponible lorsque la commande est autorisée dans les réglages de l'appareil et que le bridge fonctionne comme régulateur auxiliaire (L1), est connecté et dispose encore d'écritures.",
+        "it": "Disponibile quando il controllo è consentito nelle impostazioni del dispositivo e il bridge funziona come regolatore ausiliario (L1), è collegato e ha ancora scritture disponibili.",
+        "es": "Disponible cuando el control está permitido en los ajustes del dispositivo y el bridge funciona como regulador auxiliar (L1), está conectado y le quedan escrituras.",
+        "pl": "Dostępne, gdy sterowanie jest dozwolone w ustawieniach urządzenia, a mostek działa jako regulator pomocniczy (L1), jest połączony i ma dostępne zapisy.",
+        "sv": "Tillgänglig när styrning är tillåten i enhetens inställningar och bryggan arbetar som extra regulator (L1), är ansluten och har skrivbudget kvar.",
+        "no": "Tilgjengelig når styring er tillatt i enhetsinnstillingene og broen fungerer som ekstra regulator (L1), er tilkoblet og har skrivebudsjett igjen.",
+        "da": "Tilgængelig, når styring er tilladt i enhedens indstillinger, og broen fungerer som ekstra regulator (L1), er forbundet og har skrivebudget tilbage."
       }
     },
     {
       "id": "has_error",
       "title": {
         "en": "Daikin !{{reports|doesn't report}} an error",
-        "nl": "De Daikin !{{meldt een|meldt geen}} fout"
+        "nl": "De Daikin !{{meldt een|meldt geen}} fout",
+        "de": "Daikin !{{meldet einen|meldet keinen}} Fehler",
+        "fr": "La Daikin !{{signale une|ne signale pas d'}} erreur",
+        "it": "La Daikin !{{segnala|non segnala}} un errore",
+        "es": "La Daikin !{{indica|no indica}} un error",
+        "pl": "Daikin !{{zgłasza błąd|nie zgłasza błędu}}",
+        "sv": "Daikin !{{rapporterar ett|rapporterar inget}} fel",
+        "no": "Daikin !{{melder om en|melder ikke om noen}} feil",
+        "da": "Daikin !{{melder en|melder ingen}} fejl"
       },
       "hint": {
         "en": "Fails with an error while the error report is not known yet, so the inverted card can't pass on missing data.",
-        "nl": "Geeft een fout zolang de foutmelding nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens."
+        "nl": "Geeft een fout zolang de foutmelding nog niet bekend is, zodat de omgekeerde kaart niet slaagt op ontbrekende gegevens.",
+        "de": "Schlägt fehl, solange die Fehlermeldung noch nicht bekannt ist, damit die umgekehrte Karte bei fehlenden Daten nicht zutrifft.",
+        "fr": "Échoue tant que le signalement d'erreur n'est pas encore connu, afin que la carte inversée ne soit pas validée en l'absence de données.",
+        "it": "Genera un errore finché la segnalazione di errore non è ancora nota, così la scheda invertita non risulta vera in mancanza di dati.",
+        "es": "Da un error mientras el aviso de error todavía no se conoce, para que la tarjeta invertida no se cumpla por falta de datos.",
+        "pl": "Zgłasza błąd, dopóki zgłoszenie błędu Daikin nie jest znane, aby odwrócona karta nie była spełniona przy braku danych.",
+        "sv": "Ger ett fel så länge felrapporten inte är känd, så att det omvända kortet inte godkänns när data saknas.",
+        "no": "Gir en feil så lenge feilmeldingen ikke er kjent, slik at det omvendte kortet ikke godkjennes når data mangler.",
+        "da": "Giver en fejl, så længe fejlmeldingen ikke er kendt, så det omvendte kort ikke godkendes, når data mangler."
       }
     }
   ],
@@ -142,15 +326,39 @@
       "id": "set_lwt_setpoint",
       "title": {
         "en": "Set the supply temperature",
-        "nl": "Zet de aanvoertemperatuur"
+        "nl": "Zet de aanvoertemperatuur",
+        "de": "Vorlauftemperatur einstellen",
+        "fr": "Régler la température de départ",
+        "it": "Imposta la temperatura di mandata",
+        "es": "Ajustar la temperatura de impulsión",
+        "pl": "Ustaw temperaturę zasilania",
+        "sv": "Ställ in framledningstemperaturen",
+        "no": "Still inn turtemperaturen",
+        "da": "Indstil fremløbstemperaturen"
       },
       "titleFormatted": {
         "en": "Set the supply temperature to [[temperature]] °C",
-        "nl": "Zet de aanvoertemperatuur op [[temperature]] °C"
+        "nl": "Zet de aanvoertemperatuur op [[temperature]] °C",
+        "de": "Vorlauftemperatur auf [[temperature]] °C einstellen",
+        "fr": "Régler la température de départ sur [[temperature]] °C",
+        "it": "Imposta la temperatura di mandata a [[temperature]] °C",
+        "es": "Ajustar la temperatura de impulsión a [[temperature]] °C",
+        "pl": "Ustaw temperaturę zasilania na [[temperature]] °C",
+        "sv": "Ställ in framledningstemperaturen på [[temperature]] °C",
+        "no": "Still inn turtemperaturen på [[temperature]] °C",
+        "da": "Indstil fremløbstemperaturen til [[temperature]] °C"
       },
       "hint": {
         "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
-        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt.",
+        "de": "Wartet, bis die Daikin die neue Einstellung zurückmeldet. Schlägt mit Angabe des Grundes fehl, wenn die Steuerung nicht möglich ist oder die Daikin nicht rechtzeitig bestätigt.",
+        "fr": "Attend que la Daikin confirme le nouveau réglage. Échoue en indiquant la raison si la commande est impossible ou si la Daikin ne confirme pas à temps.",
+        "it": "Attende che la Daikin confermi la nuova impostazione. Fallisce indicando il motivo se il controllo non è possibile o se la Daikin non conferma in tempo.",
+        "es": "Espera hasta que la Daikin confirme el nuevo ajuste. Falla indicando el motivo si el control no es posible o si la Daikin no confirma a tiempo.",
+        "pl": "Czeka, aż Daikin potwierdzi nowe ustawienie. Kończy się błędem z podaniem przyczyny, gdy sterowanie nie jest możliwe lub Daikin nie potwierdzi na czas.",
+        "sv": "Väntar tills Daikin rapporterar tillbaka den nya inställningen. Misslyckas med angiven orsak om styrning inte är möjlig eller om Daikin inte bekräftar i tid.",
+        "no": "Venter til Daikin melder tilbake den nye innstillingen. Mislykkes med oppgitt årsak hvis styring ikke er mulig, eller hvis Daikin ikke bekrefter i tide.",
+        "da": "Venter, til Daikin melder den nye indstilling tilbage. Mislykkes med angivet årsag, hvis styring ikke er mulig, eller hvis Daikin ikke bekræfter i tide."
       },
       "args": [
         {
@@ -161,11 +369,27 @@
           "step": 1,
           "placeholder": {
             "en": "35",
-            "nl": "35"
+            "nl": "35",
+            "de": "35",
+            "fr": "35",
+            "it": "35",
+            "es": "35",
+            "pl": "35",
+            "sv": "35",
+            "no": "35",
+            "da": "35"
           },
           "title": {
             "en": "Temperature",
-            "nl": "Temperatuur"
+            "nl": "Temperatuur",
+            "de": "Temperatur",
+            "fr": "Température",
+            "it": "Temperatura",
+            "es": "Temperatura",
+            "pl": "Temperatura",
+            "sv": "Temperatur",
+            "no": "Temperatur",
+            "da": "Temperatur"
           }
         }
       ]
@@ -174,15 +398,39 @@
       "id": "set_lwt_offset",
       "title": {
         "en": "Set the heating curve shift",
-        "nl": "Zet de stooklijncorrectie"
+        "nl": "Zet de stooklijncorrectie",
+        "de": "Heizkurvenverschiebung einstellen",
+        "fr": "Régler le décalage de la courbe de chauffe",
+        "it": "Imposta lo spostamento della curva climatica",
+        "es": "Ajustar el desplazamiento de la curva de calefacción",
+        "pl": "Ustaw przesunięcie krzywej grzewczej",
+        "sv": "Ställ in värmekurvans förskjutning",
+        "no": "Still inn forskyvningen av varmekurven",
+        "da": "Indstil forskydningen af varmekurven"
       },
       "titleFormatted": {
         "en": "Set the heating curve shift to [[offset]] K",
-        "nl": "Zet de stooklijncorrectie op [[offset]] K"
+        "nl": "Zet de stooklijncorrectie op [[offset]] K",
+        "de": "Heizkurvenverschiebung auf [[offset]] K einstellen",
+        "fr": "Régler le décalage de la courbe de chauffe sur [[offset]] K",
+        "it": "Imposta lo spostamento della curva climatica a [[offset]] K",
+        "es": "Ajustar el desplazamiento de la curva de calefacción a [[offset]] K",
+        "pl": "Ustaw przesunięcie krzywej grzewczej na [[offset]] K",
+        "sv": "Ställ in värmekurvans förskjutning på [[offset]] K",
+        "no": "Still inn forskyvningen av varmekurven på [[offset]] K",
+        "da": "Indstil forskydningen af varmekurven til [[offset]] K"
       },
       "hint": {
         "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
-        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt.",
+        "de": "Wartet, bis die Daikin die neue Einstellung zurückmeldet. Schlägt mit Angabe des Grundes fehl, wenn die Steuerung nicht möglich ist oder die Daikin nicht rechtzeitig bestätigt.",
+        "fr": "Attend que la Daikin confirme le nouveau réglage. Échoue en indiquant la raison si la commande est impossible ou si la Daikin ne confirme pas à temps.",
+        "it": "Attende che la Daikin confermi la nuova impostazione. Fallisce indicando il motivo se il controllo non è possibile o se la Daikin non conferma in tempo.",
+        "es": "Espera hasta que la Daikin confirme el nuevo ajuste. Falla indicando el motivo si el control no es posible o si la Daikin no confirma a tiempo.",
+        "pl": "Czeka, aż Daikin potwierdzi nowe ustawienie. Kończy się błędem z podaniem przyczyny, gdy sterowanie nie jest możliwe lub Daikin nie potwierdzi na czas.",
+        "sv": "Väntar tills Daikin rapporterar tillbaka den nya inställningen. Misslyckas med angiven orsak om styrning inte är möjlig eller om Daikin inte bekräftar i tid.",
+        "no": "Venter til Daikin melder tilbake den nye innstillingen. Mislykkes med oppgitt årsak hvis styring ikke er mulig, eller hvis Daikin ikke bekrefter i tide.",
+        "da": "Venter, til Daikin melder den nye indstilling tilbage. Mislykkes med angivet årsag, hvis styring ikke er mulig, eller hvis Daikin ikke bekræfter i tide."
       },
       "args": [
         {
@@ -193,11 +441,27 @@
           "step": 1,
           "placeholder": {
             "en": "0",
-            "nl": "0"
+            "nl": "0",
+            "de": "0",
+            "fr": "0",
+            "it": "0",
+            "es": "0",
+            "pl": "0",
+            "sv": "0",
+            "no": "0",
+            "da": "0"
           },
           "title": {
             "en": "Shift",
-            "nl": "Correctie"
+            "nl": "Correctie",
+            "de": "Verschiebung",
+            "fr": "Décalage",
+            "it": "Spostamento",
+            "es": "Desplazamiento",
+            "pl": "Przesunięcie",
+            "sv": "Förskjutning",
+            "no": "Forskyvning",
+            "da": "Forskydning"
           }
         }
       ]
@@ -206,15 +470,39 @@
       "id": "set_dhw_setpoint",
       "title": {
         "en": "Set the hot water temperature",
-        "nl": "Zet de tapwatertemperatuur"
+        "nl": "Zet de tapwatertemperatuur",
+        "de": "Warmwassertemperatur einstellen",
+        "fr": "Régler la température de l'eau chaude",
+        "it": "Imposta la temperatura dell'acqua calda",
+        "es": "Ajustar la temperatura del agua caliente",
+        "pl": "Ustaw temperaturę ciepłej wody",
+        "sv": "Ställ in varmvattentemperaturen",
+        "no": "Still inn varmtvannstemperaturen",
+        "da": "Indstil varmtvandstemperaturen"
       },
       "titleFormatted": {
         "en": "Set the hot water temperature to [[temperature]] °C",
-        "nl": "Zet de tapwatertemperatuur op [[temperature]] °C"
+        "nl": "Zet de tapwatertemperatuur op [[temperature]] °C",
+        "de": "Warmwassertemperatur auf [[temperature]] °C einstellen",
+        "fr": "Régler la température de l'eau chaude sur [[temperature]] °C",
+        "it": "Imposta la temperatura dell'acqua calda a [[temperature]] °C",
+        "es": "Ajustar la temperatura del agua caliente a [[temperature]] °C",
+        "pl": "Ustaw temperaturę ciepłej wody na [[temperature]] °C",
+        "sv": "Ställ in varmvattentemperaturen på [[temperature]] °C",
+        "no": "Still inn varmtvannstemperaturen på [[temperature]] °C",
+        "da": "Indstil varmtvandstemperaturen til [[temperature]] °C"
       },
       "hint": {
         "en": "Only on a Daikin with hot water. Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
-        "nl": "Alleen bij een Daikin met tapwater. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+        "nl": "Alleen bij een Daikin met tapwater. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt.",
+        "de": "Nur bei einer Daikin mit Warmwasser. Wartet, bis die Daikin die neue Einstellung zurückmeldet. Schlägt mit Angabe des Grundes fehl, wenn die Steuerung nicht möglich ist oder die Daikin nicht rechtzeitig bestätigt.",
+        "fr": "Uniquement sur une Daikin avec eau chaude. Attend que la Daikin confirme le nouveau réglage. Échoue en indiquant la raison si la commande est impossible ou si la Daikin ne confirme pas à temps.",
+        "it": "Solo su una Daikin con acqua calda. Attende che la Daikin confermi la nuova impostazione. Fallisce indicando il motivo se il controllo non è possibile o se la Daikin non conferma in tempo.",
+        "es": "Solo en una Daikin con agua caliente. Espera hasta que la Daikin confirme el nuevo ajuste. Falla indicando el motivo si el control no es posible o si la Daikin no confirma a tiempo.",
+        "pl": "Tylko dla Daikin z ciepłą wodą. Czeka, aż Daikin potwierdzi nowe ustawienie. Kończy się błędem z podaniem przyczyny, gdy sterowanie nie jest możliwe lub Daikin nie potwierdzi na czas.",
+        "sv": "Endast för en Daikin med varmvatten. Väntar tills Daikin rapporterar tillbaka den nya inställningen. Misslyckas med angiven orsak om styrning inte är möjlig eller om Daikin inte bekräftar i tid.",
+        "no": "Bare for en Daikin med varmtvann. Venter til Daikin melder tilbake den nye innstillingen. Mislykkes med oppgitt årsak hvis styring ikke er mulig, eller hvis Daikin ikke bekrefter i tide.",
+        "da": "Kun til en Daikin med varmt vand. Venter, til Daikin melder den nye indstilling tilbage. Mislykkes med angivet årsag, hvis styring ikke er mulig, eller hvis Daikin ikke bekræfter i tide."
       },
       "args": [
         {
@@ -225,11 +513,27 @@
           "step": 1,
           "placeholder": {
             "en": "50",
-            "nl": "50"
+            "nl": "50",
+            "de": "50",
+            "fr": "50",
+            "it": "50",
+            "es": "50",
+            "pl": "50",
+            "sv": "50",
+            "no": "50",
+            "da": "50"
           },
           "title": {
             "en": "Temperature",
-            "nl": "Temperatuur"
+            "nl": "Temperatuur",
+            "de": "Temperatur",
+            "fr": "Température",
+            "it": "Temperatura",
+            "es": "Temperatura",
+            "pl": "Temperatura",
+            "sv": "Temperatur",
+            "no": "Temperatur",
+            "da": "Temperatur"
           }
         }
       ]
@@ -238,11 +542,27 @@
       "id": "set_dhw_boost",
       "title": {
         "en": "Turn hot water boost on or off",
-        "nl": "Zet tapwaterboost aan of uit"
+        "nl": "Zet tapwaterboost aan of uit",
+        "de": "Warmwasser-Boost ein- oder ausschalten",
+        "fr": "Activer ou désactiver le boost eau chaude",
+        "it": "Attiva o disattiva il boost acqua calda",
+        "es": "Activar o desactivar el boost de agua caliente",
+        "pl": "Włącz lub wyłącz szybkie grzanie ciepłej wody",
+        "sv": "Slå på eller av varmvattenboost",
+        "no": "Slå varmtvannsboost på eller av",
+        "da": "Slå varmtvandsboost til eller fra"
       },
       "titleFormatted": {
         "en": "Turn hot water boost [[state]]",
-        "nl": "Zet tapwaterboost [[state]]"
+        "nl": "Zet tapwaterboost [[state]]",
+        "de": "Warmwasser-Boost [[state]]",
+        "fr": "[[state]] le boost eau chaude",
+        "it": "[[state]] il boost acqua calda",
+        "es": "[[state]] el boost de agua caliente",
+        "pl": "[[state]] szybkie grzanie ciepłej wody",
+        "sv": "Slå [[state]] varmvattenboost",
+        "no": "Slå varmtvannsboost [[state]]",
+        "da": "Slå varmtvandsboost [[state]]"
       },
       "args": [
         {
@@ -253,37 +573,85 @@
               "id": "on",
               "label": {
                 "en": "on",
-                "nl": "aan"
+                "nl": "aan",
+                "de": "einschalten",
+                "fr": "Activer",
+                "it": "Attiva",
+                "es": "Activar",
+                "pl": "Włącz",
+                "sv": "på",
+                "no": "på",
+                "da": "til"
               }
             },
             {
               "id": "off",
               "label": {
                 "en": "off",
-                "nl": "uit"
+                "nl": "uit",
+                "de": "ausschalten",
+                "fr": "Désactiver",
+                "it": "Disattiva",
+                "es": "Desactivar",
+                "pl": "Wyłącz",
+                "sv": "av",
+                "no": "av",
+                "da": "fra"
               }
             }
           ],
           "title": {
             "en": "State",
-            "nl": "Stand"
+            "nl": "Stand",
+            "de": "Zustand",
+            "fr": "État",
+            "it": "Stato",
+            "es": "Estado",
+            "pl": "Stan",
+            "sv": "Tillstånd",
+            "no": "Tilstand",
+            "da": "Tilstand"
           }
         }
       ],
       "hint": {
         "en": "Only on a Daikin with hot water. Costs two writes from the bridge's budget. Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
-        "nl": "Alleen bij een Daikin met tapwater. Kost twee schrijfacties van het budget van de bridge. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+        "nl": "Alleen bij een Daikin met tapwater. Kost twee schrijfacties van het budget van de bridge. Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt.",
+        "de": "Nur bei einer Daikin mit Warmwasser. Kostet zwei Schreibvorgänge aus dem Budget der Bridge. Wartet, bis die Daikin die neue Einstellung zurückmeldet. Schlägt mit Angabe des Grundes fehl, wenn die Steuerung nicht möglich ist oder die Daikin nicht rechtzeitig bestätigt.",
+        "fr": "Uniquement sur une Daikin avec eau chaude. Coûte deux écritures du quota du bridge. Attend que la Daikin confirme le nouveau réglage. Échoue en indiquant la raison si la commande est impossible ou si la Daikin ne confirme pas à temps.",
+        "it": "Solo su una Daikin con acqua calda. Costa due scritture tra quelle disponibili del bridge. Attende che la Daikin confermi la nuova impostazione. Fallisce indicando il motivo se il controllo non è possibile o se la Daikin non conferma in tempo.",
+        "es": "Solo en una Daikin con agua caliente. Cuesta dos de las escrituras disponibles del bridge. Espera hasta que la Daikin confirme el nuevo ajuste. Falla indicando el motivo si el control no es posible o si la Daikin no confirma a tiempo.",
+        "pl": "Tylko dla Daikin z ciepłą wodą. Zużywa dwa zapisy z limitu mostka. Czeka, aż Daikin potwierdzi nowe ustawienie. Kończy się błędem z podaniem przyczyny, gdy sterowanie nie jest możliwe lub Daikin nie potwierdzi na czas.",
+        "sv": "Endast för en Daikin med varmvatten. Kostar två skrivningar av bryggans budget. Väntar tills Daikin rapporterar tillbaka den nya inställningen. Misslyckas med angiven orsak om styrning inte är möjlig eller om Daikin inte bekräftar i tid.",
+        "no": "Bare for en Daikin med varmtvann. Koster to skrivinger av budsjettet til broen. Venter til Daikin melder tilbake den nye innstillingen. Mislykkes med oppgitt årsak hvis styring ikke er mulig, eller hvis Daikin ikke bekrefter i tide.",
+        "da": "Kun til en Daikin med varmt vand. Koster to skrivninger af broens budget. Venter, til Daikin melder den nye indstilling tilbage. Mislykkes med angivet årsag, hvis styring ikke er mulig, eller hvis Daikin ikke bekræfter i tide."
       }
     },
     {
       "id": "set_quiet_mode",
       "title": {
         "en": "Set the quiet mode",
-        "nl": "Zet de stille modus"
+        "nl": "Zet de stille modus",
+        "de": "Flüstermodus einstellen",
+        "fr": "Régler le mode silencieux",
+        "it": "Imposta la modalità silenziosa",
+        "es": "Ajustar el modo silencioso",
+        "pl": "Ustaw tryb cichy",
+        "sv": "Ställ in tyst läge",
+        "no": "Still inn stillemodus",
+        "da": "Indstil lydsvag tilstand"
       },
       "titleFormatted": {
         "en": "Set the quiet mode to [[mode]]",
-        "nl": "Zet de stille modus op [[mode]]"
+        "nl": "Zet de stille modus op [[mode]]",
+        "de": "Flüstermodus auf [[mode]] stellen",
+        "fr": "Régler le mode silencieux sur [[mode]]",
+        "it": "Imposta la modalità silenziosa su [[mode]]",
+        "es": "Ajustar el modo silencioso a [[mode]]",
+        "pl": "Ustaw tryb cichy: [[mode]]",
+        "sv": "Ställ in tyst läge på [[mode]]",
+        "no": "Still inn stillemodus på [[mode]]",
+        "da": "Indstil lydsvag tilstand til [[mode]]"
       },
       "args": [
         {
@@ -294,33 +662,73 @@
               "id": "auto",
               "label": {
                 "en": "automatic",
-                "nl": "automatisch"
+                "nl": "automatisch",
+                "de": "automatisch",
+                "fr": "automatique",
+                "it": "automatica",
+                "es": "automático",
+                "pl": "automatyczny",
+                "sv": "automatiskt",
+                "no": "automatisk",
+                "da": "automatisk"
               }
             },
             {
               "id": "off",
               "label": {
                 "en": "always off",
-                "nl": "altijd uit"
+                "nl": "altijd uit",
+                "de": "immer aus",
+                "fr": "toujours désactivé",
+                "it": "sempre disattivata",
+                "es": "siempre desactivado",
+                "pl": "zawsze wyłączony",
+                "sv": "alltid av",
+                "no": "alltid av",
+                "da": "altid fra"
               }
             },
             {
               "id": "on",
               "label": {
                 "en": "on",
-                "nl": "aan"
+                "nl": "aan",
+                "de": "einschalten",
+                "fr": "Activer",
+                "it": "Attiva",
+                "es": "Activar",
+                "pl": "Włącz",
+                "sv": "på",
+                "no": "på",
+                "da": "til"
               }
             }
           ],
           "title": {
             "en": "Quiet mode",
-            "nl": "Stille modus"
+            "nl": "Stille modus",
+            "de": "Flüstermodus",
+            "fr": "Mode silencieux",
+            "it": "Modalità silenziosa",
+            "es": "Modo silencioso",
+            "pl": "Tryb cichy",
+            "sv": "Tyst läge",
+            "no": "Stillemodus",
+            "da": "Lydsvag tilstand"
           }
         }
       ],
       "hint": {
         "en": "Waits until the Daikin reports the new setting back. Fails with the reason when control isn't possible or the Daikin doesn't confirm in time.",
-        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt."
+        "nl": "Wacht tot de Daikin de nieuwe instelling terugmeldt. Geeft de reden als fout als bedienen niet kan of de Daikin niet op tijd bevestigt.",
+        "de": "Wartet, bis die Daikin die neue Einstellung zurückmeldet. Schlägt mit Angabe des Grundes fehl, wenn die Steuerung nicht möglich ist oder die Daikin nicht rechtzeitig bestätigt.",
+        "fr": "Attend que la Daikin confirme le nouveau réglage. Échoue en indiquant la raison si la commande est impossible ou si la Daikin ne confirme pas à temps.",
+        "it": "Attende che la Daikin confermi la nuova impostazione. Fallisce indicando il motivo se il controllo non è possibile o se la Daikin non conferma in tempo.",
+        "es": "Espera hasta que la Daikin confirme el nuevo ajuste. Falla indicando el motivo si el control no es posible o si la Daikin no confirma a tiempo.",
+        "pl": "Czeka, aż Daikin potwierdzi nowe ustawienie. Kończy się błędem z podaniem przyczyny, gdy sterowanie nie jest możliwe lub Daikin nie potwierdzi na czas.",
+        "sv": "Väntar tills Daikin rapporterar tillbaka den nya inställningen. Misslyckas med angiven orsak om styrning inte är möjlig eller om Daikin inte bekräftar i tid.",
+        "no": "Venter til Daikin melder tilbake den nye innstillingen. Mislykkes med oppgitt årsak hvis styring ikke er mulig, eller hvis Daikin ikke bekrefter i tide.",
+        "da": "Venter, til Daikin melder den nye indstilling tilbage. Mislykkes med angivet årsag, hvis styring ikke er mulig, eller hvis Daikin ikke bekræfter i tide."
       }
     }
   ]

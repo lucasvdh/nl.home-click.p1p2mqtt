@@ -1,7 +1,15 @@
 {
   "name": {
     "en": "Daikin room thermostat",
-    "nl": "Daikin-kamerthermostaat"
+    "nl": "Daikin-kamerthermostaat",
+    "de": "Daikin Raumthermostat",
+    "fr": "Thermostat d'ambiance Daikin",
+    "it": "Termostato ambiente Daikin",
+    "es": "Termostato de ambiente Daikin",
+    "pl": "Termostat pokojowy Daikin",
+    "sv": "Daikin rumstermostat",
+    "no": "Daikin romtermostat",
+    "da": "Daikin rumtermostat"
   },
   "class": "thermostat",
   "capabilities": [
@@ -22,14 +30,30 @@
           "id": "heat",
           "title": {
             "en": "Heat",
-            "nl": "Verwarmen"
+            "nl": "Verwarmen",
+            "de": "Heizen",
+            "fr": "Chauffage",
+            "it": "Riscaldamento",
+            "es": "Calefacción",
+            "pl": "Ogrzewanie",
+            "sv": "Värme",
+            "no": "Varme",
+            "da": "Varme"
           }
         },
         {
           "id": "off",
           "title": {
             "en": "Off",
-            "nl": "Uit"
+            "nl": "Uit",
+            "de": "Aus",
+            "fr": "Arrêt",
+            "it": "Spento",
+            "es": "Apagado",
+            "pl": "Wyłączone",
+            "sv": "Av",
+            "no": "Av",
+            "da": "Fra"
           }
         }
       ]

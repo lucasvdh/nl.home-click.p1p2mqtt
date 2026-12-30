@@ -2,14 +2,30 @@
   "type": "number",
   "title": {
     "en": "Heating curve shift",
-    "nl": "Stooklijncorrectie"
+    "nl": "Stooklijncorrectie",
+    "de": "Heizkurvenverschiebung",
+    "fr": "Décalage de la courbe de chauffe",
+    "it": "Spostamento della curva climatica",
+    "es": "Desplazamiento de la curva de calefacción",
+    "pl": "Przesunięcie krzywej grzewczej",
+    "sv": "Förskjutning av värmekurvan",
+    "no": "Forskyvning av varmekurven",
+    "da": "Forskydning af varmekurven"
   },
   "getable": true,
   "setable": true,
   "uiComponent": "sensor",
   "units": {
     "en": "K",
-    "nl": "K"
+    "nl": "K",
+    "de": "K",
+    "fr": "K",
+    "it": "K",
+    "es": "K",
+    "pl": "K",
+    "sv": "K",
+    "no": "K",
+    "da": "K"
   },
   "min": -10,
   "max": 10,

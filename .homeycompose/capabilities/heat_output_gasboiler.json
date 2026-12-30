@@ -2,11 +2,27 @@
   "type": "number",
   "title": {
     "en": "Heat output gas boiler",
-    "nl": "Warmteafgifte gasketel"
+    "nl": "Warmteafgifte gasketel",
+    "de": "Wärmeabgabe Gastherme",
+    "fr": "Chaleur fournie par la chaudière gaz",
+    "it": "Calore erogato dalla caldaia a gas",
+    "es": "Calor aportado por la caldera de gas",
+    "pl": "Moc cieplna kotła gazowego",
+    "sv": "Avgiven värme gaspanna",
+    "no": "Avgitt varme gasskjel",
+    "da": "Varmeydelse gaskedel"
   },
   "units": {
     "en": "W",
-    "nl": "W"
+    "nl": "W",
+    "de": "W",
+    "fr": "W",
+    "it": "W",
+    "es": "W",
+    "pl": "W",
+    "sv": "W",
+    "no": "W",
+    "da": "W"
   },
   "decimals": 0,
   "getable": true,

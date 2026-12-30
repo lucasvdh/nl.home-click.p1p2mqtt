@@ -4,15 +4,39 @@
       "id": "set_heating_preset",
       "title": {
         "en": "Set the heating preset",
-        "nl": "Zet de verwarmingsstand"
+        "nl": "Zet de verwarmingsstand",
+        "de": "Heizprogramm einstellen",
+        "fr": "Choisir le préréglage de chauffage",
+        "it": "Imposta la preimpostazione riscaldamento",
+        "es": "Ajustar el preajuste de calefacción",
+        "pl": "Ustaw program ogrzewania",
+        "sv": "Ställ in värmeprogrammet",
+        "no": "Still inn varmeprogrammet",
+        "da": "Indstil varmeprogrammet"
       },
       "titleFormatted": {
         "en": "Set the heating preset to [[preset]]",
-        "nl": "Zet de verwarmingsstand op [[preset]]"
+        "nl": "Zet de verwarmingsstand op [[preset]]",
+        "de": "Heizprogramm auf [[preset]] stellen",
+        "fr": "Régler le préréglage de chauffage sur [[preset]]",
+        "it": "Imposta la preimpostazione riscaldamento su [[preset]]",
+        "es": "Ajustar el preajuste de calefacción a [[preset]]",
+        "pl": "Ustaw program ogrzewania: [[preset]]",
+        "sv": "Ställ in värmeprogrammet på [[preset]]",
+        "no": "Still inn varmeprogrammet på [[preset]]",
+        "da": "Indstil varmeprogrammet til [[preset]]"
       },
       "hint": {
         "en": "Schedule follows the Daikin's own schedule; Comfort and Eco hold their temperature, so a setpoint from Homey is not overwritten by the schedule.",
-        "nl": "Schema volgt het eigen schema van de Daikin; Comfort en Eco houden hun temperatuur vast, zodat een instelling vanuit Homey niet door het schema wordt overschreven."
+        "nl": "Schema volgt het eigen schema van de Daikin; Comfort en Eco houden hun temperatuur vast, zodat een instelling vanuit Homey niet door het schema wordt overschreven.",
+        "de": "Zeitplan folgt dem eigenen Zeitplan der Daikin; Komfort und Eco halten ihre Temperatur, sodass ein Sollwert von Homey nicht vom Zeitplan überschrieben wird.",
+        "fr": "Programme suit le programme propre à la Daikin ; Confort et Éco maintiennent leur température, une consigne de Homey n'est donc pas écrasée par le programme.",
+        "it": "Programma segue il programma proprio della Daikin; Comfort ed Eco mantengono la loro temperatura, così un valore impostato da Homey non viene sovrascritto dal programma.",
+        "es": "Programa sigue el programa propio de la Daikin; Confort y Eco mantienen su temperatura, así que el programa no sobrescribe una consigna de Homey.",
+        "pl": "Harmonogram działa według własnego harmonogramu Daikin; Komfort i Eko utrzymują swoją temperaturę, więc harmonogram nie nadpisuje wartości ustawionej przez Homey.",
+        "sv": "Schema följer Daikins eget schema; Komfort och Eko håller sin temperatur, så att ett börvärde från Homey inte skrivs över av schemat.",
+        "no": "Tidsplan følger Daikins egen tidsplan; Komfort og Øko holder temperaturen sin, slik at et settpunkt fra Homey ikke overskrives av tidsplanen.",
+        "da": "Tidsplan følger Daikins egen tidsplan; Komfort og Øko holder deres temperatur, så et setpunkt fra Homey ikke overskrives af tidsplanen."
       },
       "args": [
         {
@@ -23,27 +47,59 @@
               "id": "schedule",
               "label": {
                 "en": "schedule",
-                "nl": "schema"
+                "nl": "schema",
+                "de": "Zeitplan",
+                "fr": "programme",
+                "it": "programma",
+                "es": "programa",
+                "pl": "harmonogram",
+                "sv": "schema",
+                "no": "tidsplan",
+                "da": "tidsplan"
               }
             },
             {
               "id": "eco",
               "label": {
                 "en": "eco",
-                "nl": "eco"
+                "nl": "eco",
+                "de": "Eco",
+                "fr": "éco",
+                "it": "eco",
+                "es": "eco",
+                "pl": "eko",
+                "sv": "eko",
+                "no": "øko",
+                "da": "øko"
               }
             },
             {
               "id": "comfort",
               "label": {
                 "en": "comfort",
-                "nl": "comfort"
+                "nl": "comfort",
+                "de": "Komfort",
+                "fr": "confort",
+                "it": "comfort",
+                "es": "confort",
+                "pl": "komfort",
+                "sv": "komfort",
+                "no": "komfort",
+                "da": "komfort"
               }
             }
           ],
           "title": {
             "en": "Preset",
-            "nl": "Stand"
+            "nl": "Stand",
+            "de": "Programm",
+            "fr": "Préréglage",
+            "it": "Preimpostazione",
+            "es": "Preajuste",
+            "pl": "Program",
+            "sv": "Program",
+            "no": "Program",
+            "da": "Program"
           }
         }
       ]

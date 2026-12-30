@@ -2,7 +2,15 @@
   "type": "number",
   "title": {
     "en": "Compressor starts",
-    "nl": "Compressorstarts"
+    "nl": "Compressorstarts",
+    "de": "Verdichterstarts",
+    "fr": "Démarrages du compresseur",
+    "it": "Avvii del compressore",
+    "es": "Arranques del compresor",
+    "pl": "Uruchomienia sprężarki",
+    "sv": "Kompressorstarter",
+    "no": "Kompressorstarter",
+    "da": "Kompressorstarter"
   },
   "getable": true,
   "setable": false,

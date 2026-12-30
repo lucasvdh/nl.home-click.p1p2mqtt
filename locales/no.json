@@ -1,0 +1,120 @@
+{
+  "pair": {
+    "intro": "Homey kjører sin egen MQTT-broker. Sett opp P1P2MQTT-broen mot den, og vent til installasjonen vises nedenfor.",
+    "step_portal": "Åpne broens oppsettsportal (WiFiManager). En ny bro vises som et wifi-nettverk; telefonen kan forlate hjemmenettet et øyeblikk. Hvis du forlater Homey-appen, kan denne skjermen lukkes. Det gjør ikke noe: legg til enheten på nytt, opplysningene nedenfor er de samme.",
+    "step_fields": "Skriv inn MQTT-server, port, bruker og passord nøyaktig som vist nedenfor.",
+    "step_server_only": "Endre bare MQTT-serveren: skriv inn adressen nedenfor. Port, bruker og passord er allerede riktig utfylt i portalen, med mindre du har endret dem tidligere.",
+    "step_save": "Lagre. Broen starter på nytt og kobler til Homey. De første verdiene kan ta et minutt, noen vises først etter omtrent ti minutter.",
+    "step_found": "Riktig satt opp? Da vises broen av seg selv nederst på denne skjermen, under Installasjoner funnet. Fortsett deretter med Homey-knappen under denne skjermen.",
+    "host_label": "MQTT-server",
+    "host_unknown": "IP-adressen til Homey (se Innstillinger, Generelt i Homey-appen)",
+    "port_label": "MQTT-port",
+    "username_label": "MQTT-bruker",
+    "password_label": "MQTT-passord",
+    "copy_hint": "Trykk på et felt for å markere verdien.",
+    "readable_hint": "Sifre er farget og understreket, slik at du kan skille 0 fra O og 1 fra l. Mellomrommet mellom gruppene er ikke en del av teksten.",
+    "progress_waiting": "Ingen bro er tilkoblet ennå. Når den er riktig satt opp, vises den nederst under Installasjoner funnet.",
+    "progress_connected": "Broen er tilkoblet. Venter på de første verdiene fra Daikin, det kan ta noen minutter.",
+    "progress_ready": "Funnet: __name__. Fortsett med Homey-knappen under denne skjermen for å legge til enheten.",
+    "status_title": "Tilkobling",
+    "status_broker": "Broker kjører",
+    "status_clients": "Tilkoblede broer",
+    "status_last_message": "Siste melding",
+    "installations_title": "Installasjoner funnet",
+    "candidate_recognized": "__name__",
+    "candidate_unrecognized": "__name__ (ennå ikke gjenkjent som Altherma)",
+    "no_candidates": "Ingen P1P2MQTT-bro har sendt data ennå. Kontroller MQTT-innstillingene på broen og vent et minutt.",
+    "conflict": "To broer bruker de samme navnene __name__. Gi hver bro et unikt navn før du legger den til.",
+    "broker_not_running": "MQTT-brokeren til Homey kunne ikke starte, så broen kan ikke koble til. Start appen på nytt og prøv igjen.",
+    "yes": "Ja",
+    "no": "Nei",
+    "never": "Ingenting mottatt ennå",
+    "seconds_ago": "for __seconds__ s siden",
+    "minutes_ago": "for __minutes__ min siden",
+    "security": "MQTT er ikke kryptert. Hold broen og Homey på ditt eget hjemmenettverk, og videresend aldri denne porten i ruteren.",
+    "thermostat_name": "Romtermostat",
+    "mode_title": "MQTT-broker",
+    "mode_embedded": "Homeys egen broker",
+    "mode_external": "Eksisterende MQTT-broker",
+    "mode_external_hint": "Velg dette hvis broen allerede sender til en broker, for eksempel den i Home Assistant. Homey leser med der, og broen forblir som den er. Dette gjelder alle installasjoner i denne appen.",
+    "external_tls": "Bruk TLS (kryptert, krever gyldig sertifikat)",
+    "external_password_keep": "La stå tomt for å beholde det lagrede passordet.",
+    "external_test": "Test og bruk",
+    "external_testing": "Tester tilkoblingen…",
+    "external_connected": "Koblet til __host__:__port__.",
+    "embedded_switch": "Bruk Homeys egen broker",
+    "switch_warning": "Broer som er koblet til den andre brokeren, når ikke Homey før du endrer MQTT-innstillingene deres.",
+    "status_connected": "Koblet til broker",
+    "unique_route_hint": "På en eksisterende broker kan ikke Homey se hvilken bro som sendte en melding. Sørg for at hver bro har et unikt enhets- og bronavn før du tillater styring."
+  },
+  "device": {
+    "unavailable": {
+      "transport": "MQTT-brokeren i Homey kjører ikke.",
+      "bridge_offline": "Broen er ikke koblet til MQTT-brokeren.",
+      "waiting": "Venter på at broen skal sende data.",
+      "route_taken": "Denne broen er allerede knyttet til en annen enhet i denne appen. Fjern den enheten eller gi broen et unikt navn."
+    },
+    "warning": {
+      "conflict": "To broer publiserer med de samme navnene. Styring er sperret til hver bro har et unikt navn."
+    }
+  },
+  "error": {
+    "broker": {
+      "port_in_use": "Port __port__ er allerede i bruk på Homey, kanskje av en annen MQTT-broker. Frigjør porten, eller bruk den eksisterende MQTT-brokeren din (velges når du legger til en enhet).",
+      "port_denied": "Homey tillater ikke at appen bruker port __port__.",
+      "listen_failed": "MQTT-brokeren til Homey kunne ikke starte på port __port__.",
+      "not_started": "MQTT-brokeren til Homey kjører ikke ennå. Prøv igjen om et øyeblikk.",
+      "auth_failed": "MQTT-brokeren avviste brukernavnet eller passordet.",
+      "not_authorized": "MQTT-brokeren lar ikke denne brukeren lese P1P2-emnene. Gi brukeren lesetilgang til P1P2/P, P1P2/L og P1P2/S og skrivetilgang til P1P2/W.",
+      "unreachable": "Homey når ikke MQTT-brokeren. Kontroller adressen og porten, og at brokeren kjører.",
+      "tls_failed": "Den sikre tilkoblingen til MQTT-brokeren mislyktes. Kontroller at brokeren bruker TLS på denne porten med et gyldig sertifikat.",
+      "connect_timeout": "MQTT-brokeren svarte ikke i tide.",
+      "invalid_settings": "MQTT-innstillingene er ugyldige."
+    },
+    "value_unknown": "Verdien er ikke kjent ennå.",
+    "unknown": "Noe gikk galt.",
+    "broker_input": {
+      "host": "Skriv inn vertsnavnet eller IP-adressen til brokeren, uten mqtt:// eller bane.",
+      "port": "Skriv inn en port mellom 1 og 65535.",
+      "username": "Brukernavnet er for langt.",
+      "password": "Passordet er for langt."
+    }
+  },
+  "command": {
+    "error": {
+      "control_disabled": "Styring er slått av i enhetsinnstillingene.",
+      "not_aux_controller": "Broen fungerer ikke som ekstra regulator (L1) og kan derfor ikke endre innstillinger. Slå det på i innstillingene til enheten Daikin Altherma.",
+      "route_conflict": "To broer bruker de samme navnene. Gi først hver bro et unikt navn.",
+      "bridge_offline": "Broen er ikke tilkoblet.",
+      "mode_unknown": "Daikin har ikke rapportert reguleringsmodusen sin ennå.",
+      "state_unknown": "Broen har ikke rapportert styringsstatusen og skrivebudsjettet til Daikin siden den koblet til. Prøv igjen når den sender data.",
+      "mode_mismatch": "Denne innstillingen gjelder ikke i Daikins nåværende reguleringsmodus.",
+      "out_of_range": "Velg en verdi mellom __min__ og __max__.",
+      "above_max": "Da ville turtemperaturen komme over maksimumet ditt på __max__ °C. Øk maksimumet i enhetsinnstillingene hvis det er trygt for varmeanlegget ditt.",
+      "invalid_step": "Velg en verdi i trinn på __step__.",
+      "no_budget": "Broen har ingen skrivinger igjen for øyeblikket. Prøv igjen senere.",
+      "busy": "En annen endring venter fortsatt på bekreftelse.",
+      "superseded": "En nyere endring har erstattet denne.",
+      "timeout": "Daikin bekreftet ikke endringen i tide. Den sist bekreftede verdien beholdes.",
+      "session_changed": "Broen koblet til på nytt før Daikin bekreftet endringen.",
+      "transport_failed": "Endringen kunne ikke sendes til broen.",
+      "disposed": "Enheten ble stoppet før endringen var bekreftet.",
+      "no_room_control": "Daikin reguleres etter turtemperatur, ikke romtemperatur, og tar derfor ikke imot en ønsket romtemperatur.",
+      "not_supported": "Daikin støtter ikke dette."
+    }
+  },
+  "error_code": {
+    "none": "Ingen"
+  },
+  "control_status": {
+    "disabled": "Av",
+    "ready": "Klar",
+    "not_aux_controller": "Broen er ikke L1",
+    "waiting": "Venter på data",
+    "offline": "Broen er frakoblet",
+    "conflict": "Navnekonflikt",
+    "no_budget": "Ikke noe skrivebudsjett",
+    "pending": "Venter på bekreftelse",
+    "no_room_control": "Ingen romregulering"
+  }
+}

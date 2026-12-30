@@ -2,11 +2,27 @@
   "type": "number",
   "title": {
     "en": "Heat output heat pump",
-    "nl": "Warmteafgifte warmtepomp"
+    "nl": "Warmteafgifte warmtepomp",
+    "de": "Wärmeabgabe Wärmepumpe",
+    "fr": "Chaleur fournie par la pompe à chaleur",
+    "it": "Calore erogato dalla pompa di calore",
+    "es": "Calor aportado por la bomba de calor",
+    "pl": "Moc cieplna pompy ciepła",
+    "sv": "Avgiven värme värmepump",
+    "no": "Avgitt varme varmepumpe",
+    "da": "Varmeydelse varmepumpe"
   },
   "units": {
     "en": "W",
-    "nl": "W"
+    "nl": "W",
+    "de": "W",
+    "fr": "W",
+    "it": "W",
+    "es": "W",
+    "pl": "W",
+    "sv": "W",
+    "no": "W",
+    "da": "W"
   },
   "decimals": 0,
   "getable": true,

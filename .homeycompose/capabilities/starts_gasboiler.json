@@ -2,7 +2,15 @@
   "type": "number",
   "title": {
     "en": "Gas boiler starts",
-    "nl": "Ketelstarts"
+    "nl": "Ketelstarts",
+    "de": "Starts der Gastherme",
+    "fr": "Démarrages de la chaudière gaz",
+    "it": "Avvii della caldaia a gas",
+    "es": "Arranques de la caldera de gas",
+    "pl": "Uruchomienia kotła gazowego",
+    "sv": "Gaspannans starter",
+    "no": "Starter for gasskjel",
+    "da": "Gaskedlens starter"
   },
   "getable": true,
   "setable": false,

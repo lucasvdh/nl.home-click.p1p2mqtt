@@ -6,11 +6,27 @@
   "brandColor": "#1F5C8A",
   "name": {
     "en": "Daikin P1P2MQTT",
-    "nl": "Daikin P1P2MQTT"
+    "nl": "Daikin P1P2MQTT",
+    "de": "Daikin P1P2MQTT",
+    "fr": "Daikin P1P2MQTT",
+    "it": "Daikin P1P2MQTT",
+    "es": "Daikin P1P2MQTT",
+    "pl": "Daikin P1P2MQTT",
+    "sv": "Daikin P1P2MQTT",
+    "no": "Daikin P1P2MQTT",
+    "da": "Daikin P1P2MQTT"
   },
   "description": {
     "en": "Get more out of your Daikin, without the cloud",
-    "nl": "Haal meer uit je Daikin, zonder cloud"
+    "nl": "Haal meer uit je Daikin, zonder cloud",
+    "de": "Hol mehr aus deiner Daikin heraus, ohne Cloud",
+    "fr": "Tirez le meilleur de votre Daikin, sans cloud",
+    "it": "Ottieni di più dalla tua Daikin, senza cloud",
+    "es": "Sácale más partido a tu Daikin, sin la nube",
+    "pl": "Wykorzystaj lepiej swojego Daikina, bez chmury",
+    "sv": "Få ut mer av din Daikin, utan molnet",
+    "no": "Få mer ut av Daikin, uten skyen",
+    "da": "Få mere ud af din Daikin, uden skyen"
   },
   "category": "climate",
   "platforms": [
@@ -35,6 +51,86 @@
       "Hybride",
       "Warmtepomp",
       "Gasketel",
+      "MQTT"
+    ],
+    "de": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybrid",
+      "Wärmepumpe",
+      "Gastherme",
+      "MQTT"
+    ],
+    "fr": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybride",
+      "Pompe à chaleur",
+      "Chaudière gaz",
+      "MQTT"
+    ],
+    "it": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Ibrido",
+      "Pompa di calore",
+      "Caldaia a gas",
+      "MQTT"
+    ],
+    "es": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Híbrido",
+      "Bomba de calor",
+      "Caldera de gas",
+      "MQTT"
+    ],
+    "pl": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybryda",
+      "Pompa ciepła",
+      "Kocioł gazowy",
+      "MQTT"
+    ],
+    "sv": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybrid",
+      "Värmepump",
+      "Gaspanna",
+      "MQTT"
+    ],
+    "no": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybrid",
+      "Varmepumpe",
+      "Gasskjel",
+      "MQTT"
+    ],
+    "da": [
+      "P1P2MQTT",
+      "P1P2",
+      "Daikin",
+      "Altherma",
+      "Hybrid",
+      "Varmepumpe",
+      "Gaskedel",
       "MQTT"
     ]
   },

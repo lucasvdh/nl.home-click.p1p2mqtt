@@ -2,14 +2,30 @@
   "type": "number",
   "title": {
     "en": "Water pressure",
-    "nl": "Waterdruk"
+    "nl": "Waterdruk",
+    "de": "Wasserdruck",
+    "fr": "Pression d'eau",
+    "it": "Pressione dell'acqua",
+    "es": "Presión del agua",
+    "pl": "Ciśnienie wody",
+    "sv": "Vattentryck",
+    "no": "Vanntrykk",
+    "da": "Vandtryk"
   },
   "getable": true,
   "setable": false,
   "uiComponent": "sensor",
   "units": {
     "en": "bar",
-    "nl": "bar"
+    "nl": "bar",
+    "de": "bar",
+    "fr": "bar",
+    "it": "bar",
+    "es": "bar",
+    "pl": "bar",
+    "sv": "bar",
+    "no": "bar",
+    "da": "bar"
   },
   "decimals": 1,
   "insights": true,

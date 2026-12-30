@@ -1,7 +1,15 @@
 {
   "name": {
     "en": "Daikin Altherma",
-    "nl": "Daikin Altherma"
+    "nl": "Daikin Altherma",
+    "de": "Daikin Altherma",
+    "fr": "Daikin Altherma",
+    "it": "Daikin Altherma",
+    "es": "Daikin Altherma",
+    "pl": "Daikin Altherma",
+    "sv": "Daikin Altherma",
+    "no": "Daikin Altherma",
+    "da": "Daikin Altherma"
   },
   "class": "heatpump",
   "capabilities": [
@@ -17,31 +25,71 @@
     "measure_temperature": {
       "title": {
         "en": "Room temperature",
-        "nl": "Kamertemperatuur"
+        "nl": "Kamertemperatuur",
+        "de": "Raumtemperatur",
+        "fr": "Température ambiante",
+        "it": "Temperatura ambiente",
+        "es": "Temperatura ambiente",
+        "pl": "Temperatura pokojowa",
+        "sv": "Rumstemperatur",
+        "no": "Romtemperatur",
+        "da": "Rumtemperatur"
       }
     },
     "measure_temperature.outside": {
       "title": {
         "en": "Outside temperature",
-        "nl": "Buitentemperatuur"
+        "nl": "Buitentemperatuur",
+        "de": "Außentemperatur",
+        "fr": "Température extérieure",
+        "it": "Temperatura esterna",
+        "es": "Temperatura exterior",
+        "pl": "Temperatura zewnętrzna",
+        "sv": "Utetemperatur",
+        "no": "Utetemperatur",
+        "da": "Udetemperatur"
       }
     },
     "measure_temperature.after_hp": {
       "title": {
         "en": "Water after heat pump",
-        "nl": "Water na warmtepomp"
+        "nl": "Water na warmtepomp",
+        "de": "Wasser nach Wärmepumpe",
+        "fr": "Eau après la pompe à chaleur",
+        "it": "Acqua dopo la pompa di calore",
+        "es": "Agua tras la bomba de calor",
+        "pl": "Woda za pompą ciepła",
+        "sv": "Vatten efter värmepumpen",
+        "no": "Vann etter varmepumpen",
+        "da": "Vand efter varmepumpen"
       }
     },
     "measure_temperature.lwt": {
       "title": {
         "en": "Supply water",
-        "nl": "Aanvoerwater"
+        "nl": "Aanvoerwater",
+        "de": "Vorlaufwasser",
+        "fr": "Eau de départ",
+        "it": "Acqua di mandata",
+        "es": "Agua de impulsión",
+        "pl": "Woda zasilająca",
+        "sv": "Framledningsvatten",
+        "no": "Turvann",
+        "da": "Fremløbsvand"
       }
     },
     "target_temperature.lwt": {
       "title": {
         "en": "Supply temperature setpoint",
-        "nl": "Gewenste aanvoertemperatuur"
+        "nl": "Gewenste aanvoertemperatuur",
+        "de": "Gewünschte Vorlauftemperatur",
+        "fr": "Consigne de température de départ",
+        "it": "Temperatura di mandata desiderata",
+        "es": "Consigna de temperatura de impulsión",
+        "pl": "Zadana temperatura zasilania",
+        "sv": "Önskad framledningstemperatur",
+        "no": "Ønsket turtemperatur",
+        "da": "Ønsket fremløbstemperatur"
       },
       "min": 25,
       "max": 45,
@@ -51,26 +99,58 @@
     "measure_temperature.return": {
       "title": {
         "en": "Return water",
-        "nl": "Retourwater"
+        "nl": "Retourwater",
+        "de": "Rücklaufwasser",
+        "fr": "Eau de retour",
+        "it": "Acqua di ritorno",
+        "es": "Agua de retorno",
+        "pl": "Woda powrotna",
+        "sv": "Returvatten",
+        "no": "Returvann",
+        "da": "Returvand"
       }
     },
     "measure_water.flow": {
       "title": {
         "en": "Water flow",
-        "nl": "Waterdoorstroming"
+        "nl": "Waterdoorstroming",
+        "de": "Wasserdurchfluss",
+        "fr": "Débit d'eau",
+        "it": "Portata dell'acqua",
+        "es": "Caudal de agua",
+        "pl": "Przepływ wody",
+        "sv": "Vattenflöde",
+        "no": "Vannstrøm",
+        "da": "Vandgennemstrømning"
       },
       "decimals": 1
     },
     "measure_temperature.dhw": {
       "title": {
         "en": "Hot water tank",
-        "nl": "Tapwatervat"
+        "nl": "Tapwatervat",
+        "de": "Warmwasserspeicher",
+        "fr": "Ballon d'eau chaude",
+        "it": "Serbatoio acqua calda",
+        "es": "Depósito de agua caliente",
+        "pl": "Zasobnik ciepłej wody",
+        "sv": "Varmvattentank",
+        "no": "Varmtvannstank",
+        "da": "Varmtvandsbeholder"
       }
     },
     "target_temperature.dhw": {
       "title": {
         "en": "Hot water setpoint",
-        "nl": "Gewenste tapwatertemperatuur"
+        "nl": "Gewenste tapwatertemperatuur",
+        "de": "Gewünschte Warmwassertemperatur",
+        "fr": "Consigne d'eau chaude",
+        "it": "Temperatura acqua calda desiderata",
+        "es": "Consigna de agua caliente",
+        "pl": "Zadana temperatura ciepłej wody",
+        "sv": "Önskad varmvattentemperatur",
+        "no": "Ønsket varmtvannstemperatur",
+        "da": "Ønsket varmtvandstemperatur"
       },
       "min": 30,
       "max": 75,
@@ -80,7 +160,15 @@
     "onoff.dhw": {
       "title": {
         "en": "Hot water",
-        "nl": "Tapwater"
+        "nl": "Tapwater",
+        "de": "Warmwasser",
+        "fr": "Eau chaude",
+        "it": "Acqua calda",
+        "es": "Agua caliente",
+        "pl": "Ciepła woda",
+        "sv": "Varmvatten",
+        "no": "Varmtvann",
+        "da": "Varmt vand"
       }
     }
   },

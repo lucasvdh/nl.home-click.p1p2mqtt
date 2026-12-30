@@ -2,7 +2,15 @@
   "type": "boolean",
   "title": {
     "en": "Gas boiler",
-    "nl": "Gasketel"
+    "nl": "Gasketel",
+    "de": "Gastherme",
+    "fr": "Chaudière gaz",
+    "it": "Caldaia a gas",
+    "es": "Caldera de gas",
+    "pl": "Kocioł gazowy",
+    "sv": "Gaspanna",
+    "no": "Gasskjel",
+    "da": "Gaskedel"
   },
   "getable": true,
   "setable": false,
@@ -10,11 +18,27 @@
   "insights": true,
   "insightsTitleTrue": {
     "en": "Gas boiler started",
-    "nl": "Gasketel gestart"
+    "nl": "Gasketel gestart",
+    "de": "Gastherme gestartet",
+    "fr": "Chaudière gaz démarrée",
+    "it": "Caldaia a gas avviata",
+    "es": "Caldera de gas en marcha",
+    "pl": "Kocioł gazowy uruchomiony",
+    "sv": "Gaspanna startad",
+    "no": "Gasskjel startet",
+    "da": "Gaskedel startet"
   },
   "insightsTitleFalse": {
     "en": "Gas boiler stopped",
-    "nl": "Gasketel gestopt"
+    "nl": "Gasketel gestopt",
+    "de": "Gastherme gestoppt",
+    "fr": "Chaudière gaz arrêtée",
+    "it": "Caldaia a gas arrestata",
+    "es": "Caldera de gas parada",
+    "pl": "Kocioł gazowy zatrzymany",
+    "sv": "Gaspanna stoppad",
+    "no": "Gasskjel stoppet",
+    "da": "Gaskedel stoppet"
   },
   "icon": "/assets/capabilities/gasboiler_active.svg"
 }

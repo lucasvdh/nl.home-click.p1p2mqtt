@@ -2,7 +2,15 @@
   "type": "string",
   "title": {
     "en": "Error code",
-    "nl": "Foutcode"
+    "nl": "Foutcode",
+    "de": "Fehlercode",
+    "fr": "Code d'erreur",
+    "it": "Codice di errore",
+    "es": "Código de error",
+    "pl": "Kod błędu",
+    "sv": "Felkod",
+    "no": "Feilkode",
+    "da": "Fejlkode"
   },
   "getable": true,
   "setable": false,

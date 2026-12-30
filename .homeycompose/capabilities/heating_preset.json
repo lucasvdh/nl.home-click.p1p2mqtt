@@ -2,7 +2,15 @@
   "type": "enum",
   "title": {
     "en": "Heating preset",
-    "nl": "Verwarmingsstand"
+    "nl": "Verwarmingsstand",
+    "de": "Heizprogramm",
+    "fr": "Préréglage de chauffage",
+    "it": "Preimpostazione riscaldamento",
+    "es": "Preajuste de calefacción",
+    "pl": "Program ogrzewania",
+    "sv": "Värmeprogram",
+    "no": "Varmeprogram",
+    "da": "Varmeprogram"
   },
   "getable": true,
   "setable": true,
@@ -12,21 +20,45 @@
       "id": "schedule",
       "title": {
         "en": "Schedule",
-        "nl": "Schema"
+        "nl": "Schema",
+        "de": "Zeitplan",
+        "fr": "Programme",
+        "it": "Programma",
+        "es": "Programa",
+        "pl": "Harmonogram",
+        "sv": "Schema",
+        "no": "Tidsplan",
+        "da": "Tidsplan"
       }
     },
     {
       "id": "eco",
       "title": {
         "en": "Eco",
-        "nl": "Eco"
+        "nl": "Eco",
+        "de": "Eco",
+        "fr": "Éco",
+        "it": "Eco",
+        "es": "Eco",
+        "pl": "Eko",
+        "sv": "Eko",
+        "no": "Øko",
+        "da": "Øko"
       }
     },
     {
       "id": "comfort",
       "title": {
         "en": "Comfort",
-        "nl": "Comfort"
+        "nl": "Comfort",
+        "de": "Komfort",
+        "fr": "Confort",
+        "it": "Comfort",
+        "es": "Confort",
+        "pl": "Komfort",
+        "sv": "Komfort",
+        "no": "Komfort",
+        "da": "Komfort"
       }
     }
   ],
