@@ -2,5 +2,9 @@
   "0.1.0": {
     "en": "First test version: Daikin Altherma readings from a P1P2MQTT bridge through an MQTT broker in Homey, with compressor and gas boiler Flow cards, control of the supply temperature or heating curve shift, a room thermostat device, hot water and quiet mode control, and error codes.",
     "nl": "Eerste testversie: meetwaarden van een Daikin Altherma via een P1P2MQTT-bridge en een MQTT-broker in Homey, met Flow-kaarten voor compressor en gasketel, bediening van de aanvoertemperatuur of stooklijncorrectie, een kamerthermostaat, bediening van tapwater en stille modus, en foutcodes."
+  },
+  "0.1.1": {
+    "en": "Fixes changing settings and temperatures from the Homey app, which was refused with \"The bridge is not connected\". Control now also keeps working after the app or Homey restarts.\n\nYou can now let the bridge act as auxiliary controller (L1) from the device settings of the Daikin Altherma. The heating curve shift is now a named reading with its own device setting instead of an unnamed slider. Without a hot water tank sensor the tank temperature stays empty instead of showing about -40 °C, and the error code says None when there is no error.",
+    "nl": "Instellingen en temperaturen wijzigen vanuit de Homey-app werkt nu; dat werd geweigerd met \"De bridge is niet verbonden\". Bedienen blijft nu ook werken nadat de app of Homey opnieuw is gestart.\n\nJe kunt de bridge nu vanuit de apparaatinstellingen van de Daikin Altherma als extra regelaar (L1) laten werken. De stooklijncorrectie is nu een waarde met naam en een eigen apparaatinstelling, in plaats van een slider zonder naam. Zonder sensor in het tapwatervat blijft de vattemperatuur leeg in plaats van ongeveer -40 °C, en de foutcode toont Geen als er geen fout is."
   }
 }
