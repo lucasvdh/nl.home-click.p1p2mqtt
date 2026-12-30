@@ -19,7 +19,7 @@ import { COMMANDS } from "./protocol/e-series-commands";
 import type { DomainField } from "./protocol/types";
 import type { CommandLease } from "./services/command-hub";
 import type { ControlStatus } from "./services/command-service";
-import { DEFAULT_MAX_SUPPLY_C } from "./services/command-service";
+import { blockReason, DEFAULT_MAX_SUPPLY_C } from "./services/command-service";
 import type { CommandKind, CommandOutcome, ControlPolicy } from "./services/command-types";
 import { CommandError } from "./services/command-types";
 import { STORE } from "./settings-keys";
@@ -147,7 +147,7 @@ export abstract class InstallationDevice extends Homey.Device {
 
 
   private assertSendable(kind: CommandKind, value: number | undefined): void {
-    const blocked = value === undefined ? "not_supported" : (this.lease?.service.precheck(kind, value, this.policy()) ?? "bridge_offline");
+    const blocked = blockReason(this.lease?.service, kind, value, this.policy());
     if (!blocked) return;
     const range = this.lease?.service.range(COMMANDS[kind], this.policy()) ?? COMMANDS[kind];
     const max = blocked === "above_max" ? this.policy().maxSupply : range.max;

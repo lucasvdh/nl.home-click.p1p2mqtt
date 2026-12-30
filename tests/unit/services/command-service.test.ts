@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { BridgeRegistry } from "../../../lib/bridge/registry";
 import type { Route } from "../../../lib/mqtt/transport";
 import { encodeCommand } from "../../../lib/protocol/e-series-commands";
-import { CommandService, controlStatus, effectiveRange } from "../../../lib/services/command-service";
+import { blockReason, CommandService, controlStatus, effectiveRange } from "../../../lib/services/command-service";
 import { COMMANDS } from "../../../lib/protocol/e-series-commands";
 import type { CommandError } from "../../../lib/services/command-types";
 import type { TimerHost } from "../../../lib/timer-host";
@@ -259,6 +259,26 @@ describe("CommandService.precheck", () => {
     await h.timers.advance(1_000);
     assert.equal(h.service.precheck("lwtDeviation", 3), "busy");
     h.service.dispose();
+  });
+});
+
+describe("blockReason", () => {
+  const policy = { enabled: true, maxSupply: 45 };
+
+  it("lets an allowed change through instead of calling the bridge offline", () => {
+    const h = setup({ control: 0 });
+    assert.equal(blockReason(h.service, "auxControl", 1, policy), undefined);
+    h.publish("A/8/Control_Function", "1");
+    assert.equal(blockReason(h.service, "lwtDeviation", 2, policy), undefined);
+    assert.equal(blockReason(h.service, "quietMode", 1, policy), undefined);
+  });
+
+  it("passes on the reason a change is refused", () => {
+    const h = setup({ control: 0 });
+    assert.equal(blockReason(h.service, "lwtDeviation", 2, policy), "not_aux_controller");
+    assert.equal(blockReason(h.service, "auxControl", 1, { ...policy, enabled: false }), "control_disabled");
+    assert.equal(blockReason(h.service, "lwtDeviation", undefined, policy), "not_supported");
+    assert.equal(blockReason(undefined, "lwtDeviation", 2, policy), "bridge_offline");
   });
 });
 

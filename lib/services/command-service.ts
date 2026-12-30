@@ -139,6 +139,17 @@ export function controlStatus(snapshot: InstallationSnapshot | undefined, enable
   return "ready";
 }
 
+/** Why a change made in the Homey app must be refused at once; undefined when it may go to the command service. */
+export function blockReason(
+  service: Pick<CommandService, "precheck"> | undefined,
+  kind: CommandKind,
+  value: number | undefined,
+  policy: ControlPolicy,
+): CommandErrorCode | undefined {
+  if (value === undefined) return "not_supported";
+  return service ? service.precheck(kind, value, policy) : "bridge_offline";
+}
+
 export interface CommandServiceOptions {
   route: Route;
   registry: Pick<BridgeRegistry, "snapshot" | "subscribe">;
