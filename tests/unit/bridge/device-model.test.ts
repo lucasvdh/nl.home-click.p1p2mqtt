@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { availabilityFor, bindingsFor, knownBoolean, sameAvailability, SETTING_MODELS, shouldAddCapability, triggerFor } from "../../../lib/bridge/device-model";
+import { availabilityFor, bindingsFor, capabilityValue, errorCodeText, knownBoolean, sameAvailability, SETTING_MODELS, shouldAddCapability, triggerFor } from "../../../lib/bridge/device-model";
 import type { DomainField } from "../../../lib/protocol/types";
 
 const heatpump = (field: DomainField) => bindingsFor("heatpump", field)[0];
@@ -134,6 +134,29 @@ describe("thermostat and DHW capabilities", () => {
   });
 });
 
+describe("hot water tank sensor", () => {
+  const tank = heatpump("dhwTankTemperature");
+  const withTank = (value: number) => snapshot({ fields: { dhwTankTemperature: sample(value) } });
+
+  it("shows no tank temperature when the tank sensor is not connected (bridge reports -40.8)", () => {
+    for (const reading of [-40.7, -40.8]) {
+      assert.equal(capabilityValue(tank, reading), null);
+      assert.equal(shouldAddCapability(tank, withTank(reading)), false);
+    }
+  });
+
+  it("shows the temperature of a connected tank sensor", () => {
+    for (const reading of [0, 5.5, 48.25]) {
+      assert.equal(capabilityValue(tank, reading), reading);
+      assert.equal(shouldAddCapability(tank, withTank(reading)), true);
+    }
+  });
+
+  it("still shows frost outside", () => {
+    assert.equal(capabilityValue(heatpump("outsideTemperature"), -21), -21);
+  });
+});
+
 describe("aux_control setting", () => {
   const binding = SETTING_MODELS.heatpump.find((b) => b.setting === "aux_control")!;
 
@@ -152,5 +175,16 @@ describe("aux_control setting", () => {
   it("belongs to the heat pump only", () => {
     assert.equal(binding.command, "auxControl");
     assert.ok(!SETTING_MODELS.thermostat.some((b) => b.setting === "aux_control"));
+  });
+});
+
+describe("error code text", () => {
+  it("shows a word instead of 0x00 0x00 0x00 when there is no error", () => {
+    assert.equal(errorCodeText("0x00 0x00 0x00", "None"), "None");
+  });
+
+  it("keeps a real or incomplete code as reported", () => {
+    assert.equal(errorCodeText("0x02 0x4D 0x2C", "None"), "0x02 0x4D 0x2C");
+    assert.equal(errorCodeText("0x00 ? ?", "None"), "0x00 ? ?");
   });
 });

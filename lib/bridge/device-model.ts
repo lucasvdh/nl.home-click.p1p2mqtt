@@ -13,6 +13,7 @@ export interface CapabilityBinding {
   command?: CommandKind;
   /** Capability present from pairing on, rather than added once the bridge sends the field. */
   static?: boolean;
+  /** Null clears the capability: the Daikin has no such reading. */
   toCapability?: (value: FieldValue) => unknown;
   /** For a capability combined from several fields: recomputed when any of them changes. */
   combines?: readonly DomainField[];
@@ -43,7 +44,15 @@ export function hasError(code: string | undefined): boolean | undefined {
   return code.split(" ").some((p) => Number.parseInt(p, 16) !== 0);
 }
 
+export function errorCodeText(code: string, none: string): string {
+  return hasError(code) === false ? none : code;
+}
+
 const POSITIVE = (value: FieldValue) => (typeof value === "number" && value > 0 ? value : undefined);
+
+/** Without a tank sensor the Daikin reports about -40.8 °C (noted in the bridge firmware); tank water never gets near this. */
+const TANK_SENSOR_MISSING_BELOW_C = -20;
+const tankTemperature = (value: FieldValue) => (typeof value === "number" && value < TANK_SENSOR_MISSING_BELOW_C ? null : value);
 
 export const CAPABILITY_MODELS: Record<DeviceRole, readonly CapabilityBinding[]> = {
   heatpump: [
@@ -60,7 +69,7 @@ export const CAPABILITY_MODELS: Record<DeviceRole, readonly CapabilityBinding[]>
     { capability: "starts_gasboiler", field: "startsGasBoiler" },
     { capability: "target_temperature.lwt", field: "lwtAbsoluteHeating", command: "lwtAbsolute", fromCapability: asNumber },
     { capability: "target_lwt_offset", field: "lwtDeviation", command: "lwtDeviation", fromCapability: asNumber },
-    { capability: "measure_temperature.dhw", field: "dhwTankTemperature" },
+    { capability: "measure_temperature.dhw", field: "dhwTankTemperature", toCapability: tankTemperature },
     { capability: "water_pressure", field: "waterPressure" },
     { capability: "measure_water.flow", field: "waterFlow" },
     { capability: "error_code", field: "errorCode1", combines: ERROR_FIELDS, derive: errorCodeOf },
@@ -158,7 +167,10 @@ export function capabilityValue(binding: CapabilityBinding, value: FieldValue, f
 
 /** A writable capability appears only once the Daikin is configured so that the command applies; it is never removed again. */
 export function shouldAddCapability(binding: CapabilityBinding, snapshot: InstallationSnapshot | undefined): boolean {
-  if (!binding.command) return true;
+  if (!binding.command) {
+    const sample = snapshot?.fields[binding.field];
+    return !sample || capabilityValue(binding, sample.value, snapshot.fields) !== null;
+  }
   return !!snapshot && availabilityOf(COMMANDS[binding.command], snapshot) === undefined;
 }
 

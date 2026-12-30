@@ -1,4 +1,4 @@
-import { errorCodeChange, errorCodeOf, hasError, triggerFor } from "../../lib/bridge/device-model";
+import { errorCodeChange, errorCodeOf, errorCodeText, hasError, triggerFor } from "../../lib/bridge/device-model";
 import type { FieldChange, FieldSamples } from "../../lib/bridge/types";
 import { InstallationDevice } from "../../lib/installation-device";
 import { DEFAULT_MAX_SUPPLY_C } from "../../lib/services/command-service";
@@ -12,6 +12,11 @@ class AlthermaDevice extends InstallationDevice {
   protected policy(): ControlPolicy {
     const max = Number(this.setting("lwt_max"));
     return { ...super.policy(), maxSupply: Number.isFinite(max) && max >= 25 ? max : DEFAULT_MAX_SUPPLY_C };
+  }
+
+  protected displayValue(capability: string, value: unknown): unknown {
+    if (capability !== "error_code" || typeof value !== "string") return value;
+    return errorCodeText(value, this.homey.__("error_code.none"));
   }
 
   requireError(): boolean {

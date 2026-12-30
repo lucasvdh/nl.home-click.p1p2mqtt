@@ -100,6 +100,11 @@ export abstract class InstallationDevice extends Homey.Device {
   /** Hook for role-specific reactions to a field change, such as Flow triggers; `fields` is the state right after this change. */
   protected async onFieldChange(_change: FieldChange, _fields: FieldSamples): Promise<void> {}
 
+  /** Hook for values shown as translated text. */
+  protected displayValue(_capability: string, value: unknown): unknown {
+    return value;
+  }
+
   controlStatus(): ControlStatus | "no_room_control" {
     return this.lease?.service.status(this.policy()) ?? "waiting";
   }
@@ -258,7 +263,7 @@ export abstract class InstallationDevice extends Homey.Device {
         this.shownRanges.delete(binding.capability);
         await this.refreshRanges();
       }
-      const next = capabilityValue(binding, value, this.snapshot()?.fields);
+      const next = this.displayValue(binding.capability, capabilityValue(binding, value, this.snapshot()?.fields));
       if (next === undefined || this.getCapabilityValue(binding.capability) === next) continue;
       await this.setCapabilityValue(binding.capability, next);
     }

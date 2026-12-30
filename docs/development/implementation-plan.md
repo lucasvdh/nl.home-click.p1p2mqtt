@@ -53,6 +53,8 @@ Maps `context/P1P2MQTT-Homey-handoff.md` to modules and records the design choic
 - **Two roles per bridge.** `altherma` (class `heatpump`: monitoring, supply setpoint, curve shift, hot water, quiet mode and gas price as device settings) and `thermostat` (class `thermostat`: room temperature and setpoint, `thermostat_mode` limited to heat/off, `heating_preset`). Both use the installation id as `data.id` and share the binding, which is released when the last device is deleted.
 - **Class `heatpump` for the main device.** Voice assistants and the Matter bridge expose class `thermostat` with `target_temperature`; a supply-water setpoint must never sit in a bare `target_temperature`, or "set the heating to 21" would set the water to 21 °C.
 - **Capabilities.** `target_temperature.lwt` (system sub-capability) for the supply setpoint, custom `target_lwt_offset` (a delta in K), custom `water_pressure` in bar, custom `heat_output_*` in W (not `measure_power`, which Energy would count as consumption). Setpoint capabilities are added once the mode matches and never removed. DHW capabilities appear once the Daikin publishes `S/0/DHW_Setpoint`.
+- **Unconnected tank sensor.** The Daikin reports about -40.8 °C without a tank sensor; `measure_temperature.dhw` is then empty and is not added to new devices.
+- **Error code.** The capability shows "None" when all bytes are zero; the Flow tokens keep the raw bytes.
 - **Room control flag.** The firmware assumes RT until it has seen C-07, which only arrives in L1. The thermostat shows "waiting" until `C/9/RT` is reported and "no room control" when it is 0.
 
 ## Control

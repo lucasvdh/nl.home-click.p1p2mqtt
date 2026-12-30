@@ -98,6 +98,9 @@
       "not_supported": "The Daikin does not support this."
     }
   },
+  "error_code": {
+    "none": "None"
+  },
   "control_status": {
     "disabled": "Off",
     "ready": "Ready",
