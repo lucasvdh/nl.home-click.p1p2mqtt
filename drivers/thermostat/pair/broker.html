@@ -292,7 +292,7 @@
       while (list.firstChild) list.removeChild(list.firstChild);
       if (!candidates || candidates.length === 0) {
         var empty = document.createElement("li");
-        empty.textContent = Homey.__(clients > 0 ? "pair.progress_connected" : "pair.no_candidates");
+        empty.textContent = clients > 0 ? "-" : Homey.__("pair.no_candidates");
         list.appendChild(empty);
         return;
       }
