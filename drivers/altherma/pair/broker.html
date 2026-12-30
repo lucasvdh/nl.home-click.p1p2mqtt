@@ -71,13 +71,10 @@
     <div class="homey-form-group">
       <label class="homey-form-label" for="username" data-i18n="pair.username_label"></label>
       <input class="homey-form-input" id="username" type="text" readonly />
-      <p class="p1p2-readable" id="username-readable" aria-hidden="true"></p>
     </div>
     <div class="homey-form-group">
       <label class="homey-form-label" for="password" data-i18n="pair.password_label"></label>
       <input class="homey-form-input" id="password" type="text" readonly />
-      <p class="p1p2-readable" id="password-readable" aria-hidden="true"></p>
-      <p class="p1p2-hint" id="readable-hint" data-i18n="pair.readable_hint"></p>
     </div>
     <p class="p1p2-hint" data-i18n="pair.copy_hint"></p>
   </div>
@@ -115,10 +112,7 @@
   #ext-test, #use-embedded { margin-top: 12px; }
   .p1p2-hint { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--homey-text-color-light, #888); }
   .homey-form-input[readonly] { user-select: all; -webkit-user-select: all; }
-  #details .homey-form-input, .p1p2-readable { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; }
-  .p1p2-readable { margin: 8px 0 0; font-size: 20px; line-height: 30px; user-select: none; -webkit-user-select: none; }
-  .p1p2-readable .group { display: inline-block; margin-right: 12px; }
-  .p1p2-readable .digit { color: var(--homey-color-blue, #0a6ed1); text-decoration: underline; text-underline-offset: 4px; }
+  #details .homey-form-input { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; }
   .p1p2-progress { margin: 12px 0; padding: 10px 12px; border-left: 4px solid var(--homey-color-warning, #e65100); font-size: 14px; line-height: 20px; }
   .p1p2-progress.is-ready { border-left-color: var(--homey-color-success, #2e7d32); font-weight: 600; }
 </style>
@@ -182,22 +176,6 @@
       el.classList.toggle("is-error", !!isError);
     }
 
-    function renderReadable(id, groups) {
-      var el = byId(id);
-      el.textContent = "";
-      groups.forEach(function (part) {
-        var group = document.createElement("span");
-        group.className = "group";
-        part.split("").forEach(function (character) {
-          var span = document.createElement("span");
-          if (/[0-9]/.test(character)) span.className = "digit";
-          span.textContent = character;
-          group.appendChild(span);
-        });
-        el.appendChild(group);
-      });
-    }
-
     function renderProgress(status) {
       var candidates = status.candidates || [];
       var ready = candidates.filter(function (c) { return c.recognized && !c.conflict; });
@@ -232,9 +210,6 @@
         byId("password").value = info.password || "";
         var factoryLogin = info.username === "P1P2" && info.password === "P1P2" && info.port === 1883;
         setText("step-fields", Homey.__(factoryLogin ? "pair.step_server_only" : "pair.step_fields"));
-        ["username-readable", "password-readable", "readable-hint"].forEach(function (id) { byId(id).hidden = factoryLogin; });
-        renderReadable("username-readable", [info.username || ""]);
-        renderReadable("password-readable", (info.password || "").match(/.{1,4}/g) || []);
       }
       if (info.error) showError(info.error);
       else if (info.mode === "embedded" && !info.listening) showError(Homey.__("pair.broker_not_running"));

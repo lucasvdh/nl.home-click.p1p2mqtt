@@ -12,7 +12,6 @@
     "username_label": "MQTT-gebruiker",
     "password_label": "MQTT-wachtwoord",
     "copy_hint": "Tik op een veld om de waarde te selecteren.",
-    "readable_hint": "Cijfers zijn gekleurd en onderstreept. De spaties horen niet bij het wachtwoord.",
     "progress_waiting": "Nog geen bridge verbonden.",
     "progress_connected": "Bridge verbonden. Wachten op de eerste waarden, dat kan een paar minuten duren.",
     "progress_ready": "Gevonden: __name__",

@@ -12,7 +12,6 @@
     "username_label": "Użytkownik MQTT",
     "password_label": "Hasło MQTT",
     "copy_hint": "Stuknij pole, aby zaznaczyć jego wartość.",
-    "readable_hint": "Cyfry są kolorowe i podkreślone. Spacje nie są częścią hasła.",
     "progress_waiting": "Żaden mostek nie jest jeszcze połączony.",
     "progress_connected": "Mostek połączony. Oczekiwanie na pierwsze wartości, może to potrwać kilka minut.",
     "progress_ready": "Znaleziono: __name__",

@@ -12,7 +12,6 @@
     "username_label": "Utente MQTT",
     "password_label": "Password MQTT",
     "copy_hint": "Tocca un campo per selezionarne il valore.",
-    "readable_hint": "Le cifre sono colorate e sottolineate. Gli spazi non fanno parte della password.",
     "progress_waiting": "Nessun bridge ancora collegato.",
     "progress_connected": "Bridge collegato. In attesa dei primi valori, può richiedere qualche minuto.",
     "progress_ready": "Trovato: __name__",

@@ -12,7 +12,6 @@
     "username_label": "MQTT-bruger",
     "password_label": "MQTT-adgangskode",
     "copy_hint": "Tryk på et felt for at markere værdien.",
-    "readable_hint": "Tal er farvede og understregede. Mellemrummene er ikke en del af adgangskoden.",
     "progress_waiting": "Ingen bro er forbundet endnu.",
     "progress_connected": "Broen er forbundet. Venter på de første værdier, det kan tage et par minutter.",
     "progress_ready": "Fundet: __name__",

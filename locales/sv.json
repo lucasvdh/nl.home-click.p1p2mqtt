@@ -12,7 +12,6 @@
     "username_label": "MQTT-användare",
     "password_label": "MQTT-lösenord",
     "copy_hint": "Tryck på ett fält för att markera värdet.",
-    "readable_hint": "Siffror är färgade och understrukna. Mellanslagen ingår inte i lösenordet.",
     "progress_waiting": "Ingen brygga är ansluten ännu.",
     "progress_connected": "Bryggan är ansluten. Väntar på de första värdena, det kan ta några minuter.",
     "progress_ready": "Hittad: __name__",
