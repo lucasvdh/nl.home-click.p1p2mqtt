@@ -27,6 +27,7 @@ function methodBody(source: string, name: string): string | undefined {
 
 interface PairView {
   id: string;
+  navigation?: { next?: string };
 }
 
 function pairViewIds(driver: string): Set<string> {
@@ -50,6 +51,15 @@ describe("Homey wiring", () => {
     it(`${driver}: every view passed to showView exists in driver.compose.json`, () => {
       const ids = pairViewIds(driver);
       for (const view of shownViews(driver)) assert.ok(ids.has(view), `showView("${view}") has no pair view`);
+    });
+
+    it(`${driver}: a view with Homey's next button has no next button of its own`, () => {
+      const compose = JSON.parse(readFileSync(join(DRIVERS, driver, "driver.compose.json"), "utf8")) as { pair?: PairView[] };
+      for (const { id, navigation } of compose.pair ?? []) {
+        const file = join(DRIVERS, driver, "pair", `${id}.html`);
+        if (!navigation?.next || !existsSync(file)) continue;
+        assert.ok(!readFileSync(file, "utf8").includes(`showView("${navigation.next}")`), `${id} shows two next buttons`);
+      }
     });
 
     it(`${driver}: onUninit and onDeleted share one teardown`, () => {

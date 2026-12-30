@@ -95,7 +95,6 @@
   <ul class="p1p2-candidates" id="candidates"></ul>
   <p class="p1p2-status" id="status-line" hidden></p>
 
-  <button class="homey-button-primary-full" id="next" data-i18n="pair.next"></button>
   <p class="p1p2-hint" data-i18n="pair.security"></p>
 </form>
 
@@ -320,10 +319,12 @@
     }
 
     function poll() {
+      if (!byId("form")) return stopPolling();
       if (polling) return;
       polling = true;
       Homey.emit("broker_status", null, function (err, status) {
         polling = false;
+        if (!byId("form")) return;
         if (err) {
           showStatusLine(message(err), true);
           return;
@@ -346,11 +347,6 @@
       }
       poll();
       pollTimer = setInterval(poll, POLL_MS);
-    });
-
-    byId("next").addEventListener("click", function () {
-      stopPolling();
-      Homey.showView("list_devices");
     });
 
     window.addEventListener("unload", stopPolling);
